@@ -182,16 +182,16 @@ Davit Potoyan
 <p><strong>3. Bound</strong>: every <span class="math inline">E_n \geq E_0</span>, and the probabilities add to 1</p>
 <p><span class="math display">\langle E\rangle = \sum_n|c_n|^2\,E_n \;\geq\; E_0\sum_n|c_n|^2 = E_0</span></p>
 </section>
-<section id="an-average-cannot-lie-below-its-lowest-entry" class="slide level2">
-<h2>An average cannot lie below its lowest entry</h2>
+<section id="the-guess-taken-apart" class="slide level2">
+<h2>The guess, taken apart</h2>
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="../../ch06/images/weights_ladder.png" class="quarto-figure quarto-figure-center" style="width:74.0%"></p>
+<p><img data-src="../../ch06/images/weights_ladder.png" class="quarto-figure quarto-figure-center" style="width:76.0%"></p>
 </figure>
 </div>
 <ul>
-<li>A trial state <span class="math inline">\phi</span> in a box: 68% <span class="math inline">E_1</span>, 29% <span class="math inline">E_2</span>, a little of the rest. Average: <span class="math inline">2.19\,E_1</span></li>
-<li>Every reading is <span class="math inline">E_1</span> or more, so the average is too</li>
+<li><strong>Any</strong> trial function decomposes into the exact states: <span class="math inline">c_n = \langle\psi_n|\phi\rangle</span> is how much of <span class="math inline">\psi_n</span> it holds</li>
+<li>Weights <span class="math inline">|c_n|^2</span>: no reading is below <span class="math inline">E_1</span>, so the average, <span class="math inline">2.19\,E_1</span>, is not either</li>
 </ul>
 </section>
 <section id="the-variational-theorem" class="slide level2">
@@ -208,13 +208,16 @@ Davit Potoyan
 </section>
 <section id="the-recipe" class="slide level2">
 <h2>The recipe</h2>
-<ol type="1">
-<li><strong>Guess</strong> a trial function with the right boundary conditions, and put <strong>parameters</strong> in it</li>
-<li><strong>Compute</strong> <span class="math inline">E_\phi</span> as a function of the parameters</li>
-<li><strong>Minimize</strong>: the lowest value is the best this family can do, and still an upper bound</li>
-</ol>
-<p>Kinetic energy from the slope alone (integrate by parts; <span class="math inline">\phi</span> vanishes at the ends):</p>
-<p><span class="math display">\langle\phi|\hat{T}|\phi\rangle = -\frac{\hbar^2}{2m}\int\phi\,\phi''\,dx = \frac{\hbar^2}{2m}\int\left(\phi'\right)^2dx</span></p>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="../../ch06/images/variational_recipe.png" class="quarto-figure quarto-figure-center" style="width:88.0%"></p>
+</figure>
+</div>
+<ul>
+<li><strong>Guess</strong> a function with the right boundary conditions, and put <strong>parameters</strong> in it</li>
+<li>No exact solution is needed at any step: only integrals of the guess</li>
+<li>A poor guess is still safe: it lands <strong>above</strong> <span class="math inline">E_0</span>, never below</li>
+</ul>
 </section>
 <section id="example-a-parabola-in-a-box" class="slide level2">
 <h2>Example: a parabola in a box</h2>
@@ -254,12 +257,13 @@ Davit Potoyan
 <li>Wrong shape: no cusp at the nucleus, and a tail that dies too fast</li>
 </ul>
 </section>
-<section id="live-tune-a-trial-function" class="slide level2">
-<h2>Live: tune a trial function</h2>
+<section id="live-the-recipe-with-one-parameter" class="slide level2">
+<h2>Live: the recipe with one parameter</h2>
+<p><strong>Guess</strong> a Gaussian <span class="math inline">\phi = e^{-x^2/4\sigma^2}</span> of <strong>width</strong> <span class="math inline">\sigma</span>, <strong>compute</strong> <span class="math inline">\langle E\rangle</span>, <strong>minimize</strong>: slide <span class="math inline">\sigma</span></p>
 <div id="vt-live" style="width: 1060px; margin: 0 auto;"></div>
 <script type="module">
   import widget from "../../widgets/variational_tuner.mjs";
-  const opts = { fontSize: "19px", well: "vee", note: false };
+  const opts = { fontSize: "17px", well: "vee", note: false };
   widget.render({ model: { get: (k) => opts[k] }, el: document.getElementById("vt-live") });
 </script>
 </section>
@@ -298,8 +302,16 @@ c_1\left(H_{11} - ES_{11}\right) + c_2\left(H_{12} - ES_{12}\right) &amp;= 0\\
 c_1\left(H_{12} - ES_{12}\right) + c_2\left(H_{22} - ES_{22}\right) &amp;= 0
 \end{aligned}</span></p>
 <ul>
-<li>Two linear equations for <span class="math inline">c_1</span> and <span class="math inline">c_2</span>. A solution other than <span class="math inline">c_1 = c_2 = 0</span> exists only if their <strong>determinant vanishes</strong></li>
+<li>Two linear equations for the two unknowns <span class="math inline">c_1</span> and <span class="math inline">c_2</span></li>
 </ul>
+</section>
+<section id="the-two-equations-are-one-matrix-equation" class="slide level2">
+<h2>The two equations are one matrix equation</h2>
+<p><strong>One row per equation</strong>. A nonzero solution needs the <strong>determinant</strong> of this matrix to vanish:</p>
+<p><span class="math display">\begin{pmatrix} H_{11} - ES_{11} &amp; H_{12} - ES_{12}\\ H_{12} - ES_{12} &amp; H_{22} - ES_{22}\end{pmatrix}\begin{pmatrix} c_1\\ c_2\end{pmatrix} = \begin{pmatrix} 0\\ 0\end{pmatrix}</span></p>
+<p><strong>Split off <span class="math inline">E</span></strong>: a matrix of energies, a matrix of overlaps, a column of coefficients</p>
+<p><span class="math display">\underbrace{\begin{pmatrix} H_{11} &amp; H_{12}\\ H_{12} &amp; H_{22}\end{pmatrix}}_{\mathbf{H}}\underbrace{\begin{pmatrix} c_1\\ c_2\end{pmatrix}}_{\mathbf{c}} = E\,\underbrace{\begin{pmatrix} S_{11} &amp; S_{12}\\ S_{12} &amp; S_{22}\end{pmatrix}}_{\mathbf{S}}\underbrace{\begin{pmatrix} c_1\\ c_2\end{pmatrix}}_{\mathbf{c}}</span></p>
+<p><span class="math display">\mathbf{H}\,\mathbf{c} = E\,\mathbf{S}\,\mathbf{c}</span></p>
 </section>
 <section id="the-linear-variational-method" class="slide level2">
 <h2>The linear variational method</h2>
@@ -313,22 +325,30 @@ c_1\left(H_{12} - ES_{12}\right) + c_2\left(H_{22} - ES_{22}\right) &amp;= 0
 <li>Adding a basis function <strong>never raises</strong> the lowest root</li>
 </ul>
 </section>
+<section id="one-particle-two-places-to-be" class="slide level2">
+<h2>One particle, two places to be</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="../../ch06/images/two_level_wells.png" class="quarto-figure quarto-figure-center" style="width:82.0%"></p>
+</figure>
+</div>
+<ul>
+<li><strong>Far apart</strong>: the particle sits in the left well (<span class="math inline">f_1</span>, energy <span class="math inline">E_1</span>) or in the right one (<span class="math inline">f_2</span>, <span class="math inline">E_2</span>)</li>
+<li><strong>Close</strong>: it can tunnel across (3.4). The <strong>coupling</strong> <span class="math inline">v</span> measures how easily</li>
+<li>The new states are <strong>mixtures</strong>: one spread over both wells, <strong>lower</strong>; one with a node, <strong>higher</strong></li>
+</ul>
+</section>
 <section id="the-two-level-problem" class="slide level2">
 <h2>The two-level problem</h2>
+<p>Two <strong>orthonormal</strong> functions <span class="math inline">f_1</span>, <span class="math inline">f_2</span> (<span class="math inline">\mathbf{S} = \mathbf{1}</span>). Short names for the matrix elements:</p>
+<p><span class="math display">E_1 = H_{11}, \qquad E_2 = H_{22}, \qquad v = H_{12} = \langle f_1|\hat{H}|f_2\rangle</span></p>
 <div class="keyeq">
 <p><span class="math display">\mathbf{H} = \begin{pmatrix} E_1 &amp; v\\ v &amp; E_2\end{pmatrix} \quad\Longrightarrow\quad E_\pm = \frac{E_1 + E_2}{2} \pm \sqrt{\left(\frac{\Delta}{2}\right)^2 + v^2}</span></p>
 </div>
-<div class="columns">
-<div class="column" style="width:56%;">
-<p><img data-src="../../ch06/images/mixing_angle.png" style="width:100.0%"></p>
-</div><div class="column" style="width:44%;">
 <ul>
-<li><span class="math inline">E_1</span>, <span class="math inline">E_2</span>: two states before they mix</li>
-<li><span class="math inline">\Delta = E_2 - E_1</span>: their <strong>gap</strong>. <span class="math inline">\ v</span>: the <strong>coupling</strong></li>
-<li>Mixing pushes the levels <strong>apart</strong>: <span class="math inline">E_-</span> below both, <span class="math inline">E_+</span> above both</li>
-<li>It returns in 6.2, 6.3 and Chapter 8</li>
+<li><span class="math inline">E_1</span>, <span class="math inline">E_2</span>: the energy of each function <strong>alone</strong>. <span class="math inline">\Delta = E_2 - E_1</span>: the <strong>gap</strong> between them</li>
+<li><span class="math inline">v</span>: the <strong>coupling</strong>, the off-diagonal element. With <span class="math inline">v = 0</span> nothing mixes</li>
 </ul>
-</div></div>
 </section>
 <section id="example-two-equal-levels" class="slide level2">
 <h2>Example: two equal levels</h2>
@@ -361,16 +381,26 @@ c_1\left(H_{12} - ES_{12}\right) + c_2\left(H_{22} - ES_{22}\right) &amp;= 0
 </ul>
 </div>
 </section>
-<section id="hydrogen-from-several-gaussians" class="slide level2">
-<h2>Hydrogen from several Gaussians</h2>
+<section id="live-build-the-matrices-read-the-roots" class="slide level2">
+<h2>Live: build the matrices, read the roots</h2>
+<div id="vm-live" style="width: 1130px; margin: 0 auto;"></div>
+<script type="module">
+  import widget from "../../widgets/variational_matrix.mjs";
+  const opts = { fontSize: "20px", well: "box", basis: "even", n: 2, note: false };
+  widget.render({ model: { get: (k) => opts[k] }, el: document.getElementById("vm-live") });
+</script>
+</section>
+<section id="more-functions-lower-energy" class="slide level2">
+<h2>More functions, lower energy</h2>
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="../../ch06/images/gaussian_basis.png" class="quarto-figure quarto-figure-center" style="width:70.0%"></p>
+<p><img data-src="../../ch06/images/gaussian_basis.png" class="quarto-figure quarto-figure-center" style="width:66.0%"></p>
 </figure>
 </div>
 <ul>
-<li>Each added Gaussian <strong>lowers</strong> the root: three recover 99.4% of the energy</li>
-<li>A <strong>basis set</strong> (STO-3G: three Gaussians per orbital), solved with <span class="math inline">\mathbf{H}\mathbf{c} = E\,\mathbf{S}\mathbf{c}</span></li>
+<li>Hydrogen from 1 to 5 Gaussians: each added function <strong>lowers</strong> the energy</li>
+<li><strong>It cannot get worse</strong>: the old answer is still there, with the new coefficient zero</li>
+<li>This is a <strong>basis set</strong> (STO-3G: three Gaussians per orbital)</li>
 </ul>
 </section>
 <section id="takeaway" class="title-slide slide level1 center">

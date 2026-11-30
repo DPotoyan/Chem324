@@ -500,15 +500,43 @@ Davit Potoyan
 </section>
 <section id="only-the-total-angular-momentum-is-conserved" class="slide level2">
 <h2>Only the total angular momentum is conserved</h2>
-<p><span class="math display">\hat{J}^2 = \hat{L}^2 + \hat{S}^2 + 2\,\hat{\vec{L}}\cdot\hat{\vec{S}} \qquad\Longrightarrow\qquad \hat{\vec{L}}\cdot\hat{\vec{S}} = \tfrac{1}{2}\left(\hat{J}^2 - \hat{L}^2 - \hat{S}^2\right)</span></p>
+<ul>
+<li>The coupling twists <span class="math inline">\vec{L}</span> and <span class="math inline">\vec{S}</span> against each other: <span class="math inline">m_l</span> and <span class="math inline">m_s</span> are <strong>no longer sharp</strong></li>
+<li>Nothing twists the whole atom, so their <strong>sum</strong> is conserved (no torque, no change)</li>
+</ul>
+<p><span class="math display">\begin{aligned}
+\hat{\vec{J}} &amp;= \hat{\vec{L}} + \hat{\vec{S}} &amp;&amp; \text{the total angular momentum} \\[8pt]
+\hat{J}^2 &amp;= \hat{L}^2 + \hat{S}^2 + 2\,\hat{\vec{L}}\cdot\hat{\vec{S}} &amp;&amp; \text{square it} \\[8pt]
+\hat{\vec{L}}\cdot\hat{\vec{S}} &amp;= \tfrac{1}{2}\left(\hat{J}^2 - \hat{L}^2 - \hat{S}^2\right) &amp;&amp; \text{solve for the coupling} \\[8pt]
+\hat{H}_{\text{so}} &amp;= \frac{A}{2\hbar^2}\left(\hat{J}^2 - \hat{L}^2 - \hat{S}^2\right) &amp;&amp; \text{three squared lengths}
+\end{aligned}</span></p>
+</section>
+<section id="the-quantum-numbers-j-and-m_j" class="slide level2">
+<h2>The quantum numbers <span class="math inline">j</span> and <span class="math inline">m_j</span></h2>
+<p><span class="math display">\hat{J}^2 \ \text{ gives } \ j(j+1)\,\hbar^2 \qquad\qquad\qquad \hat{J}_z \ \text{ gives } \ m_j\hbar</span></p>
+<ul>
+<li><span class="math inline">\hat{\vec{J}}</span> is an angular momentum: the rules of <span class="math inline">\vec{L}</span> and <span class="math inline">\vec{S}</span>, with <span class="math inline">j</span> and <span class="math inline">m_j</span> in place of <span class="math inline">l</span> and <span class="math inline">m_l</span></li>
+<li><span class="math inline">\hat{J}_z = \hat{L}_z + \hat{S}_z</span>, so <span class="math inline">m_j = m_l + m_s</span>. A state is now labelled <span class="math inline">n</span>, <span class="math inline">l</span>, <span class="math inline">j</span>, <span class="math inline">m_j</span></li>
+</ul>
 <div class="keyeq">
 <p><span class="math display">\hat{\vec{J}} = \hat{\vec{L}} + \hat{\vec{S}}, \qquad j = l + \tfrac{1}{2} \ \text{ or } \ l - \tfrac{1}{2}, \qquad m_j = -j, \dots, j</span></p>
 <p><span class="math display">E_{\text{so}} = \frac{A}{2}\Big[j(j+1) - l(l+1) - s(s+1)\Big]</span></p>
 </div>
+</section>
+<section id="two-ways-to-add-vecl-and-vecs" class="slide level2">
+<h2>Two ways to add <span class="math inline">\vec{L}</span> and <span class="math inline">\vec{S}</span></h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<p><img data-src="../../ch05/images/lsj_triangles.png" style="width:100.0%"></p>
+</div><div class="column" style="width:50%;">
+<p><span class="math display">\lvert\vec{L}\rvert = \sqrt{l(l+1)}\,\hbar \qquad \lvert\vec{S}\rvert = \tfrac{\sqrt{3}}{2}\,\hbar</span></p>
+<p><span class="math display">\lvert\vec{J}\rvert = \sqrt{j(j+1)}\,\hbar</span></p>
 <ul>
-<li>The coupling twists <span class="math inline">\vec{L}</span> and <span class="math inline">\vec{S}</span>: <span class="math inline">m_l</span> and <span class="math inline">m_s</span> are no longer sharp. Nothing twists the whole atom, so <span class="math inline">\vec{J}</span> is conserved</li>
-<li><span class="math inline">\hat{J}^2</span> gives <span class="math inline">j(j+1)\hbar^2</span>, <span class="math inline">\hat{J}_z</span> gives <span class="math inline">m_j\hbar</span>, and <span class="math inline">m_j = m_l + m_s</span>. New labels: <span class="math inline">n</span>, <span class="math inline">l</span>, <span class="math inline">j</span>, <span class="math inline">m_j</span></li>
+<li>Two arrows of <strong>fixed length</strong>. <span class="math inline">\vec{S}</span> leans <strong>along</strong> <span class="math inline">\vec{L}</span>, a long <span class="math inline">\vec{J}</span>, or <strong>against</strong> it, a short <span class="math inline">\vec{J}</span></li>
+<li><span class="math inline">\vec{L}</span> and <span class="math inline">\vec{S}</span> circle around <span class="math inline">\vec{J}</span>, which stays put</li>
+<li>The squaring trick is the <strong>law of cosines</strong> of this triangle</li>
 </ul>
+</div></div>
 </section>
 <section id="adding-l-1-and-s-frac12-count-the-states" class="slide level2">
 <h2>Adding <span class="math inline">l = 1</span> and <span class="math inline">s = \frac{1}{2}</span>: count the states</h2>
@@ -550,18 +578,66 @@ Davit Potoyan
 </ul>
 </div>
 </section>
+<section id="the-atoms-hamiltonian-term-by-term" class="slide level2">
+<h2>The atom’s Hamiltonian, term by term</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="../../ch05/images/term_hierarchy.png" class="quarto-figure quarto-figure-center" style="width:76.0%"></p>
+</figure>
+</div>
+<ul>
+<li>Each term is far smaller than the one before, so it only <strong>splits</strong> the levels already there</li>
+<li>Sizes: eV, then <span class="math inline">10^{-4}</span> eV (H) to <span class="math inline">10^{-3}</span> eV (Na), then <span class="math inline">6\times10^{-5}</span> eV per tesla</li>
+</ul>
+</section>
 <section id="weak-field-or-strong-field" class="slide level2">
 <h2>Weak field or strong field</h2>
 <div class="columns">
-<div class="column" style="width:58%;">
+<div class="column" style="width:52%;">
 <p><img data-src="../../ch05/images/zeeman_crossover.png" style="width:100.0%"></p>
-</div><div class="column" style="width:42%;">
-<ul>
-<li><strong>Weak</strong>, <span class="math inline">\mu_BB \ll A</span>: <span class="math inline">\vec{L}</span> and <span class="math inline">\vec{S}</span> stay locked in <span class="math inline">\vec{J}</span>. Levels split by <span class="math inline">m_j</span>, four and two: the <strong>anomalous</strong> Zeeman effect</li>
-<li><strong>Strong</strong>, <span class="math inline">\mu_BB \gg A</span>: each lines up alone, <span class="math inline">m_l</span> and <span class="math inline">m_s</span> are sharp again, five levels, the triplet returns</li>
-<li>1 T is strong for hydrogen, weak for sodium</li>
-</ul>
+</div><div class="column" style="width:48%;">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: left;"><strong>weak</strong> field</th>
+<th style="text-align: left;"><strong>strong</strong> field</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="math inline">\mu_BB \ll A</span></td>
+<td style="text-align: left;"><span class="math inline">\mu_BB \gg A</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">larger term</td>
+<td style="text-align: left;">spin-orbit: <span class="math inline">j</span></td>
+<td style="text-align: left;">the field: <span class="math inline">m_l + 2m_s</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">smaller term</td>
+<td style="text-align: left;">the field: <span class="math inline">m_j</span></td>
+<td style="text-align: left;">spin-orbit: tiny shift</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">p level gives</td>
+<td style="text-align: left;"><span class="math inline">4 + 2</span> levels</td>
+<td style="text-align: left;">5 levels</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">lines</td>
+<td style="text-align: left;">anomalous</td>
+<td style="text-align: left;">normal triplet</td>
+</tr>
+</tbody>
+</table>
 </div></div>
+<ul>
+<li>The <strong>larger</strong> term goes first and sets the pattern. The smaller one only shifts it a little</li>
+<li>Strong field: spin-orbit coupling is <strong>nearly ignored</strong>. Weak field: the field is the small term</li>
+<li>1 T is a strong field for hydrogen, a weak one for sodium</li>
+</ul>
 </section>
 <section id="which-transitions-light-can-drive" class="slide level2">
 <h2>Which transitions light can drive</h2>
