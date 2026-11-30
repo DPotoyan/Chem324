@@ -890,15 +890,39 @@ $$
 \hat{\vec{J}} = \hat{\vec{L}} + \hat{\vec{S}}, \qquad [\hat{H}, \hat{J}^2] = [\hat{H}, \hat{J}_z] = 0
 $$
 
-$\hat{\vec{J}}$ obeys the commutation rules of an angular momentum, so it has quantum numbers of its own: $\hat{J}^2$ gives $j(j+1)\hbar^2$ and $\hat{J}_z$ gives $m_j\hbar$ with $m_j = -j, \dots, j$. Since $\hat{J}_z = \hat{L}_z + \hat{S}_z$, the projections add: $m_j = m_l + m_s$.
+The same sum gives the coupling energy without solving anything, in two steps.
 
-The energy follows without solving anything. Square the sum (the cross terms combine because every component of $\hat{\vec{L}}$ commutes with every component of $\hat{\vec{S}}$):
+1. **Square the sum.** Every component of $\hat{\vec{L}}$ commutes with every component of $\hat{\vec{S}}$ (one acts on $r$, $\theta$, $\phi$, the other on $\alpha$ and $\beta$), so the two cross terms are equal and combine:
 
 $$
-\hat{J}^2 = \hat{L}^2 + \hat{S}^2 + 2\,\hat{\vec{L}}\cdot\hat{\vec{S}} \qquad\Longrightarrow\qquad \hat{\vec{L}}\cdot\hat{\vec{S}} = \tfrac{1}{2}\left(\hat{J}^2 - \hat{L}^2 - \hat{S}^2\right)
+\hat{J}^2 = \big(\hat{\vec{L}} + \hat{\vec{S}}\big)\cdot\big(\hat{\vec{L}} + \hat{\vec{S}}\big) = \hat{L}^2 + \hat{S}^2 + 2\,\hat{\vec{L}}\cdot\hat{\vec{S}}
 $$
 
-In a state with sharp $j$, $l$ and $s$ each operator on the right gives its eigenvalue:
+2. **Solve for the coupling.**
+
+$$
+\hat{\vec{L}}\cdot\hat{\vec{S}} = \tfrac{1}{2}\left(\hat{J}^2 - \hat{L}^2 - \hat{S}^2\right)
+$$
+
+$$
+\hat{H}_{\text{so}} = \frac{A}{2\hbar^2}\left(\hat{J}^2 - \hat{L}^2 - \hat{S}^2\right)
+$$
+
+The coupling is now written with three squared lengths. Two of them, $\hat{L}^2$ and $\hat{S}^2$, have eigenvalues we know. The third needs the quantum numbers of $\hat{\vec{J}}$.
+
+#### The quantum numbers $j$ and $m_j$
+
+$\hat{\vec{J}}$ obeys the commutation rules of an angular momentum, so everything Lecture 4.4 found for $\hat{\vec{L}}$ holds for it as well, with quantum numbers of its own:
+
+| | squared length | $z$ component | quantum numbers |
+| :-- | :-: | :-: | :-- |
+| orbital, $\hat{\vec{L}}$ | $l(l+1)\,\hbar^2$ | $m_l\hbar$ | $m_l = -l, \dots, l$ |
+| spin, $\hat{\vec{S}}$ | $s(s+1)\,\hbar^2$ | $m_s\hbar$ | $s = \frac{1}{2}$, $\ m_s = \pm\frac{1}{2}$ |
+| total, $\hat{\vec{J}}$ | $j(j+1)\,\hbar^2$ | $m_j\hbar$ | $j = l \pm \frac{1}{2}$, $\ m_j = -j, \dots, j$ |
+
+- **The $z$ components add.** $\hat{J}_z = \hat{L}_z + \hat{S}_z$, so $m_j = m_l + m_s$.
+- **Two values of $j$,** $l + \frac{1}{2}$ and $l - \frac{1}{2}$. The next two subsections show why, first with arrows and then by counting states.
+- **The energy.** In a state with sharp $j$, $l$ and $s$, each squared length in $\hat{H}_{\text{so}}$ gives its eigenvalue:
 
 :::{important} **Spin-orbit coupling and the total angular momentum**
 
@@ -919,6 +943,56 @@ $$
 - The states of sharp energy are labelled by $n$, $l$, $j$, $m_j$. Neither $m_l$ nor $m_s$ is sharp in them
 - Every level with $l > 0$ splits in two, $\frac{1}{2}A\,(2l+1)$ apart: the **fine structure**
 :::
+
+#### Two ways to add $\vec{L}$ and $\vec{S}$
+
+```{code-cell} python
+:tags: [hide-input]
+# synced: lsj_triangles
+import numpy as np
+import matplotlib.pyplot as plt
+from matplotlib.animation import FuncAnimation
+from IPython.display import HTML
+
+TEAL, CARDINAL, GRAY, PURPLE, ORANGE = "#107895", "#C8102E", "#6c757d", "#6a3d9a", "#e07b00"
+fig, axs = plt.subplots(1, 2, figsize=(6.4, 4.7), gridspec_kw={"wspace": 0.0})
+DARK = "#343a40"
+L2, S2 = 2.0, 0.75                                           # l(l+1) and s(s+1) for l = 1, s = 1/2, in units of hbar^2
+t = np.linspace(0, 2 * np.pi, 300)
+arrow = lambda a_, p0, p1, col, lw, ms, z: a_.annotate("", xy=p1, xytext=p0, zorder=z, arrowprops=dict(
+    arrowstyle="-|>", color=col, lw=lw, mutation_scale=ms, shrinkA=0, shrinkB=0))
+for a_, j, title in zip(axs, (1.5, 0.5), (r"$j = l + \frac{1}{2}$", r"$j = l - \frac{1}{2}$")):
+    J = np.sqrt(j * (j + 1))                                 # the length of J
+    h = (J * J + L2 - S2) / (2 * J)                          # the part of L along J
+    rho = np.sqrt(L2 - h * h)                                # the part of L off J: the radius of the circle its tip runs on
+    a_.plot(rho * np.cos(t), h + 0.14 * rho * np.sin(t), color=GRAY, lw=1.3, ls=(0, (4, 3)), zorder=2)
+    f = np.radians(-125)                                     # a small arrowhead on the near side of the circle: the sense of the turning
+    a_.annotate("", xy=(rho * np.cos(f + 0.2), h + 0.14 * rho * np.sin(f + 0.2)), xytext=(rho * np.cos(f), h + 0.14 * rho * np.sin(f)),
+                zorder=3, arrowprops=dict(arrowstyle="-|>", color=GRAY, lw=1.3, mutation_scale=15, shrinkA=0, shrinkB=0))
+    arrow(a_, (0, 0), (rho, h), PURPLE, 3.0, 19, 6)
+    arrow(a_, (rho, h), (0, J), TEAL, 3.0, 19, 6)
+    arrow(a_, (0, 0), (0, J), DARK, 3.4, 20, 7)
+    a_.plot([0], [0], "o", color=DARK, ms=6, zorder=8)
+    a_.text(0.5 * rho + 0.2, 0.5 * h - 0.08, r"$\vec{L}$", fontsize=25, color=PURPLE, ha="center", va="center")
+    if j > 1:                                                # S leans along L: label it outside the triangle
+        a_.text(0.5 * rho + 0.2, 0.5 * (h + J) + 0.14, r"$\vec{S}$", fontsize=25, color=TEAL, ha="center", va="center")
+    else:                                                    # S leans against L: label it inside the triangle
+        a_.text(0.3 * rho, J - 0.17, r"$\vec{S}$", fontsize=25, color=TEAL, ha="center", va="center")
+    a_.text(-0.18, 0.5 * J, r"$\vec{J}$", fontsize=25, color=DARK, ha="center", va="center")
+    a_.set_title(title, fontsize=23)
+    a_.set_xlim(-0.98, 1.02); a_.set_ylim(-0.16, 2.2)
+    a_.set_aspect("equal"); a_.axis("off")
+fig.subplots_adjust(left=0.0, right=1.0, top=0.88, bottom=0.0)
+plt.show()
+```
+
+Fig. The two ways to add the orbital and the spin angular momentum of a p electron, drawn to scale ($\lvert\vec{L}\rvert = \sqrt{2}\,\hbar$, $\lvert\vec{S}\rvert = \frac{\sqrt{3}}{2}\hbar$). Dashed: the circle on which the tip of $\vec{L}$ runs as $\vec{L}$ and $\vec{S}$ turn about $\vec{J}$.
+
+- **Two arrows of fixed length.** $l$ and $s$ set the lengths of $\vec{L}$ and $\vec{S}$. All that can differ is the angle between them: $\vec{S}$ leaning along $\vec{L}$ gives the longer $\vec{J}$ ($\frac{\sqrt{15}}{2}\hbar$ for a p electron, $j = \frac{3}{2}$), and leaning against it the shorter one ($\frac{\sqrt{3}}{2}\hbar$, $j = \frac{1}{2}$).
+- **The squaring trick is the law of cosines.** In a triangle the third side fixes the angle between the other two, which here is $\vec{L}\cdot\vec{S}$. For a p electron the squared lengths are $2\hbar^2$ for $\vec{L}$, $\frac{3}{4}\hbar^2$ for $\vec{S}$, and $\frac{15}{4}\hbar^2$ or $\frac{3}{4}\hbar^2$ for $\vec{J}$. So $\vec{L}\cdot\vec{S} = +\frac{1}{2}\hbar^2$ when $j = \frac{3}{2}$ and $-\hbar^2$ when $j = \frac{1}{2}$: the energies $+\frac{1}{2}A$ and $-A$ of the box.
+- **$\vec{L}$ and $\vec{S}$ circle around $\vec{J}$.** The coupling turns the triangle about $\vec{J}$. The $z$ components of $\vec{L}$ and $\vec{S}$ change all the while, which is the picture behind "$m_l$ and $m_s$ are not sharp". $\vec{J}$ stays put.
+- **Never exactly parallel.** The lengths $\sqrt{j(j+1)}\,\hbar$ do not let the two arrows line up, just as no angular momentum lies exactly along $z$. "Parallel" and "antiparallel" are short names for these two triangles.
+- **The general rule.** Two angular momenta with quantum numbers $j_1$ and $j_2$ add to $j = j_1 + j_2,\ j_1 + j_2 - 1,\ \dots,\ \lvert j_1 - j_2\rvert$, from as parallel as possible to as opposed as possible in steps of one. With $s = \frac{1}{2}$ only two values are left. [Lecture 7.3](../ch07/03-angular-momentum-and-term-symbols.md) adds the spins and the orbital momenta of several electrons the same way.
 
 #### Adding $l = 1$ and $s = \frac{1}{2}$: count the states
 
@@ -1102,13 +1176,79 @@ The energy depends on $n$ and $j$, not on $l$: $2\,{}^2S_{1/2}$ and $2\,{}^2P_{1
 
 ### Weak field or strong field
 
-Now put the atom, spin-orbit coupling included, into a magnetic field. Two magnetic energies compete, the internal one of size $A$ and the external one of size $\mu_BB$ (with $g_e$ rounded to 2):
+#### The Hamiltonian, term by term
+
+Now put the atom, spin-orbit coupling included, into a magnetic field. Its Hamiltonian has three terms, each of them met earlier in this lecture (with $g_e$ rounded to 2):
 
 $$
 \hat{H} = \hat{H}_0 + \frac{A}{\hbar^2}\,\hat{\vec{L}}\cdot\hat{\vec{S}} + \frac{\mu_BB}{\hbar}\left(\hat{L}_z + 2\hat{S}_z\right)
 $$
 
-The two added terms do not commute with each other, so no single set of labels fits every field. For a p level, though, the whole problem is a $6\times6$ matrix, and its eigenvalues can be followed from one limit to the other:
+```{code-cell} python
+:tags: [hide-input]
+# synced: term_hierarchy
+import numpy as np
+import matplotlib.pyplot as plt
+from matplotlib.animation import FuncAnimation
+from IPython.display import HTML
+
+TEAL, CARDINAL, GRAY, PURPLE, ORANGE = "#107895", "#C8102E", "#6c757d", "#6a3d9a", "#e07b00"
+LIGHT, DARK = "#b9a3dc", "#343a40"
+fig, ax = plt.subplots(figsize=(9.6, 4.25))
+w, g = 0.2, 0.06                                             # one bar per state, as in fine_structure
+bars = lambda xc, E, k, col: [ax.plot([xc - 0.5 * (k * w + (k - 1) * g) + i * (w + g), xc - 0.5 * (k * w + (k - 1) * g) + i * (w + g) + w],
+                                      [E, E], color=col, lw=5, solid_capstyle="butt") for i in range(k)]
+x1, x2, x3 = 1.1, 4.2, 7.2
+bars(x1, 0.0, 6, PURPLE)
+bars(x2, 0.5, 4, PURPLE)
+bars(x2, -1.0, 2, LIGHT)
+for E in (0.5, -1.0):
+    ax.plot([x1 + 0.9, x2 - 0.68], [0, E], color="#ced4da", lw=1.2)
+b = 0.4                                                      # mu_B B / A, a weak field: E = E_so + g_j b m_j with g_j = 4/3 and 2/3
+for j2, E0, gj, col, tcol in ((3, 0.5, 4 / 3, PURPLE, PURPLE), (1, -1.0, 2 / 3, LIGHT, "#8566c2")):
+    for mj2 in range(-j2, j2 + 1, 2):
+        E = E0 + gj * b * mj2 / 2
+        ax.plot([x3 - 0.32, x3 + 0.32], [E, E], color=col, lw=5, solid_capstyle="butt")
+        ax.plot([x2 + 0.68, x3 - 0.45], [E0, E], color="#ced4da", lw=1.2)
+        ax.text(x3 + 0.5, E, rf"$m_j = {'+' if mj2 > 0 else '-'}{abs(mj2)}/2$", ha="left", va="center", fontsize=15, color=tcol)
+ax.text(x1, 0.2, r"$n$p", ha="center", va="bottom", fontsize=17, color=PURPLE)
+ax.text(x2, 0.7, r"$^2$P$_{3/2}$", ha="center", va="bottom", fontsize=17, color=PURPLE)
+ax.text(x2, -1.2, r"$^2$P$_{1/2}$", ha="center", va="top", fontsize=17, color="#8566c2")
+heads = [(x1, r"$\hat{H}_0$", r"the level $E_n$"),
+         (x2, r"$+\ \ \frac{A}{\hbar^2}\,\vec{L}\cdot\vec{S}$", "fine structure"),
+         (x3 + 0.45, r"$+\ \ \frac{\mu_BB}{\hbar}\,(\hat{L}_z + 2\hat{S}_z)$", "Zeeman effect")]
+for x, term, name in heads:
+    ax.text(x, 2.32, term, ha="center", va="center", fontsize=20, color=DARK)
+    ax.text(x, 1.83, name, ha="center", va="center", fontsize=15.5, color=GRAY)
+ax.set_xlim(0.0, 9.6); ax.set_ylim(-1.58, 2.62); ax.axis("off")
+fig.subplots_adjust(left=0.0, right=1.0, top=1.0, bottom=0.0)
+plt.show()
+```
+
+Fig. The Hamiltonian of a one-electron atom, term by term, for a p level. $\hat{H}_0$ gives one level of six states. Spin-orbit coupling splits it into $^2P_{3/2}$ and $^2P_{1/2}$. A weak magnetic field splits each of these into its $2j + 1$ states.
+
+| term | what it does | label it adds | size |
+| :-- | :-- | :-: | :-- |
+| $\hat{H}_0$ | sets the level | $n$, $l$ | electron volts |
+| spin-orbit coupling | splits the level in two: fine structure | $j$ | $A = 3.0\times10^{-5}$ eV in H 2p, $1.4\times10^{-3}$ eV in Na 3p |
+| magnetic field | splits each $j$ into $2j + 1$: Zeeman effect | $m_j$ | $\mu_BB = 5.8\times10^{-5}$ eV at 1 T |
+
+- **Each term only splits the levels the term before it made.** That is true as long as it is much smaller than the one before: the larger term decides which states go together, and the smaller one moves their energies a little. [Lecture 6.2](../ch06/02-perturbation-theory.md) turns this into a method.
+- **One new label per term:** $n$ and $l$, then $j$, then $m_j$.
+
+#### Which term is larger?
+
+The figure took the field for the smallest term. Spin-orbit coupling is fixed by the atom, but the field is ours to choose, and it can just as well be the larger of the two. The two added terms do not commute with each other, so no single set of labels fits every field. The rule is the same as above: **the larger term goes first and sets the pattern, the smaller one only shifts it a little.**
+
+| | weak field, $\mu_BB \ll A$ | strong field, $\mu_BB \gg A$ |
+| :-- | :-- | :-- |
+| larger term | spin-orbit: levels by $j$ | the field: levels by $m_l + 2m_s$ |
+| smaller term | the field: splits each $j$ by $m_j$ | spin-orbit: a shift $A\,m_lm_s$ |
+| sharp labels | $j$, $m_j$ | $m_l$, $m_s$ |
+| a p level gives | $4 + 2$ levels | 5 levels |
+| spectral lines | many, with unequal gaps | the normal triplet |
+
+For a p level the whole problem is a $6\times6$ matrix, so its eigenvalues can be followed from one limit to the other:
 
 ```{code-cell} python
 :tags: [hide-input]
@@ -1129,7 +1269,7 @@ LS = np.kron(Lz, Sz) + 0.5 * (np.kron(Lp, Sp.T) + np.kron(Lp.T, Sp))   # L.S = L
 Zm = np.kron(Lz, np.eye(2)) + 2 * np.kron(np.eye(3), Sz)     # Lz + 2 Sz
 mj2 = np.rint(2 * np.diag(np.kron(Lz, np.eye(2)) + np.kron(np.eye(3), Sz))).astype(int)
 b = np.linspace(0, 3, 301)                                   # mu_B B / A
-fig, ax = plt.subplots(figsize=(8.6, 4.6))
+fig, ax = plt.subplots(figsize=(7.6, 4.5))
 ax.axvspan(0, 0.35, color="#f1f3f5", lw=0, zorder=0)
 for k in (3, 1, -1, -3):                                     # m_j stays sharp at every field: diagonalize block by block
     idx = np.where(mj2 == k)[0]
@@ -1149,14 +1289,15 @@ ax.set_xlim(0, 3); ax.set_ylim(-6.3, 8.2)
 ax.set_xlabel(r"magnetic field, $\mu_BB/A$", fontsize=14.5); ax.set_ylabel(r"energy / $A$", fontsize=14.5)
 ax.set_yticks([-4, -2, 0, 2, 4, 6]); ax.tick_params(labelsize=12.5)
 ax.spines["left"].set_position(("outward", 74)); ax.spines["left"].set_bounds(-6, 6.5)
-fig.subplots_adjust(left=0.2, right=0.85, top=0.98, bottom=0.15)
+fig.subplots_adjust(left=0.23, right=0.845, top=0.98, bottom=0.15)
 plt.show()
 ```
 
 Fig. The six states of a p level in a magnetic field. Energies are in units of the spin-orbit constant $A$, and the field is given as $\mu_BB/A$. Dark: the states that start in $^2P_{3/2}$. Light: those that start in $^2P_{1/2}$.
 
-- **Weak field, $\mu_BB \ll A$.** The internal coupling wins. $\vec{L}$ and $\vec{S}$ stay locked into $\vec{J}$, and the field splits each level into its $2j + 1$ states of different $m_j$: four from $^2P_{3/2}$, two from $^2P_{1/2}$. The states of one level are evenly spaced, but the spacing differs from level to level, so a spectral line breaks into many components with unequal gaps. This is the **anomalous Zeeman effect**. It was anomalous only as long as spin was unknown.
-- **Strong field, $\mu_BB \gg A$.** The external field wins. $\vec{L}$ and $\vec{S}$ each line up with it on their own, $m_l$ and $m_s$ are sharp again, and $E = \mu_BB\,(m_l + 2m_s)$: five levels for a p electron. Because light does not flip the spin, the spin part of the shift is the same before and after a transition, and the lines form the normal triplet again.
+- **Weak field, $\mu_BB \ll A$: spin-orbit coupling first.** $\vec{L}$ and $\vec{S}$ stay locked into $\vec{J}$, and the field is a small correction that splits each level into its $2j + 1$ states of different $m_j$: four from $^2P_{3/2}$, two from $^2P_{1/2}$. The states of one level are evenly spaced, but the spacing differs from level to level, so a spectral line breaks into many components with unequal gaps. This is the **anomalous Zeeman effect**. It was anomalous only as long as spin was unknown.
+- **Strong field, $\mu_BB \gg A$: the field first.** Now the field term dominates, and to a first approximation spin-orbit coupling is ignored. $\vec{L}$ and $\vec{S}$ each line up with the field on their own, $m_l$ and $m_s$ are sharp again, and $E = \mu_BB\,(m_l + 2m_s)$: five levels for a p electron. Because light does not flip the spin, the spin part of the shift is the same before and after a transition, and the lines form the normal triplet again (the **Paschen-Back effect**).
+- **Spin-orbit coupling does not vanish in a strong field.** It becomes the small correction, a shift $A\,m_lm_s$ of each level. That is why the two states labelled 0 at the right of the figure lie a little below zero.
 - **In between** only $m_j$ is sharp. The curves bend, and two states with the same $m_j$ repel each other instead of crossing.
 - **Which is which?** $\mu_BB = A$ at 0.5 T for hydrogen's 2p level and at 25 T for sodium's 3p. A 1 T laboratory magnet is a strong field for hydrogen and a weak one for sodium.
 

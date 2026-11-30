@@ -93,34 +93,84 @@ def weights_ladder():
     phi = x**3 * (1 - x)                                            # a trial state in the box, pushed to the right
     phi = phi / np.sqrt(np.trapezoid(phi**2, x))
     psi = lambda n: np.sqrt(2) * np.sin(n * np.pi * x)
-    c2 = np.array([np.trapezoid(phi * psi(n), x) ** 2 for n in range(1, 5)])
+    c = np.array([np.trapezoid(phi * psi(n), x) for n in range(1, 5)])       # components c_n = <psi_n|phi>
+    c2 = c**2
     Eavg = 0.5 * np.trapezoid(np.gradient(phi, x) ** 2, x) / (np.pi**2 / 2)   # average energy in units of E_1
-    fig, (ax, bx) = plt.subplots(1, 2, figsize=(9.6, 4.2), gridspec_kw={"width_ratios": [1, 1.15], "wspace": 0.32})
+    fig = plt.figure(figsize=(10.4, 4.3))
+    ax = fig.add_axes([0.02, 0.12, 0.25, 0.84])                    # the trial state
+    mx = fig.add_axes([0.345, 0.12, 0.30, 0.84])                   # its components, each on its own level
+    bx = fig.add_axes([0.725, 0.12, 0.255, 0.84])                  # the weights
     ax.plot([0, 0], [0, 2.5], color="k", lw=2.4); ax.plot([1, 1], [0, 2.5], color="k", lw=2.4)
     ax.plot([0, 1], [0, 0], color="k", lw=2.4)
-    ax.plot(x, psi(1), color=GRAY, lw=2.2, ls=(0, (4, 3)))
     ax.fill_between(x, 0, phi, color=TEAL, alpha=0.25, lw=0)
     ax.plot(x, phi, color=TEAL, lw=2.6)
-    ax.text(0.28, 1.36, r"$\psi_1$", color=GRAY, fontsize=14, ha="center")
-    ax.text(0.9, 2.05, r"$\phi$", color=TEAL, fontsize=15, ha="center")
+    ax.text(0.3, 1.75, r"$\phi$", color=TEAL, fontsize=20, ha="center")
     ax.set_xlim(-0.06, 1.06); ax.set_ylim(-0.05, 2.5)
     ax.set_xticks([0, 1]); ax.set_xticklabels(["0", "$L$"]); ax.set_yticks([])
     ax.spines["left"].set_visible(False); ax.spines["bottom"].set_visible(False); ax.tick_params(labelsize=12, length=0)
+    fig.text(0.305, 0.5, "=", fontsize=30, ha="center", va="center")
+    s = 1.8 / (c[0] * np.sqrt(2))                                   # one scale for every component
     for n in range(1, 5):
         E = n * n
+        y = E + s * c[n - 1] * psi(n)
+        mx.plot([0, 1], [E, E], color="k", lw=1.6, zorder=2)
+        mx.fill_between(x, E, y, color=TEAL, alpha=0.25, lw=0, zorder=1)
+        mx.plot(x, y, color=TEAL, lw=2.2, zorder=3)
+        sign = "+" if c[n - 1] > 0 else "-"
+        lead = "" if n == 1 else sign + r"\,"
+        mx.text(1.08, E + (0.75 if n == 1 else 0.0), rf"${lead}{abs(c[n - 1]):.2f}\,\psi_{n}$", fontsize=14, color=TEAL,
+                va="center", ha="left")
         bx.hlines(E, 0, 1.0, color="#ced4da", lw=1.2, zorder=1)
         bx.plot([0, c2[n - 1]], [E, E], color=PURPLE, lw=9, solid_capstyle="butt", zorder=3)
-        bx.text(c2[n - 1] + 0.025, E, f"{c2[n - 1]:.2f}" if c2[n - 1] > 0.006 else f"{c2[n - 1]:.3f}", va="center",
-                fontsize=12, color=PURPLE)
+        bx.text(c2[n - 1] + 0.03, E, f"{c2[n - 1]:.2f}" if c2[n - 1] > 0.006 else f"{c2[n - 1]:.3f}", va="center",
+                fontsize=12.5, color=PURPLE)
+    mx.text(1.08, 17.2, r"$+\ \dots$", fontsize=14, color=TEAL, va="center", ha="left")
+    mx.plot([0, 0], [0, 17.5], color="k", lw=2.0); mx.plot([1, 1], [0, 17.5], color="k", lw=2.0)
+    mx.plot([0, 1], [0, 0], color="k", lw=2.0)
+    mx.set_xlim(-0.04, 1.62); mx.set_ylim(0, 17.5); mx.axis("off")
     bx.axhline(Eavg, color=CARDINAL, lw=1.8, ls=(0, (5, 3)), zorder=2)
-    bx.text(1.0, Eavg + 0.35, rf"$\langle E\rangle = {Eavg:.2f}\,E_1$", color=CARDINAL, fontsize=13, ha="right", va="bottom")
+    bx.text(1.0, Eavg + 0.35, rf"$\langle E\rangle = {Eavg:.2f}\,E_1$", color=CARDINAL, fontsize=13.5, ha="right", va="bottom")
     bx.set_xlim(0, 1.0); bx.set_ylim(0, 17.5)
-    bx.set_yticks([1, 4, 9, 16]); bx.set_yticklabels(["$E_1$", "$E_2$", "$E_3$", "$E_4$"], fontsize=13)
-    bx.set_xticks([0, 0.5, 1]); bx.tick_params(axis="x", labelsize=11)
-    bx.set_xlabel(r"weight $|c_n|^2$", fontsize=12.5)
-    fig.subplots_adjust(left=0.04, right=0.97, top=0.96, bottom=0.14)
+    bx.set_yticks([1, 4, 9, 16]); bx.set_yticklabels(["$E_1$", "$E_2$", "$E_3$", "$E_4$"], fontsize=13.5)
+    bx.set_xticks([0, 0.5, 1]); bx.tick_params(axis="x", labelsize=11.5)
+    bx.set_xlabel(r"weight $|c_n|^2$", fontsize=13)
     fig.savefig(f"{OUT}/weights_ladder.png", dpi=200)
     print("wrote", f"{OUT}/weights_ladder.png")
+    return fig, None
+
+
+# ------------------------------------------------------------ the variational recipe as a flow chart: guess, compute, minimize, an upper bound; then a richer guess (still)
+@register
+def variational_recipe():
+    from matplotlib.patches import FancyBboxPatch
+    W, Ht = 10.4, 3.5
+    fig = plt.figure(figsize=(W, Ht))
+    ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, W); ax.set_ylim(0, Ht); ax.axis("off")
+    tint = {TEAL: "#e3f1f5", "k": "#f8f9fa", PURPLE: "#f1ecf7", CARDINAL: "#fbe9ec"}
+    xs, y, w, h = [1.3, 3.9, 6.5, 9.1], 2.15, 2.15, 1.75
+    cols = [TEAL, "k", PURPLE, CARDINAL]
+    heads = ["1  guess", "2  compute", "3  minimize", "upper bound"]
+    maths = [r"$\phi(x;\,\alpha)$", r"$E(\alpha) = \dfrac{\langle\phi|\hat{H}|\phi\rangle}{\langle\phi|\phi\rangle}$",
+             r"$\dfrac{dE}{d\alpha} = 0$", r"$E_{\min} \geq E_0$"]
+    notes = [r"parameters $\alpha$", "integrals", r"best $\alpha$", "best of this family"]
+    msize = [17, 13.5, 16, 17]
+    for k in range(4):
+        ax.add_patch(FancyBboxPatch((xs[k] - w / 2, y - h / 2), w, h, boxstyle="round,pad=0,rounding_size=0.12",
+                                    fc=tint[cols[k]], ec=cols[k], lw=1.8, zorder=2))
+        ax.text(xs[k], y + 0.58, heads[k], ha="center", va="center", fontsize=14.5, color=cols[k], weight="bold", zorder=3)
+        ax.text(xs[k], y - 0.02, maths[k], ha="center", va="center", fontsize=msize[k], zorder=3)
+        ax.text(xs[k], y - 0.6, notes[k], ha="center", va="center", fontsize=12.5, color=GRAY, zorder=3)
+    for k in range(3):
+        ax.annotate("", xy=(xs[k + 1] - w / 2, y), xytext=(xs[k] + w / 2, y), zorder=1, arrowprops=dict(
+            arrowstyle="-|>", color=GRAY, lw=1.8, mutation_scale=17, shrinkA=3, shrinkB=3))
+    yl = 0.55                                                       # the way back: a richer guess can only lower the bound
+    ax.plot([xs[3], xs[3], xs[0]], [y - h / 2 - 0.05, yl, yl], color=GRAY, lw=1.6, ls=(0, (5, 3)), zorder=1)
+    ax.annotate("", xy=(xs[0], y - h / 2 - 0.03), xytext=(xs[0], yl), zorder=1, arrowprops=dict(
+        arrowstyle="-|>", color=GRAY, lw=1.6, mutation_scale=17, shrinkA=0, shrinkB=0, ls=(0, (5, 3))))
+    ax.text((xs[0] + xs[3]) / 2, yl, "want better?  a richer guess, more parameters", ha="center", va="center",
+            fontsize=14, color="k", bbox=dict(fc="white", ec="none", pad=4), zorder=3)
+    fig.savefig(f"{OUT}/variational_recipe.png", dpi=200)
+    print("wrote", f"{OUT}/variational_recipe.png")
     return fig, None
 
 
@@ -209,6 +259,65 @@ def helium_screening():
     fig.subplots_adjust(left=0.11, right=0.97, top=0.96, bottom=0.14)
     fig.savefig(f"{OUT}/helium_screening.png", dpi=200)
     print("wrote", f"{OUT}/helium_screening.png")
+    return fig, None
+
+
+# ------------------------------------------------------------ the two-level problem as a picture: one particle, two wells; alone, then mixed by the coupling (still)
+@register
+def two_level_wells():
+    a, d, far = 1.25, 0.2, 3.1                                      # two parabolic wells, the right one higher by d; far apart, then close
+    x = np.linspace(-9, 9, 3601)
+    well = lambda c: np.minimum((x + c) ** 2 / 2, (x - c) ** 2 / 2 + d)
+    gauss = lambda c: np.exp(-(x - c) ** 2 / 2) / np.pi**0.25       # the ground state of one well alone
+    V = well(a)
+    g1, g2 = gauss(-a), gauss(a)
+    S = np.trapezoid(g1 * g2, x)
+    w, U = np.linalg.eigh(np.array([[1, S], [S, 1]]))               # make the two functions orthonormal
+    X = U @ np.diag(w**-0.5) @ U.T
+    f = [X[0, 0] * g1 + X[0, 1] * g2, X[1, 0] * g1 + X[1, 1] * g2]
+    Hf = lambda q: -0.5 * np.gradient(np.gradient(q, x), x) + V * q
+    H = np.array([[np.trapezoid(p * Hf(q), x) for q in f] for p in f])   # E_1, E_2 on the diagonal, v off it
+    E, C = np.linalg.eigh(H)
+    C = C * np.sign(C[0])                                           # f_1 enters both mixtures with a plus sign
+    mix = [C[0, k] * f[0] + C[1, k] * f[1] for k in range(2)]
+    E1, E2 = H[0, 0], H[1, 1]
+    sc, top = 0.25, 1.22
+    fig, (ax, bx) = plt.subplots(1, 2, figsize=(10.6, 4.0), sharey=True, gridspec_kw={"width_ratios": [1.25, 1]})
+    fig.subplots_adjust(left=0.01, right=0.99, top=0.98, bottom=0.02, wspace=0.2)
+    Vf = well(far)
+    for c0 in (-far, far):                                          # far apart: each well on its own
+        m = (np.abs(x - c0) < 2.2) & (Vf < top)
+        ax.plot(x[m], Vf[m], color="k", lw=2.2, zorder=4)
+    for En, c0, name in [(0.5, -far, "1"), (0.5 + d, far, "2")]:
+        fn = gauss(c0); m = np.abs(x - c0) < 2.6
+        ax.plot([c0 - 2.6, c0 + 2.6], [En, En], color=GRAY, lw=1.2, zorder=1)
+        ax.fill_between(x[m], En, En + sc * fn[m], color=GRAY, alpha=0.25, lw=0, zorder=2)
+        ax.plot(x[m], En + sc * fn[m], color=GRAY, lw=2.4, zorder=3)
+        ax.text(c0, En + 0.27, rf"$f_{name}$", fontsize=17, color=GRAY, ha="center")
+        ax.text(c0, En - 0.1, rf"$E_{name}$", fontsize=16, color=GRAY, ha="center", va="center")
+    ax.set_xlim(-6.0, 6.0); ax.set_ylim(-0.04, top); ax.axis("off")
+    m = (np.abs(x) < 3.3) & (V < top)
+    bx.plot(x[m], V[m], color="k", lw=2.2, zorder=4)
+    m = np.abs(x) < 4.0
+    for En, name in [(E1, "1"), (E2, "2")]:
+        bx.plot([-4.0, 4.0], [En, En], color=GRAY, lw=1.1, ls=(0, (2, 3)), zorder=1)
+        bx.text(-4.35, En, rf"$E_{name}$", fontsize=14, color=GRAY, ha="center", va="center")
+    for En, fn, col, name in [(E[0], mix[0], TEAL, "-"), (E[1], mix[1], ORANGE, "+")]:
+        bx.plot([-4.0, 4.0], [En, En], color=col, lw=1.3, zorder=1)
+        bx.fill_between(x[m], En, En + sc * fn[m], color=col, alpha=0.25, lw=0, zorder=2)
+        bx.plot(x[m], En + sc * fn[m], color=col, lw=2.4, zorder=3)
+        bx.text(4.5, En, rf"$E_{name}$", fontsize=16, color=col, ha="center", va="center")
+    for y0, y1, col in [(E1, E[0], TEAL), (E2, E[1], ORANGE)]:
+        bx.annotate("", xy=(-3.7, y1), xytext=(-3.7, y0), arrowprops=dict(arrowstyle="-|>", color=col, lw=1.8,
+                                                                          mutation_scale=13, shrinkA=0, shrinkB=0))
+    bx.text(1.55, 0.06, rf"${C[0, 0]:.2f}\,f_1 + {C[1, 0]:.2f}\,f_2$", fontsize=14.5, color=TEAL, ha="center", va="center")
+    bx.text(0.0, 1.12, rf"${C[0, 1]:.2f}\,f_1 - {abs(C[1, 1]):.2f}\,f_2$", fontsize=14.5, color=ORANGE, ha="center", va="center")
+    bx.set_xlim(-4.8, 4.8); bx.axis("off")
+    from matplotlib.patches import FancyArrowPatch
+    fig.patches.append(FancyArrowPatch((0.515, 0.2), (0.585, 0.2), transform=fig.transFigure, arrowstyle="-|>",
+                                       mutation_scale=22, lw=2.2, color="k"))
+    fig.savefig(f"{OUT}/two_level_wells.png", dpi=200)
+    print("wrote", f"{OUT}/two_level_wells.png")
     return fig, None
 
 

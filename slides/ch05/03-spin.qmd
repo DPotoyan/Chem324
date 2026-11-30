@@ -276,7 +276,22 @@ $$\hat{H}_{\text{so}} = \frac{A}{\hbar^2}\;\hat{\vec{L}}\cdot\hat{\vec{S}}$$
 
 ## Only the total angular momentum is conserved
 
-$$\hat{J}^2 = \hat{L}^2 + \hat{S}^2 + 2\,\hat{\vec{L}}\cdot\hat{\vec{S}} \qquad\Longrightarrow\qquad \hat{\vec{L}}\cdot\hat{\vec{S}} = \tfrac{1}{2}\left(\hat{J}^2 - \hat{L}^2 - \hat{S}^2\right)$$
+- The coupling twists $\vec{L}$ and $\vec{S}$ against each other: $m_l$ and $m_s$ are **no longer sharp**
+- Nothing twists the whole atom, so their **sum** is conserved (no torque, no change)
+
+$$\begin{aligned}
+\hat{\vec{J}} &= \hat{\vec{L}} + \hat{\vec{S}} && \text{the total angular momentum} \\[8pt]
+\hat{J}^2 &= \hat{L}^2 + \hat{S}^2 + 2\,\hat{\vec{L}}\cdot\hat{\vec{S}} && \text{square it} \\[8pt]
+\hat{\vec{L}}\cdot\hat{\vec{S}} &= \tfrac{1}{2}\left(\hat{J}^2 - \hat{L}^2 - \hat{S}^2\right) && \text{solve for the coupling} \\[8pt]
+\hat{H}_{\text{so}} &= \frac{A}{2\hbar^2}\left(\hat{J}^2 - \hat{L}^2 - \hat{S}^2\right) && \text{three squared lengths}
+\end{aligned}$$
+
+## The quantum numbers $j$ and $m_j$
+
+$$\hat{J}^2 \ \text{ gives } \ j(j+1)\,\hbar^2 \qquad\qquad\qquad \hat{J}_z \ \text{ gives } \ m_j\hbar$$
+
+- $\hat{\vec{J}}$ is an angular momentum: the rules of $\vec{L}$ and $\vec{S}$, with $j$ and $m_j$ in place of $l$ and $m_l$
+- $\hat{J}_z = \hat{L}_z + \hat{S}_z$, so $m_j = m_l + m_s$. A state is now labelled $n$, $l$, $j$, $m_j$
 
 ::: {.keyeq}
 $$\hat{\vec{J}} = \hat{\vec{L}} + \hat{\vec{S}}, \qquad j = l + \tfrac{1}{2} \ \text{ or } \ l - \tfrac{1}{2}, \qquad m_j = -j, \dots, j$$
@@ -284,8 +299,22 @@ $$\hat{\vec{J}} = \hat{\vec{L}} + \hat{\vec{S}}, \qquad j = l + \tfrac{1}{2} \ \
 $$E_{\text{so}} = \frac{A}{2}\Big[j(j+1) - l(l+1) - s(s+1)\Big]$$
 :::
 
-- The coupling twists $\vec{L}$ and $\vec{S}$: $m_l$ and $m_s$ are no longer sharp. Nothing twists the whole atom, so $\vec{J}$ is conserved
-- $\hat{J}^2$ gives $j(j+1)\hbar^2$, $\hat{J}_z$ gives $m_j\hbar$, and $m_j = m_l + m_s$. New labels: $n$, $l$, $j$, $m_j$
+## Two ways to add $\vec{L}$ and $\vec{S}$
+
+:::: {.columns}
+::: {.column width="50%"}
+![](../../ch05/images/lsj_triangles.png){width="100%"}
+:::
+::: {.column width="50%"}
+$$\lvert\vec{L}\rvert = \sqrt{l(l+1)}\,\hbar \qquad \lvert\vec{S}\rvert = \tfrac{\sqrt{3}}{2}\,\hbar$$
+
+$$\lvert\vec{J}\rvert = \sqrt{j(j+1)}\,\hbar$$
+
+- Two arrows of **fixed length**. $\vec{S}$ leans **along** $\vec{L}$, a long $\vec{J}$, or **against** it, a short $\vec{J}$
+- $\vec{L}$ and $\vec{S}$ circle around $\vec{J}$, which stays put
+- The squaring trick is the **law of cosines** of this triangle
+:::
+::::
 
 ## Adding $l = 1$ and $s = \frac{1}{2}$: count the states
 
@@ -321,18 +350,33 @@ $$\tfrac{3}{2}A = 17.2\ \text{cm}^{-1} \qquad\Longrightarrow\qquad A = 11.5\ \te
 
 ::::
 
+## The atom's Hamiltonian, term by term
+
+![](../../ch05/images/term_hierarchy.png){.nostretch width="76%" fig-align="center"}
+
+- Each term is far smaller than the one before, so it only **splits** the levels already there
+- Sizes: eV, then $10^{-4}$ eV (H) to $10^{-3}$ eV (Na), then $6\times10^{-5}$ eV per tesla
+
 ## Weak field or strong field
 
 :::: {.columns}
-::: {.column width="58%"}
+::: {.column width="52%"}
 ![](../../ch05/images/zeeman_crossover.png){width="100%"}
 :::
-::: {.column width="42%"}
-- **Weak**, $\mu_BB \ll A$: $\vec{L}$ and $\vec{S}$ stay locked in $\vec{J}$. Levels split by $m_j$, four and two: the **anomalous** Zeeman effect
-- **Strong**, $\mu_BB \gg A$: each lines up alone, $m_l$ and $m_s$ are sharp again, five levels, the triplet returns
-- 1 T is strong for hydrogen, weak for sodium
+::: {.column width="48%"}
+| | **weak** field | **strong** field |
+|:--|:--|:--|
+| | $\mu_BB \ll A$ | $\mu_BB \gg A$ |
+| larger term | spin-orbit: $j$ | the field: $m_l + 2m_s$ |
+| smaller term | the field: $m_j$ | spin-orbit: tiny shift |
+| p level gives | $4 + 2$ levels | 5 levels |
+| lines | anomalous | normal triplet |
 :::
 ::::
+
+- The **larger** term goes first and sets the pattern. The smaller one only shifts it a little
+- Strong field: spin-orbit coupling is **nearly ignored**. Weak field: the field is the small term
+- 1 T is a strong field for hydrogen, a weak one for sodium
 
 ## Which transitions light can drive
 

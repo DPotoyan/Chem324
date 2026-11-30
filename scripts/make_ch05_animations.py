@@ -1208,6 +1208,42 @@ def spin_orbit_frames():
     return fig, None
 
 
+# ------------------------------------------------------------ two ways to add L and S (lengths of l = 1, s = 1/2): the longer J and the shorter one; L and S circle around J (still)
+@register
+def lsj_triangles():
+    fig, axs = plt.subplots(1, 2, figsize=(6.4, 4.7), gridspec_kw={"wspace": 0.0})
+    DARK = "#343a40"
+    L2, S2 = 2.0, 0.75                                           # l(l+1) and s(s+1) for l = 1, s = 1/2, in units of hbar^2
+    t = np.linspace(0, 2 * np.pi, 300)
+    arrow = lambda a_, p0, p1, col, lw, ms, z: a_.annotate("", xy=p1, xytext=p0, zorder=z, arrowprops=dict(
+        arrowstyle="-|>", color=col, lw=lw, mutation_scale=ms, shrinkA=0, shrinkB=0))
+    for a_, j, title in zip(axs, (1.5, 0.5), (r"$j = l + \frac{1}{2}$", r"$j = l - \frac{1}{2}$")):
+        J = np.sqrt(j * (j + 1))                                 # the length of J
+        h = (J * J + L2 - S2) / (2 * J)                          # the part of L along J
+        rho = np.sqrt(L2 - h * h)                                # the part of L off J: the radius of the circle its tip runs on
+        a_.plot(rho * np.cos(t), h + 0.14 * rho * np.sin(t), color=GRAY, lw=1.3, ls=(0, (4, 3)), zorder=2)
+        f = np.radians(-125)                                     # a small arrowhead on the near side of the circle: the sense of the turning
+        a_.annotate("", xy=(rho * np.cos(f + 0.2), h + 0.14 * rho * np.sin(f + 0.2)), xytext=(rho * np.cos(f), h + 0.14 * rho * np.sin(f)),
+                    zorder=3, arrowprops=dict(arrowstyle="-|>", color=GRAY, lw=1.3, mutation_scale=15, shrinkA=0, shrinkB=0))
+        arrow(a_, (0, 0), (rho, h), PURPLE, 3.0, 19, 6)
+        arrow(a_, (rho, h), (0, J), TEAL, 3.0, 19, 6)
+        arrow(a_, (0, 0), (0, J), DARK, 3.4, 20, 7)
+        a_.plot([0], [0], "o", color=DARK, ms=6, zorder=8)
+        a_.text(0.5 * rho + 0.2, 0.5 * h - 0.08, r"$\vec{L}$", fontsize=25, color=PURPLE, ha="center", va="center")
+        if j > 1:                                                # S leans along L: label it outside the triangle
+            a_.text(0.5 * rho + 0.2, 0.5 * (h + J) + 0.14, r"$\vec{S}$", fontsize=25, color=TEAL, ha="center", va="center")
+        else:                                                    # S leans against L: label it inside the triangle
+            a_.text(0.3 * rho, J - 0.17, r"$\vec{S}$", fontsize=25, color=TEAL, ha="center", va="center")
+        a_.text(-0.18, 0.5 * J, r"$\vec{J}$", fontsize=25, color=DARK, ha="center", va="center")
+        a_.set_title(title, fontsize=23)
+        a_.set_xlim(-0.98, 1.02); a_.set_ylim(-0.16, 2.2)
+        a_.set_aspect("equal"); a_.axis("off")
+    fig.subplots_adjust(left=0.0, right=1.0, top=0.88, bottom=0.0)
+    fig.savefig(f"{OUT}/lsj_triangles.png", dpi=200)
+    print("wrote", f"{OUT}/lsj_triangles.png")
+    return fig, None
+
+
 # ------------------------------------------------------------ adding l = 1 and s = 1/2: six states sorted by m_j = m_l + m_s make a ladder of four and a ladder of two (still)
 @register
 def adding_momenta():
@@ -1290,6 +1326,43 @@ def fine_structure():
     return fig, None
 
 
+# ------------------------------------------------------------ the Hamiltonian term by term: H0 gives one p level, spin-orbit splits it by j, a weak field splits each j by m_j (still)
+@register
+def term_hierarchy():
+    LIGHT, DARK = "#b9a3dc", "#343a40"
+    fig, ax = plt.subplots(figsize=(9.6, 4.25))
+    w, g = 0.2, 0.06                                             # one bar per state, as in fine_structure
+    bars = lambda xc, E, k, col: [ax.plot([xc - 0.5 * (k * w + (k - 1) * g) + i * (w + g), xc - 0.5 * (k * w + (k - 1) * g) + i * (w + g) + w],
+                                          [E, E], color=col, lw=5, solid_capstyle="butt") for i in range(k)]
+    x1, x2, x3 = 1.1, 4.2, 7.2
+    bars(x1, 0.0, 6, PURPLE)
+    bars(x2, 0.5, 4, PURPLE)
+    bars(x2, -1.0, 2, LIGHT)
+    for E in (0.5, -1.0):
+        ax.plot([x1 + 0.9, x2 - 0.68], [0, E], color="#ced4da", lw=1.2)
+    b = 0.4                                                      # mu_B B / A, a weak field: E = E_so + g_j b m_j with g_j = 4/3 and 2/3
+    for j2, E0, gj, col, tcol in ((3, 0.5, 4 / 3, PURPLE, PURPLE), (1, -1.0, 2 / 3, LIGHT, "#8566c2")):
+        for mj2 in range(-j2, j2 + 1, 2):
+            E = E0 + gj * b * mj2 / 2
+            ax.plot([x3 - 0.32, x3 + 0.32], [E, E], color=col, lw=5, solid_capstyle="butt")
+            ax.plot([x2 + 0.68, x3 - 0.45], [E0, E], color="#ced4da", lw=1.2)
+            ax.text(x3 + 0.5, E, rf"$m_j = {'+' if mj2 > 0 else '-'}{abs(mj2)}/2$", ha="left", va="center", fontsize=15, color=tcol)
+    ax.text(x1, 0.2, r"$n$p", ha="center", va="bottom", fontsize=17, color=PURPLE)
+    ax.text(x2, 0.7, r"$^2$P$_{3/2}$", ha="center", va="bottom", fontsize=17, color=PURPLE)
+    ax.text(x2, -1.2, r"$^2$P$_{1/2}$", ha="center", va="top", fontsize=17, color="#8566c2")
+    heads = [(x1, r"$\hat{H}_0$", r"the level $E_n$"),
+             (x2, r"$+\ \ \frac{A}{\hbar^2}\,\vec{L}\cdot\vec{S}$", "fine structure"),
+             (x3 + 0.45, r"$+\ \ \frac{\mu_BB}{\hbar}\,(\hat{L}_z + 2\hat{S}_z)$", "Zeeman effect")]
+    for x, term, name in heads:
+        ax.text(x, 2.32, term, ha="center", va="center", fontsize=20, color=DARK)
+        ax.text(x, 1.83, name, ha="center", va="center", fontsize=15.5, color=GRAY)
+    ax.set_xlim(0.0, 9.6); ax.set_ylim(-1.58, 2.62); ax.axis("off")
+    fig.subplots_adjust(left=0.0, right=1.0, top=1.0, bottom=0.0)
+    fig.savefig(f"{OUT}/term_hierarchy.png", dpi=200)
+    print("wrote", f"{OUT}/term_hierarchy.png")
+    return fig, None
+
+
 # ------------------------------------------------------------ the six states of a p level against the field: weak field (j, m_j) to strong field (m_l + 2 m_s) (still)
 @register
 def zeeman_crossover():
@@ -1303,7 +1376,7 @@ def zeeman_crossover():
     Zm = np.kron(Lz, np.eye(2)) + 2 * np.kron(np.eye(3), Sz)     # Lz + 2 Sz
     mj2 = np.rint(2 * np.diag(np.kron(Lz, np.eye(2)) + np.kron(np.eye(3), Sz))).astype(int)
     b = np.linspace(0, 3, 301)                                   # mu_B B / A
-    fig, ax = plt.subplots(figsize=(8.6, 4.6))
+    fig, ax = plt.subplots(figsize=(7.6, 4.5))
     ax.axvspan(0, 0.35, color="#f1f3f5", lw=0, zorder=0)
     for k in (3, 1, -1, -3):                                     # m_j stays sharp at every field: diagonalize block by block
         idx = np.where(mj2 == k)[0]
@@ -1323,7 +1396,7 @@ def zeeman_crossover():
     ax.set_xlabel(r"magnetic field, $\mu_BB/A$", fontsize=14.5); ax.set_ylabel(r"energy / $A$", fontsize=14.5)
     ax.set_yticks([-4, -2, 0, 2, 4, 6]); ax.tick_params(labelsize=12.5)
     ax.spines["left"].set_position(("outward", 74)); ax.spines["left"].set_bounds(-6, 6.5)
-    fig.subplots_adjust(left=0.2, right=0.85, top=0.98, bottom=0.15)
+    fig.subplots_adjust(left=0.23, right=0.845, top=0.98, bottom=0.15)
     fig.savefig(f"{OUT}/zeeman_crossover.png", dpi=200)
     print("wrote", f"{OUT}/zeeman_crossover.png")
     return fig, None

@@ -43,12 +43,12 @@ $$\phi = \sum_n c_n\,\psi_n, \qquad \hat{H}\psi_n = E_n\psi_n, \qquad E_0 \leq E
 
 $$\langle E\rangle = \sum_n|c_n|^2\,E_n \;\geq\; E_0\sum_n|c_n|^2 = E_0$$
 
-## An average cannot lie below its lowest entry
+## The guess, taken apart
 
-![](../../ch06/images/weights_ladder.png){.nostretch width="74%" fig-align="center"}
+![](../../ch06/images/weights_ladder.png){.nostretch width="76%" fig-align="center"}
 
-- A trial state $\phi$ in a box: 68% $E_1$, 29% $E_2$, a little of the rest. Average: $2.19\,E_1$
-- Every reading is $E_1$ or more, so the average is too
+- **Any** trial function decomposes into the exact states: $c_n = \langle\psi_n|\phi\rangle$ is how much of $\psi_n$ it holds
+- Weights $|c_n|^2$: no reading is below $E_1$, so the average, $2.19\,E_1$, is not either
 
 ## The variational theorem
 
@@ -63,13 +63,11 @@ $$E_\phi = \frac{\langle\phi|\hat{H}|\phi\rangle}{\langle\phi|\phi\rangle} \;\ge
 
 ## The recipe
 
-1. **Guess** a trial function with the right boundary conditions, and put **parameters** in it
-2. **Compute** $E_\phi$ as a function of the parameters
-3. **Minimize**: the lowest value is the best this family can do, and still an upper bound
+![](../../ch06/images/variational_recipe.png){.nostretch width="88%" fig-align="center"}
 
-Kinetic energy from the slope alone (integrate by parts; $\phi$ vanishes at the ends):
-
-$$\langle\phi|\hat{T}|\phi\rangle = -\frac{\hbar^2}{2m}\int\phi\,\phi''\,dx = \frac{\hbar^2}{2m}\int\left(\phi'\right)^2dx$$
+- **Guess** a function with the right boundary conditions, and put **parameters** in it
+- No exact solution is needed at any step: only integrals of the guess
+- A poor guess is still safe: it lands **above** $E_0$, never below
 
 ## Example: a parabola in a box
 
@@ -110,13 +108,15 @@ $$\frac{dE}{d\alpha} = \frac{3}{2} - \sqrt{\frac{2}{\pi\alpha}} = 0 \quad\Longri
 - Best Gaussian: $-0.424\,E_h$, **15% high**. No $\alpha$ reaches the exact $-\frac{1}{2}E_h$
 - Wrong shape: no cusp at the nucleus, and a tail that dies too fast
 
-## Live: tune a trial function
+## Live: the recipe with one parameter
+
+**Guess** a Gaussian $\phi = e^{-x^2/4\sigma^2}$ of **width** $\sigma$, **compute** $\langle E\rangle$, **minimize**: slide $\sigma$
 
 ```{=html}
 <div id="vt-live" style="width: 1060px; margin: 0 auto;"></div>
 <script type="module">
   import widget from "../../widgets/variational_tuner.mjs";
-  const opts = { fontSize: "19px", well: "vee", note: false };
+  const opts = { fontSize: "17px", well: "vee", note: false };
   widget.render({ model: { get: (k) => opts[k] }, el: document.getElementById("vt-live") });
 </script>
 ```
@@ -163,7 +163,19 @@ c_1\left(H_{11} - ES_{11}\right) + c_2\left(H_{12} - ES_{12}\right) &= 0\\
 c_1\left(H_{12} - ES_{12}\right) + c_2\left(H_{22} - ES_{22}\right) &= 0
 \end{aligned}$$
 
-- Two linear equations for $c_1$ and $c_2$. A solution other than $c_1 = c_2 = 0$ exists only if their **determinant vanishes**
+- Two linear equations for the two unknowns $c_1$ and $c_2$
+
+## The two equations are one matrix equation
+
+**One row per equation**. A nonzero solution needs the **determinant** of this matrix to vanish:
+
+$$\begin{pmatrix} H_{11} - ES_{11} & H_{12} - ES_{12}\\ H_{12} - ES_{12} & H_{22} - ES_{22}\end{pmatrix}\begin{pmatrix} c_1\\ c_2\end{pmatrix} = \begin{pmatrix} 0\\ 0\end{pmatrix}$$
+
+**Split off $E$**: a matrix of energies, a matrix of overlaps, a column of coefficients
+
+$$\underbrace{\begin{pmatrix} H_{11} & H_{12}\\ H_{12} & H_{22}\end{pmatrix}}_{\mathbf{H}}\underbrace{\begin{pmatrix} c_1\\ c_2\end{pmatrix}}_{\mathbf{c}} = E\,\underbrace{\begin{pmatrix} S_{11} & S_{12}\\ S_{12} & S_{22}\end{pmatrix}}_{\mathbf{S}}\underbrace{\begin{pmatrix} c_1\\ c_2\end{pmatrix}}_{\mathbf{c}}$$
+
+$$\mathbf{H}\,\mathbf{c} = E\,\mathbf{S}\,\mathbf{c}$$
 
 ## The linear variational method
 
@@ -177,23 +189,26 @@ $$H_{ij} = \langle f_i|\hat{H}|f_j\rangle, \qquad S_{ij} = \langle f_i|f_j\rangl
 - $\det(\mathbf{H} - E\mathbf{S}) = 0$ is the **secular determinant**. Orthonormal basis: $\mathbf{S} = \mathbf{1}$, the eigenvalue problem of 3.5
 - Adding a basis function **never raises** the lowest root
 
+## One particle, two places to be
+
+![](../../ch06/images/two_level_wells.png){.nostretch width="82%" fig-align="center"}
+
+- **Far apart**: the particle sits in the left well ($f_1$, energy $E_1$) or in the right one ($f_2$, $E_2$)
+- **Close**: it can tunnel across (3.4). The **coupling** $v$ measures how easily
+- The new states are **mixtures**: one spread over both wells, **lower**; one with a node, **higher**
+
 ## The two-level problem
+
+Two **orthonormal** functions $f_1$, $f_2$ ($\mathbf{S} = \mathbf{1}$). Short names for the matrix elements:
+
+$$E_1 = H_{11}, \qquad E_2 = H_{22}, \qquad v = H_{12} = \langle f_1|\hat{H}|f_2\rangle$$
 
 ::: {.keyeq}
 $$\mathbf{H} = \begin{pmatrix} E_1 & v\\ v & E_2\end{pmatrix} \quad\Longrightarrow\quad E_\pm = \frac{E_1 + E_2}{2} \pm \sqrt{\left(\frac{\Delta}{2}\right)^2 + v^2}$$
 :::
 
-:::: {.columns}
-::: {.column width="56%"}
-![](../../ch06/images/mixing_angle.png){width="100%"}
-:::
-::: {.column width="44%"}
-- $E_1$, $E_2$: two states before they mix
-- $\Delta = E_2 - E_1$: their **gap**. $\ v$: the **coupling**
-- Mixing pushes the levels **apart**: $E_-$ below both, $E_+$ above both
-- It returns in 6.2, 6.3 and Chapter 8
-:::
-::::
+- $E_1$, $E_2$: the energy of each function **alone**. $\Delta = E_2 - E_1$: the **gap** between them
+- $v$: the **coupling**, the off-diagonal element. With $v = 0$ nothing mixes
 
 ## Example: two equal levels
 
@@ -232,12 +247,24 @@ $$\det\left(\mathbf{H} - E\,\mathbf{S}\right) = 0: \qquad E = 4.93487 \qquad\qqu
 
 ::::
 
-## Hydrogen from several Gaussians
+## Live: build the matrices, read the roots
 
-![](../../ch06/images/gaussian_basis.png){.nostretch width="70%" fig-align="center"}
+```{=html}
+<div id="vm-live" style="width: 1130px; margin: 0 auto;"></div>
+<script type="module">
+  import widget from "../../widgets/variational_matrix.mjs";
+  const opts = { fontSize: "20px", well: "box", basis: "even", n: 2, note: false };
+  widget.render({ model: { get: (k) => opts[k] }, el: document.getElementById("vm-live") });
+</script>
+```
 
-- Each added Gaussian **lowers** the root: three recover 99.4% of the energy
-- A **basis set** (STO-3G: three Gaussians per orbital), solved with $\mathbf{H}\mathbf{c} = E\,\mathbf{S}\mathbf{c}$
+## More functions, lower energy
+
+![](../../ch06/images/gaussian_basis.png){.nostretch width="66%" fig-align="center"}
+
+- Hydrogen from 1 to 5 Gaussians: each added function **lowers** the energy
+- **It cannot get worse**: the old answer is still there, with the new coefficient zero
+- This is a **basis set** (STO-3G: three Gaussians per orbital)
 
 # Takeaway {.center}
 
