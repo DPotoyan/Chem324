@@ -45,18 +45,18 @@ The superscripts count **orders of correction**. They are not powers.
 ## The two-level problem, expanded
 
 :::: {.columns}
-::: {.column width="48%"}
+::: {.column width="45%"}
 ![](../../ch06/images/two_level_series.png){width="100%"}
 :::
-::: {.column width="52%"}
-From 6.1: two levels a gap $\Delta$ apart, with a coupling $\lambda v$ dialed on from $\lambda = 0$ to 1
+::: {.column width="55%"}
+From 6.1: two levels a gap $\Delta E$ apart, with a coupling $\lambda v$ dialed on from $\lambda = 0$ to 1
 
-$$E_- = \frac{E_1^{(0)} + E_2^{(0)}}{2} - \sqrt{\left(\frac{\Delta}{2}\right)^2 + \lambda^2v^2}$$
+$$E_- = \frac{E_1^{(0)} + E_2^{(0)}}{2} - \sqrt{\left(\frac{\Delta E}{2}\right)^2 + \lambda^2v^2}$$
 
-$$\phantom{E_-} = E_1^{(0)} - \lambda^2\,\frac{v^2}{\Delta} + \lambda^4\,\frac{v^4}{\Delta^3} - \dots$$
+$$\phantom{E_-} = E_1^{(0)} - \lambda^2\,\frac{v^2}{\Delta E} + \lambda^4\,\frac{v^4}{(\Delta E)^3} - \dots$$
 
 - The exact root is a **power series** in $\lambda$
-- It needs coupling **small compared with the gap**
+- It needs $|v| \ll \Delta E$: a coupling **small compared with the gap**
 :::
 ::::
 
@@ -75,13 +75,23 @@ $$\begin{aligned}
 
 - The first is the solved problem. The second holds two unknowns, $E_n^{(1)}$ and $\psi_n^{(1)}$
 
+## First order: multiply by $\langle n|$ from the left
+
+**1. The $\lambda^1$ equation, with kets** ($|n\rangle$ is the unperturbed state $\psi_n^{(0)}$)
+
+$$\hat{H}^{(0)}|\psi_n^{(1)}\rangle + \hat{H}^{(1)}|n\rangle = E_n^{(0)}|\psi_n^{(1)}\rangle + E_n^{(1)}|n\rangle$$
+
+**2. Multiply every term from the left by $\langle n|$**
+
+$$\underbrace{\langle n|\hat{H}^{(0)}|\psi_n^{(1)}\rangle}_{E_n^{(0)}\langle n|\psi_n^{(1)}\rangle} + \langle n|\hat{H}^{(1)}|n\rangle = E_n^{(0)}\langle n|\psi_n^{(1)}\rangle + E_n^{(1)}\underbrace{\langle n|n\rangle}_{1}$$
+
+**3. $\hat{H}^{(0)}$ is Hermitian**: it acts to the **left** on $\langle n|$ and gives $E_n^{(0)}$
+
+- The first terms on the two sides are equal and **cancel**: the unknown $\psi_n^{(1)}$ drops out
+
 ## First order: average the perturbation
 
-Project the $\lambda^1$ equation onto the unperturbed state: multiply by $\psi_n^{(0)*}$ and integrate
-
-$$\langle n|\hat{H}^{(0)}|\psi_n^{(1)}\rangle + \langle n|\hat{H}^{(1)}|n\rangle = E_n^{(0)}\langle n|\psi_n^{(1)}\rangle + E_n^{(1)}\langle n|n\rangle$$
-
-- $\hat{H}^{(0)}$ is Hermitian: acting to the **left** on $\langle n|$ it gives $E_n^{(0)}$. The first terms on the two sides are equal and **cancel**
+What is left of the $\lambda^1$ equation:
 
 ::: {.keyeq}
 $$E_n^{(1)} = \langle n|\hat{H}^{(1)}|n\rangle = \int\psi_n^{(0)*}\,\hat{H}^{(1)}\,\psi_n^{(0)}\,d\tau$$
@@ -89,49 +99,7 @@ $$E_n^{(1)} = \langle n|\hat{H}^{(1)}|n\rangle = \int\psi_n^{(0)*}\,\hat{H}^{(1)
 
 - The average of the perturbation in the **unperturbed** state: no new wavefunction needed
 
-## Example: a bump in a box
-
-::: {.worked}
-A box of length $L$ has a bump of height $V_0$ between $0.4L$ and $0.6L$. First-order shifts of the three lowest levels?
-:::
-
-:::: {.fragment}
-
-::: {.soln}
-$$E_n^{(1)} = \int_0^L\left|\psi_n^{(0)}\right|^2V^{(1)}(x)\,dx = V_0\int_{0.4L}^{0.6L}\frac{2}{L}\sin^2\frac{n\pi x}{L}\,dx$$
-
-$$E_1^{(1)} = 0.387\,V_0, \qquad E_2^{(1)} = 0.049\,V_0, \qquad E_3^{(1)} = 0.301\,V_0$$
-:::
-
-- The shift is $V_0$ times the **probability of finding the particle on the bump**
-
-::::
-
-## The shift follows the density
-
-![](../../ch06/images/first_order_density.png){.nostretch width="78%" fig-align="center"}
-
-- States 1 and 3 have a maximum on the bump and rise strongly. State 2 has a **node** there and barely moves
-- With $V_0 = 2E_1^{(0)}$: shifts 0.77, 0.10, 0.60 (units of $E_1^{(0)}$). Exact: 0.71, 0.09, 0.64
-
-## The state changes too
-
-Expand the correction to the state in the other unperturbed states (3.6):
-
-$$\psi_n^{(1)} = \sum_{k \neq n} c_k\,\psi_k^{(0)}$$
-
-Project the $\lambda^1$ equation onto another state, $\langle k|$ with $k \neq n$:
-
-$$E_k^{(0)}c_k + \langle k|\hat{H}^{(1)}|n\rangle = E_n^{(0)}c_k \quad\Longrightarrow\quad c_k = \frac{\langle k|\hat{H}^{(1)}|n\rangle}{E_n^{(0)} - E_k^{(0)}}$$
-
-- A state is mixed in strongly if the perturbation **connects** it to $\psi_n^{(0)}$, and if its energy is **close**
-
-## Mixing moves the particle
-
-![](../../ch06/images/tilt_mixing.png){.nostretch width="74%" fig-align="center"}
-
-- A floor that slopes up to the right, $\hat{H}^{(1)} = F(x - L/2)$: the ground state borrows 0.18 of $\psi_2^{(0)}$ and leans to the low side
-- Purple: first order. Thick gray: exact. For a charge in a field this lean is an **induced dipole**
+$$E_n^{(1)} = \int\left|\psi_n^{(0)}\right|^2\hat{H}^{(1)}(x)\,dx$$
 
 ## Perturbation theory through second order
 
@@ -141,15 +109,65 @@ $$E_n \approx E_n^{(0)} + \langle n|\hat{H}^{(1)}|n\rangle + \sum_{k \neq n}\fra
 $$\psi_n \approx \psi_n^{(0)} + \sum_{k \neq n}\frac{\langle k|\hat{H}^{(1)}|n\rangle}{E_n^{(0)} - E_k^{(0)}}\,\psi_k^{(0)}$$
 :::
 
-- First order: one **diagonal** matrix element. Second order: the **off-diagonal** ones, each over a gap
-- Everything on the right belongs to the solved problem
+- The three terms of $E_n$ are $E_n^{(0)}$, $E_n^{(1)}$, $E_n^{(2)}$. The sum in $\psi_n$ is $\psi_n^{(1)}$
+- **Why $\psi$ stops one order earlier**: each correction to the state gives the *next* correction to the energy. $\psi_n^{(0)}$ gave $E_n^{(1)}$, and $\psi_n^{(1)}$ gives $E_n^{(2)}$
 
-## Levels repel
+## Example: a bump in a box
 
-![](../../ch06/images/level_repulsion.png){.nostretch width="62%" fig-align="center"}
+::: {.worked}
+A box of length $L$ has a bump of height $V_b$ between $0.4L$ and $0.6L$. First-order shifts of the three lowest levels?
+:::
 
-- One arrow per term. A level **above** pushes down, a level **below** pushes up, the nearest hardest
-- The ground state always **drops** in second order. Valid when each coupling is small compared with its gap
+:::: {.fragment}
+
+::: {.soln}
+The perturbation is $\hat{H}^{(1)} = V_b$ on the bump and zero elsewhere
+
+$$E_n^{(1)} = \langle n|\hat{H}^{(1)}|n\rangle = V_b\int_{0.4L}^{0.6L}\frac{2}{L}\sin^2\frac{n\pi x}{L}\,dx$$
+
+$$E_1^{(1)} = 0.387\,V_b, \qquad E_2^{(1)} = 0.049\,V_b, \qquad E_3^{(1)} = 0.301\,V_b$$
+:::
+
+- The shift is $V_b$ times the **probability of finding the particle on the bump**
+
+::::
+
+## The shift follows the density
+
+![](../../ch06/images/first_order_density.png){.nostretch width="78%" fig-align="center"}
+
+- States 1 and 3 have a maximum on the bump and rise strongly. State 2 has a **node** there and barely moves
+- With $V_b = 2E_1^{(0)}$: shifts 0.77, 0.10, 0.60 (units of $E_1^{(0)}$). Exact: 0.71, 0.09, 0.64
+
+## Live: turn the perturbation on
+
+```{=html}
+<div id="pd-live" style="width: 1060px; margin: 0 auto;"></div>
+<script type="module">
+  import widget from "../../widgets/perturbation_dial.mjs";
+  const opts = { fontSize: "19px", shape: "bump", strength: 2, note: false };
+  widget.render({ model: { get: (k) => opts[k] }, el: document.getElementById("pd-live") });
+</script>
+```
+
+## The state borrows from its neighbors
+
+![](../../ch06/images/tilt_mixing.png){.nostretch width="70%" fig-align="center"}
+
+- A floor that slopes up to the right, $\hat{H}^{(1)} = F(x - L/2)$: the ground state borrows 0.18 of $\psi_2^{(0)}$ and leans to the low side
+- A neighbor mixes in strongly if the perturbation **connects** it and its level is **close**
+- Purple: first order. Thick gray: exact. For a charge in a field this lean is an **induced dipole**
+
+## Second order: levels repel
+
+```{=html}
+<div id="lr-live" style="width: 1060px; margin: 0 auto;"></div>
+<script type="module">
+  import widget from "../../widgets/level_repulsion.mjs";
+  const opts = { fontSize: "19px", level: 1, coupling: 0.35, note: false };
+  widget.render({ model: { get: (k) => opts[k] }, el: document.getElementById("lr-live") });
+</script>
+```
 
 ## Example: a charged oscillator in a field
 
@@ -183,24 +201,6 @@ $$\tfrac{1}{2}kx^2 - q\mathcal{E}x = \tfrac{1}{2}k\left(x - \frac{q\mathcal{E}}{
 - **Polarizability** $\alpha = q^2/k$, and energy $-\frac{1}{2}\alpha\,\mathcal{E}^2$: a second-order effect
 :::
 ::::
-
-## How far it can be pushed
-
-![](../../ch06/images/orders_vs_strength.png){.nostretch width="56%" fig-align="center"}
-
-- First order is the **tangent** at $V_0 = 0$; second order adds the curvature
-- Shaded: the bump exceeds the gap $E_2^{(0)} - E_1^{(0)}$. Too large: diagonalize the matrix (6.1)
-
-## Live: turn the perturbation on
-
-```{=html}
-<div id="pd-live" style="width: 1060px; margin: 0 auto;"></div>
-<script type="module">
-  import widget from "../../widgets/perturbation_dial.mjs";
-  const opts = { fontSize: "19px", shape: "bump", strength: 2, note: false };
-  widget.render({ model: { get: (k) => opts[k] }, el: document.getElementById("pd-live") });
-</script>
-```
 
 ## Example: helium, order by order
 

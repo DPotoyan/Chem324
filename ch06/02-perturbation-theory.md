@@ -59,7 +59,7 @@ for n in (1, 2, 3):
     axes[2].hlines(levels[n - 1], 0, 1, color="k", lw=2.6)
     axes[2].text(1.07, levels[n - 1], rf"$E_{n}$", ha="left", va="center", fontsize=13.5)
 axes[1].annotate("", xy=(0.72, V0), xytext=(0.72, 0), arrowprops=dict(arrowstyle="<->", color="k", lw=1.2, shrinkA=0, shrinkB=0))
-axes[1].text(0.77, V0 / 2, "$V_0$", ha="left", va="center", fontsize=14)
+axes[1].text(0.77, V0 / 2, "$V_b$", ha="left", va="center", fontsize=14)
 for j, lab in enumerate((r"$\hat{H}^{(0)}$", r"$\hat{H}^{(1)}$", r"$\hat{H}$")):
     fig.text(0.134 + 0.33 * j, 0.03, lab, ha="center", va="bottom", fontsize=15)
 fig.text(0.335, 0.5, "+", ha="center", va="center", fontsize=30)
@@ -67,7 +67,7 @@ fig.text(0.665, 0.5, "=", ha="center", va="center", fontsize=30)
 plt.show()
 ```
 
-Fig. The model of this lecture. The solved problem is a box of length $L$; the perturbation is a bump of height $V_0$ on the middle fifth of the floor; their sum is a box with a bump, which has no simple solution. Its levels (black) are those of the plain box (dashed), each shifted by a different amount. Here $V_0 = 2E_1^{(0)}$.
+Fig. The model of this lecture. The solved problem is a box of length $L$; the perturbation is a bump of height $V_b$ on the middle fifth of the floor; their sum is a box with a bump, which has no simple solution. Its levels (black) are those of the plain box (dashed), each shifted by a different amount. Here $V_b = 2E_1^{(0)}$.
 
 The superscripts count orders of correction and are not powers:
 
@@ -86,19 +86,19 @@ The goal is to express the levels of $\hat{H}$ entirely in terms of the right-ha
 
 #### The two-level problem, expanded
 
-Before the general method, take the one problem this chapter has already solved exactly: the [two-level problem](01-variational-method.md) of Lecture 6.1, two levels a gap $\Delta$ apart, coupled by $v$. Read the two levels as the solved problem, $E_1^{(0)}$ and $E_2^{(0)}$, and the coupling as the perturbation, dialed on by a number $\lambda$ between 0 and 1. The exact lower root is then
+Before the general method, take the one problem this chapter has already solved exactly: the [two-level problem](01-variational-method.md) of Lecture 6.1, two levels a gap $\Delta E$ apart, coupled by $v$. Read the two levels as the solved problem, $E_1^{(0)}$ and $E_2^{(0)}$, and the coupling as the perturbation, dialed on by a number $\lambda$ between 0 and 1. The exact lower root is then
 
 $$
-E_- = \frac{E_1^{(0)} + E_2^{(0)}}{2} - \sqrt{\left(\frac{\Delta}{2}\right)^2 + \lambda^2v^2}, \qquad \Delta = E_2^{(0)} - E_1^{(0)}
+E_- = \frac{E_1^{(0)} + E_2^{(0)}}{2} - \sqrt{\left(\frac{\Delta E}{2}\right)^2 + \lambda^2v^2}, \qquad \Delta E = E_2^{(0)} - E_1^{(0)}
 $$
 
 For a small coupling the square root can be expanded, using $\sqrt{1 + x} \approx 1 + \frac{1}{2}x - \frac{1}{8}x^2$:
 
 $$
-E_- = E_1^{(0)} - \lambda^2\,\frac{v^2}{\Delta} + \lambda^4\,\frac{v^4}{\Delta^3} - \dots
+E_- = E_1^{(0)} - \lambda^2\,\frac{v^2}{\Delta E} + \lambda^4\,\frac{v^4}{(\Delta E)^3} - \dots
 $$
 
-The upper root is the mirror image, $E_+ = E_2^{(0)} + \lambda^2v^2/\Delta - \dots$
+The upper root is the mirror image, $E_+ = E_2^{(0)} + \lambda^2v^2/\Delta E - \dots$
 
 ```{code-cell} python
 :tags: [hide-input]
@@ -123,18 +123,18 @@ ax.text(1.0, 2.12, "second order", fontsize=13, color=ORANGE, ha="right", va="bo
 ax.text(1.19, 0.5 * (1 - root[-1]) + 0.2, "exact", fontsize=13, ha="right", va="bottom")
 ax.text(1.0, -1.12, "second order", fontsize=13, color=ORANGE, ha="right", va="top")
 ax.set_xlim(0, 1.2); ax.set_ylim(-1.5, 2.5)
-ax.set_xticks([0, 0.5, 1]); ax.set_xticklabels(["0", r"$\Delta/2$", r"$\Delta$"])
+ax.set_xticks([0, 0.5, 1]); ax.set_xticklabels(["0", r"$\Delta E/2$", r"$\Delta E$"])
 ax.set_yticks([0, 1]); ax.set_yticklabels([r"$E_1^{(0)}$", r"$E_2^{(0)}$"]); ax.tick_params(labelsize=13)
 ax.set_xlabel(r"coupling $|v|$", fontsize=13)
 fig.subplots_adjust(left=0.1, right=0.97, top=0.96, bottom=0.15)
 plt.show()
 ```
 
-Fig. Two levels coupled by $v$. Black: the exact levels. Dashed orange: the series stopped after the $\lambda^2$ term (with $\lambda = 1$). The two agree while $|v|$ is small compared with the gap $\Delta$. In the shaded region, $|v| > \Delta/2$, the series no longer converges.
+Fig. Two levels coupled by $v$. Black: the exact levels. Dashed orange: the series stopped after the $\lambda^2$ term (with $\lambda = 1$). The two agree while $|v|$ is small compared with the gap $\Delta E$. In the shaded region, $|v| > \Delta E/2$, the series no longer converges.
 
 - **The exact answer is a power series in $\lambda$.** Each term is a correction of higher order: the unperturbed level, then a term in $\lambda^2$, then $\lambda^4$.
-- **The second-order term is the coupling squared over the gap**, $v^2/\Delta$, and it pushes the two levels apart.
-- **The series needs a small parameter**, the ratio $|v|/\Delta$ of coupling to gap. That, and not the size of $v$ alone, is what "small perturbation" means.
+- **The second-order term is the coupling squared over the gap**, $v^2/\Delta E$, and it pushes the two levels apart.
+- **The series needs a small parameter**, the ratio $|v|/\Delta E$ of coupling to gap. That, and not the size of $v$ alone, is what "small perturbation" means.
 
 Perturbation theory produces this series term by term for problems that cannot be solved exactly.
 
@@ -155,17 +155,31 @@ $$
 \end{aligned}
 $$
 
-3. **Solve them in order.** The first is the unperturbed problem, already solved. The second contains two unknowns, $E_n^{(1)}$ and $\psi_n^{(1)}$, and the next two sections extract them. At the end set $\lambda = 1$.
+3. **Solve them in order.** The first is the unperturbed problem, already solved. The second contains two unknowns, $E_n^{(1)}$ and $\psi_n^{(1)}$, and the next section extracts the energy. At the end set $\lambda = 1$.
 
 ### First order: average the perturbation
 
-Project the $\lambda^1$ equation onto the unperturbed state: multiply from the left by $\psi_n^{(0)*}$ and integrate.
+The $\lambda^1$ equation holds two unknowns, $E_n^{(1)}$ and $\psi_n^{(1)}$. Three steps remove the second one.
+
+1. **Write the $\lambda^1$ equation with kets.** The unperturbed state $\psi_n^{(0)}$ is the ket $|n\rangle$:
+
+$$
+\hat{H}^{(0)}|\psi_n^{(1)}\rangle + \hat{H}^{(1)}|n\rangle = E_n^{(0)}|\psi_n^{(1)}\rangle + E_n^{(1)}|n\rangle
+$$
+
+2. **Multiply every term from the left by $\langle n|$.** In the language of integrals, multiply by $\psi_n^{(0)*}$ and integrate. The energies are numbers and move out in front of their brackets:
 
 $$
 \langle n|\hat{H}^{(0)}|\psi_n^{(1)}\rangle + \langle n|\hat{H}^{(1)}|n\rangle = E_n^{(0)}\langle n|\psi_n^{(1)}\rangle + E_n^{(1)}\langle n|n\rangle
 $$
 
-$\hat{H}^{(0)}$ is Hermitian, so it can act to the left on $\langle n|$, where it gives $E_n^{(0)}$ ([Operators 2](../ch03/05-hermitian-operators-and-commutators.md)). The first term on the left then equals the first term on the right, and the two cancel. The unknown $\psi_n^{(1)}$ has dropped out, and $\langle n|n\rangle = 1$:
+3. **Let $\hat{H}^{(0)}$ act to the left.** It is Hermitian, so in the first term it may act on the bra $\langle n|$ in place of the ket, and there it gives $E_n^{(0)}$ ([Operators 2](../ch03/05-hermitian-operators-and-commutators.md)):
+
+$$
+\langle n|\hat{H}^{(0)}|\psi_n^{(1)}\rangle = E_n^{(0)}\langle n|\psi_n^{(1)}\rangle
+$$
+
+That is the first term on the right-hand side, so the two cancel and the unknown $\psi_n^{(1)}$ drops out. With $\langle n|n\rangle = 1$, what is left is the first correction to the energy:
 
 :::{important} **First-order correction to the energy**
 
@@ -177,25 +191,101 @@ $$
 - $E_n \approx E_n^{(0)} + E_n^{(1)}$ needs no new wavefunction
 :::
 
-- **For a change in the potential, weigh it by the density.** If $\hat{H}^{(1)}$ is a function $V^{(1)}(x)$, then $E_n^{(1)} = \int|\psi_n^{(0)}|^2\,V^{(1)}(x)\,dx$: the perturbation counts where the particle is likely to be.
+- **For a change in the potential, weigh it by the density.** If the perturbation is an added potential energy, a function $\hat{H}^{(1)}(x)$ of position, then $E_n^{(1)} = \int|\psi_n^{(0)}|^2\,\hat{H}^{(1)}(x)\,dx$: the perturbation counts where the particle is likely to be.
 - **To first order the state has not moved.** The particle is still in $\psi_n^{(0)}$; only its energy has been re-evaluated with the new Hamiltonian. That is also why $E_n^{(0)} + E_n^{(1)} = \langle n|\hat{H}|n\rangle$, the variational energy of the unperturbed state: for a ground state, first order is always an upper bound.
+
+### Perturbation theory through second order
+
+The same move, multiplying by a bra from the left, gives the next two corrections:
+
+- **the first correction to the state**, from the $\lambda^1$ equation multiplied by a different bra, $\langle k|$ with $k \neq n$
+- **the second correction to the energy**, from the $\lambda^2$ equation multiplied by $\langle n|$
+
+The algebra is in the dropdown below. These are the results:
+
+:::{important} **Perturbation theory through second order**
+
+$$
+E_n \approx E_n^{(0)} + \langle n|\hat{H}^{(1)}|n\rangle + \sum_{k \neq n}\frac{\left|\langle k|\hat{H}^{(1)}|n\rangle\right|^2}{E_n^{(0)} - E_k^{(0)}}
+$$
+
+$$
+\psi_n \approx \psi_n^{(0)} + \sum_{k \neq n}\frac{\langle k|\hat{H}^{(1)}|n\rangle}{E_n^{(0)} - E_k^{(0)}}\,\psi_k^{(0)}
+$$
+
+- The three terms of the energy are $E_n^{(0)}$, $E_n^{(1)}$ and $E_n^{(2)}$. The sum in the second line is $\psi_n^{(1)}$
+- First order uses one **diagonal** matrix element of the perturbation; second order uses the **off-diagonal** ones, each divided by a gap
+- Everything on the right belongs to the solved problem
+:::
+
+- **Why the state stops at first order and the energy at second.** Each correction to the state produces the *next* correction to the energy. The unperturbed state gave the first-order energy, $E_n^{(1)} = \langle n|\hat{H}^{(1)}|n\rangle$, and the first-order state gives the second-order energy, $E_n^{(2)} = \langle n|\hat{H}^{(1)}|\psi_n^{(1)}\rangle$. The two lines of the box therefore rest on the same information, and a second-order state would be needed only for still higher corrections to the energy.
+- **Energies are more forgiving than states.** A state that is wrong by a small amount gives an energy that is wrong by the square of that amount. This is the reason rough trial functions gave good energies in [Lecture 6.1](01-variational-method.md).
+- **Three terms, three pictures.** The next three sections take the box apart: the diagonal element shifts a level (a bump), the sum in $\psi_n$ mixes in the neighbors (a sloping floor), and the sum in $E_n$ makes levels repel.
+
+:::{tip} **Going further: where the two new formulas come from**
+:class: dropdown
+
+**The state.** Any function can be built from the unperturbed states ([Lecture 3.6](../ch03/06-eigenvalues-and-expectation.md)), so write the unknown correction as a sum over them with unknown coefficients $c_k$:
+
+$$
+|\psi_n^{(1)}\rangle = \sum_{k \neq n} c_k\,|k\rangle
+$$
+
+To find one coefficient, multiply the $\lambda^1$ equation from the left by $\langle k|$, with $k \neq n$:
+
+$$
+\langle k|\hat{H}^{(0)}|\psi_n^{(1)}\rangle + \langle k|\hat{H}^{(1)}|n\rangle
+$$
+
+$$
+= E_n^{(0)}\langle k|\psi_n^{(1)}\rangle + E_n^{(1)}\langle k|n\rangle
+$$
+
+Three things simplify it:
+
+1. $\hat{H}^{(0)}$ acts to the left on $\langle k|$ and gives $E_k^{(0)}$.
+2. $\langle k|\psi_n^{(1)}\rangle = c_k$. The bra picks its own coefficient out of the sum, because the unperturbed states are orthonormal.
+3. $\langle k|n\rangle = 0$, so the term with $E_n^{(1)}$ is gone.
+
+$$
+E_k^{(0)}c_k + \langle k|\hat{H}^{(1)}|n\rangle = E_n^{(0)}c_k \quad\Longrightarrow\quad c_k = \frac{\langle k|\hat{H}^{(1)}|n\rangle}{E_n^{(0)} - E_k^{(0)}}
+$$
+
+Why does the sum leave out $k = n$? Adding a multiple of $\psi_n^{(0)}$ to the correction only changes the length of the total state $\psi_n^{(0)} + \lambda\psi_n^{(1)}$, not its direction, and the length is fixed at the end by normalizing.
+
+**The energy.** Collecting the terms in $\lambda^2$ gives
+
+$$
+\hat{H}^{(0)}\psi_n^{(2)} + \hat{H}^{(1)}\psi_n^{(1)} = E_n^{(0)}\psi_n^{(2)} + E_n^{(1)}\psi_n^{(1)} + E_n^{(2)}\psi_n^{(0)}
+$$
+
+Multiply from the left by $\langle n|$. As in first order, $\hat{H}^{(0)}$ acts to the left and the first terms on the two sides cancel. The correction $\psi_n^{(1)}$ contains no $\psi_n^{(0)}$, so $\langle n|\psi_n^{(1)}\rangle = 0$ and the term with $E_n^{(1)}$ vanishes too. What is left is
+
+$$
+E_n^{(2)} = \langle n|\hat{H}^{(1)}|\psi_n^{(1)}\rangle = \sum_{k \neq n}\frac{\langle k|\hat{H}^{(1)}|n\rangle}{E_n^{(0)} - E_k^{(0)}}\,\langle n|\hat{H}^{(1)}|k\rangle
+$$
+
+and since $\hat{H}^{(1)}$ is Hermitian, $\langle n|\hat{H}^{(1)}|k\rangle = \langle k|\hat{H}^{(1)}|n\rangle^*$, which makes the numerator an absolute square.
+:::
+
+### First order at work: a bump in a box
 
 :::{note} **Example: a bump in a box**
 
-A box of length $L$ has a bump of height $V_0$ between $0.4L$ and $0.6L$. Find the first-order shifts of the three lowest levels.
+A box of length $L$ has a bump of height $V_b$ between $0.4L$ and $0.6L$. Find the first-order shifts of the three lowest levels.
 
-The perturbation is $V_0$ on the bump and zero elsewhere, so the shift is $V_0$ times the probability of finding the particle on the bump:
-
-$$
-E_n^{(1)} = V_0\int_{0.4L}^{0.6L}\frac{2}{L}\sin^2\frac{n\pi x}{L}\,dx
-$$
+The perturbation is $\hat{H}^{(1)} = V_b$ on the bump and zero elsewhere, so the shift is $V_b$ times the probability of finding the particle on the bump:
 
 $$
-= V_0\left[0.2 - \frac{\sin(1.2\,n\pi) - \sin(0.8\,n\pi)}{2n\pi}\right]
+E_n^{(1)} = V_b\int_{0.4L}^{0.6L}\frac{2}{L}\sin^2\frac{n\pi x}{L}\,dx
 $$
 
 $$
-E_1^{(1)} = 0.387\,V_0, \qquad E_2^{(1)} = 0.049\,V_0, \qquad E_3^{(1)} = 0.301\,V_0
+= V_b\left[0.2 - \frac{\sin(1.2\,n\pi) - \sin(0.8\,n\pi)}{2n\pi}\right]
+$$
+
+$$
+E_1^{(1)} = 0.387\,V_b, \qquad E_2^{(1)} = 0.049\,V_b, \qquad E_3^{(1)} = 0.301\,V_b
 $$
 :::
 
@@ -239,29 +329,29 @@ bx.set_xlim(-1.0, 2.7); bx.set_ylim(0, 10.6); bx.axis("off")
 plt.show()
 ```
 
-Fig. The densities of the three lowest box states, with the bump shaded. The dark area is the probability of finding the particle on the bump: 0.39, 0.05 and 0.30. Right: the first-order shifts for $V_0 = 2E_1^{(0)}$, in units of $E_1^{(0)}$.
+Fig. The densities of the three lowest box states, with the bump shaded. The dark area is the probability of finding the particle on the bump: 0.39, 0.05 and 0.30. Right: the first-order shifts for $V_b = 2E_1^{(0)}$, in units of $E_1^{(0)}$.
 
 - **A level is raised in proportion to its density on the bump.** States 1 and 3 have a maximum in the middle of the box and are raised strongly. State 2 has a node there and is barely moved.
-- **The spacings change.** With $V_0 = 2E_1^{(0)}$ the three levels rise by 0.77, 0.10 and 0.60 in units of $E_1^{(0)}$. Solving the problem numerically gives 0.71, 0.09 and 0.64: first order is close, and second order will account for most of the rest.
-- **Symmetry can make the first-order shift vanish.** If the well is symmetric and the perturbation is odd, the integrand $|\psi_n^{(0)}|^2\,V^{(1)}$ is odd and the integral is zero, the rule of [Lecture 4.2](../ch04/02-quantum-harmonic-oscillator.md) for sandwiches. The energy then first changes in second order.
+- **The spacings change.** With $V_b = 2E_1^{(0)}$ the three levels rise by 0.77, 0.10 and 0.60 in units of $E_1^{(0)}$. Solving the problem numerically gives 0.71, 0.09 and 0.64: first order is close, and second order will account for most of the rest.
+- **Symmetry can make the first-order shift vanish.** If the well is symmetric and the perturbation is odd, the integrand $|\psi_n^{(0)}|^2\,\hat{H}^{(1)}$ is odd and the integral is zero, the rule of [Lecture 4.2](../ch04/02-quantum-harmonic-oscillator.md) for sandwiches. The energy then first changes in second order.
 
-### Second order: the state borrows from its neighbors
+Turn the perturbation on yourself. The left panel compares the first-order ground state with the exact one; the right panel follows the three lowest levels as the bump grows, with first order as the straight line that starts along each exact curve. The slope button tilts the floor instead, the subject of the next section.
 
-#### The state changes first
+```{anywidget} ../widgets/perturbation_dial.mjs
+{}
+```
 
-To first order in the energy the state was left alone. The perturbation does change it, by mixing in other unperturbed states. Expand the correction in those states, as any function can be ([Lecture 3.6](../ch03/06-eigenvalues-and-expectation.md)):
+### The state borrows from its neighbors
 
-$$
-\psi_n^{(1)} = \sum_{k \neq n} c_k\,\psi_k^{(0)}
-$$
-
-To find a coefficient, project the $\lambda^1$ equation onto a different state, $\langle k|$ with $k \neq n$. Orthogonality removes the last term, and $\hat{H}^{(0)}$ acting to the left gives $E_k^{(0)}$:
+To first order in the energy the state was left alone. The second line of the box says how the perturbation changes it: other unperturbed states are mixed in, state $k$ with the coefficient
 
 $$
-E_k^{(0)}c_k + \langle k|\hat{H}^{(1)}|n\rangle = E_n^{(0)}c_k \quad\Longrightarrow\quad c_k = \frac{\langle k|\hat{H}^{(1)}|n\rangle}{E_n^{(0)} - E_k^{(0)}}
+c_k = \frac{\langle k|\hat{H}^{(1)}|n\rangle}{E_n^{(0)} - E_k^{(0)}} = \frac{\text{coupling}}{\text{gap}}
 $$
 
-A state is mixed in strongly if the perturbation connects it to $\psi_n^{(0)}$ and if its energy is close.
+- **The numerator asks whether the perturbation connects the two states.** If $\langle k|\hat{H}^{(1)}|n\rangle = 0$, state $k$ is not mixed in at all.
+- **The denominator asks how far away the other level is.** A close level is mixed in strongly, a distant one hardly.
+- **It is the small parameter of the two-level problem**, the coupling $v$ over the gap $\Delta E$, now with one such ratio for every other state.
 
 ```{code-cell} python
 :tags: [hide-input]
@@ -307,65 +397,19 @@ Fig. A box whose floor slopes upward to the right, $\hat{H}^{(1)} = F(x - L/2)$ 
 - **Mixing moves the particle.** Adding a little of $\psi_2^{(0)}$, positive on the left and negative on the right, piles the wavefunction up on the left, where the potential is lower. For a charged particle in an electric field this shift is an induced dipole moment: the state is **polarized**.
 - **One neighbor does almost all the work.** $\psi_3^{(0)}$ is not mixed in at all, since the integrand $\psi_3^{(0)}(x - L/2)\,\psi_1^{(0)}$ is odd about the middle, and $\psi_4^{(0)}$ enters with the coefficient 0.003.
 
-#### The energy to second order
+### Second order: levels repel
 
-The $\lambda^2$ equation, projected onto $\langle n|$ in the same way, gives the next correction in terms of the state just found (the steps are in the dropdown):
-
-$$
-E_n^{(2)} = \langle n|\hat{H}^{(1)}|\psi_n^{(1)}\rangle = \sum_{k \neq n}c_k\,\langle n|\hat{H}^{(1)}|k\rangle
-$$
-
-:::{important} **Perturbation theory through second order**
+The last term of the box is the second-order energy. It has one term for every other level, the coupling squared over the gap:
 
 $$
-E_n \approx E_n^{(0)} + \langle n|\hat{H}^{(1)}|n\rangle + \sum_{k \neq n}\frac{\left|\langle k|\hat{H}^{(1)}|n\rangle\right|^2}{E_n^{(0)} - E_k^{(0)}}
+E_n^{(2)} = \sum_{k \neq n}\frac{\left|\langle k|\hat{H}^{(1)}|n\rangle\right|^2}{E_n^{(0)} - E_k^{(0)}}
 $$
 
-$$
-\psi_n \approx \psi_n^{(0)} + \sum_{k \neq n}\frac{\langle k|\hat{H}^{(1)}|n\rangle}{E_n^{(0)} - E_k^{(0)}}\,\psi_k^{(0)}
-$$
+Pick a level, drag the others closer or farther, and change the coupling. Each bar is one term of the sum, the push on the picked level from one other level.
 
-- First order uses one **diagonal** matrix element of the perturbation; second order uses the **off-diagonal** ones, each divided by a gap
-- Everything on the right belongs to the solved problem
-:::
-
-```{code-cell} python
-:tags: [hide-input]
-# synced: level_repulsion
-import numpy as np
-import matplotlib.pyplot as plt
-from matplotlib.animation import FuncAnimation
-from IPython.display import HTML
-
-TEAL, CARDINAL, GRAY, PURPLE, ORANGE = "#107895", "#C8102E", "#6c757d", "#6a3d9a", "#e07b00"
-from matplotlib.patches import FancyArrowPatch
-fig, axes = plt.subplots(1, 2, figsize=(9.0, 4.2), gridspec_kw={"wspace": 0.1})
-E = [0.0, 1.5, 2.6, 3.4]                                         # unperturbed levels, any units
-for ax, n in zip(axes, (0, 1)):
-    shift = 0.0
-    for k, Ek in enumerate(E):
-        col = "k" if k == n else GRAY
-        ax.hlines(Ek, 0, 2.6, color=col, lw=3 if k == n else 2.2)
-        ax.text(-0.12, Ek, rf"$E_{k + 1}^{{(0)}}$", ha="right", va="center", fontsize=13.5, color=col)
-        if k == n:
-            continue
-        push = 0.42 / abs(Ek - E[n])                             # the size of this level's push, as 1 / gap
-        sgn = -1 if Ek > E[n] else 1                             # levels above push down, levels below push up
-        shift += sgn * push
-        xk = 0.55 + 0.6 * (k if k < n else k - 1)
-        ax.add_patch(FancyArrowPatch((xk, Ek - 0.1 * sgn * -1), (xk, E[n] - 0.06 * sgn), arrowstyle="simple",
-                                     mutation_scale=14 + 26 * push, color=ORANGE, alpha=0.85, lw=0, zorder=3))
-    ax.hlines(E[n] + shift, 2.95, 4.1, color=ORANGE, lw=3)
-    ax.plot([2.6, 2.95], [E[n], E[n] + shift], color=GRAY, lw=1, ls=":")
-    ax.hlines(E[n], 2.95, 4.1, color=GRAY, lw=1.2, ls=(0, (3, 3)))
-    ax.text(3.52, E[n] + shift - 0.16, rf"$E_{n + 1}^{{(2)}} < 0$" if n == 0 else rf"$E_{n + 1}^{{(2)}}$",
-            ha="center", va="top", fontsize=13.5, color=ORANGE)
-    ax.set_xlim(-0.9, 4.3); ax.set_ylim(-0.95, 3.75); ax.axis("off")
-fig.subplots_adjust(left=0.02, right=0.98, top=0.98, bottom=0.02)
-plt.show()
+```{anywidget} ../widgets/level_repulsion.mjs
+{"level": 1, "coupling": 0.35}
 ```
-
-Fig. The second-order sum, one arrow for each term. Left: the ground state. Every other level lies above it and pushes it down, the nearest hardest, so $E_1^{(2)}$ is negative. Right: a level in the middle is pushed down by the levels above it and up by the level below; the sign of the total depends on which pushes win.
 
 - **Levels repel.** A term with $E_k^{(0)}$ above $E_n^{(0)}$ has a negative denominator and lowers level $n$; a term with $E_k^{(0)}$ below raises it. The two-level example showed the same thing: coupled levels move apart.
 - **The ground state always drops in second order.** Every denominator is negative and every numerator is positive or zero.
@@ -373,25 +417,17 @@ Fig. The second-order sum, one arrow for each term. Left: the ground state. Ever
 - **It works only if each coupling is small compared with its gap**, $|\langle k|\hat{H}^{(1)}|n\rangle| \ll |E_n^{(0)} - E_k^{(0)}|$, which is the condition found in the two-level example.
 - **Degenerate levels need care.** If two unperturbed states share an energy, a denominator vanishes. The remedy is to choose, within the degenerate level, the combinations that the perturbation does not connect, which means diagonalizing $\hat{H}^{(1)}$ inside that level with the secular determinant of Lecture 6.1. [Lecture 5.3](../ch05/03-spin.md) did this for spin-orbit coupling by switching from the states $m_l, m_s$ to the states $j, m_j$.
 
-:::{tip} **Going further: where the second-order formula comes from**
-:class: dropdown
+#### One neighbor at a time
 
-Collecting the terms in $\lambda^2$ gives
+Every term of the two sums is a two-level problem: level $n$ and one neighbor $k$, with the coupling $v = \langle k|\hat{H}^{(1)}|n\rangle$ and the gap $\Delta E$ between them. That neighbor adds the amount $v/\Delta E$ of itself to the state, a weight of $(v/\Delta E)^2$, and moves the level by $v^2/\Delta E$. In the widget $f_1$ and $f_2$ stand for the two unperturbed states. Set the gap and the coupling, and compare perturbation theory with the exact answer of the two-level problem.
 
-$$
-\hat{H}^{(0)}\psi_n^{(2)} + \hat{H}^{(1)}\psi_n^{(1)} = E_n^{(0)}\psi_n^{(2)} + E_n^{(1)}\psi_n^{(1)} + E_n^{(2)}\psi_n^{(0)}
-$$
-
-Project onto $\langle n|$. As before, $\hat{H}^{(0)}$ acts to the left and the first terms on the two sides cancel. The expansion of $\psi_n^{(1)}$ contains no $\psi_n^{(0)}$, so $\langle n|\psi_n^{(1)}\rangle = 0$ and the term with $E_n^{(1)}$ vanishes too. What is left is
-
-$$
-E_n^{(2)} = \langle n|\hat{H}^{(1)}|\psi_n^{(1)}\rangle = \sum_{k \neq n}\frac{\langle k|\hat{H}^{(1)}|n\rangle}{E_n^{(0)} - E_k^{(0)}}\,\langle n|\hat{H}^{(1)}|k\rangle
-$$
-
-and since $\hat{H}^{(1)}$ is Hermitian, $\langle n|\hat{H}^{(1)}|k\rangle = \langle k|\hat{H}^{(1)}|n\rangle^*$, which makes the numerator an absolute square.
-
-Why may $\psi_n^{(1)}$ be chosen without any $\psi_n^{(0)}$ in it? Adding a multiple of $\psi_n^{(0)}$ to the correction only changes the length of the total state $\psi_n^{(0)} + \lambda\psi_n^{(1)}$, not its direction, and the length is fixed at the end by normalizing.
+:::{anywidget} ../widgets/two_level.mjs
+{"gap": 1, "coupling": 0.3, "series": true}
 :::
+
+- **Coupling.** Double it, and the borrowed weight and the shift both grow fourfold.
+- **Gap.** Double it, and the shift halves and the borrowed weight falls to a quarter. A distant level contributes little even when it is strongly coupled.
+- **Too close.** Once the coupling passes half the gap, the dashed curves leave the exact ones. The two states must then be mixed exactly, with the two-level formula of Lecture 6.1.
 
 #### An exact check: an oscillator in an electric field
 
@@ -479,7 +515,7 @@ N = 1000; dx = 1 / N; x = np.arange(1, N) * dx   # box of length 1, hbar = m = 1
 E1 = np.pi**2 / 2                                # ground state of the plain box
 # the bump: 1 on the middle fifth, 1/2 at its two edge points, 0 outside
 bump = np.clip((0.1 - np.abs(x - 0.5)) / dx + 0.5, 0, 1)
-V = 2 * E1 * bump                                # the perturbation, V0 = 2 E1
+V = 2 * E1 * bump                                # the perturbation: a bump of height 2 E1
 
 n = np.arange(1, 41)                             # the first 40 box states
 psi = np.sqrt(2) * np.sin(np.outer(n, np.pi * x))   # their states, one per row
@@ -535,23 +571,17 @@ for n in (1, 2):
     ax.text(0.25, n * n + (0.3 if n == 2 else -0.22), rf"$n = {n}$", ha="left", va="center", fontsize=13)
 ax.set_xlim(0, 10); ax.set_ylim(0.6, 5.4)
 ax.set_xticks([0, 2, 4, 6, 8, 10]); ax.set_yticks([1, 2, 3, 4, 5]); ax.tick_params(labelsize=11)
-ax.set_xlabel(r"bump height $V_0$ (units of $E_1^{(0)}$)", fontsize=12.5)
+ax.set_xlabel(r"bump height $V_b$ (units of $E_1^{(0)}$)", fontsize=12.5)
 ax.set_ylabel(r"energy (units of $E_1^{(0)}$)", fontsize=12.5)
 ax.legend(loc="lower right", frameon=False, fontsize=12.5, handlelength=2.6)
 fig.subplots_adjust(left=0.09, right=0.97, top=0.97, bottom=0.14)
 plt.show()
 ```
 
-Fig. The two lowest levels of the box against the height of the bump. First order is the tangent to the exact curve at $V_0 = 0$; second order adds its curvature. Shaded: bump heights larger than the gap $E_2^{(0)} - E_1^{(0)} = 3E_1^{(0)}$.
+Fig. The two lowest levels of the box against the height of the bump. First order is the tangent to the exact curve at $V_b = 0$; second order adds its curvature. Shaded: bump heights larger than the gap $E_2^{(0)} - E_1^{(0)} = 3E_1^{(0)}$.
 
-- **Small bump, good answer.** While $V_0$ is well below the gap between the levels, second order is indistinguishable from the exact curve.
-- **Large bump, drifting answer.** Once $V_0$ exceeds the gap, first order overshoots badly and second order begins to bend away. A perturbation that large is no longer a correction, and the matrix should be diagonalized instead, which is what the `exact` line of the cell does.
-
-Turn the perturbation on yourself. The bump raises the levels; the slope polarizes the ground state.
-
-```{anywidget} ../widgets/perturbation_dial.mjs
-{}
-```
+- **Small bump, good answer.** While $V_b$ is well below the gap between the levels, second order is indistinguishable from the exact curve.
+- **Large bump, drifting answer.** Once $V_b$ exceeds the gap, first order overshoots badly and second order begins to bend away. A perturbation that large is no longer a correction, and the matrix should be diagonalized instead, which is what the `exact` line of the cell does. The widget in the bump section shows the same plot live.
 
 ### Helium, order by order
 
@@ -651,7 +681,7 @@ The spacings do change, in second order. Writing $\varepsilon x = \varepsilon L/
 
 #### Problem 2: Move the bump
 
-The bump of height $V_0$ now covers the left fifth of the box, from $0$ to $0.2L$. (a) Without calculating, rank the first-order shifts of the levels $n = 1, 2, 3$. (b) Compute them from $E_n^{(1)} = V_0\int_0^{0.2L}(2/L)\sin^2(n\pi x/L)\,dx$. (c) Why does the ranking differ from that of the bump in the middle? (d) For very large $n$, what does the first-order shift become, and why?
+The bump of height $V_b$ now covers the left fifth of the box, from $0$ to $0.2L$. (a) Without calculating, rank the first-order shifts of the levels $n = 1, 2, 3$. (b) Compute them from $E_n^{(1)} = V_b\int_0^{0.2L}(2/L)\sin^2(n\pi x/L)\,dx$. (c) Why does the ranking differ from that of the bump in the middle? (d) For very large $n$, what does the first-order shift become, and why?
 
 #### Problem 3: Why long molecules are easy to polarize
 

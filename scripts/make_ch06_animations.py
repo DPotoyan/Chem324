@@ -403,7 +403,7 @@ def gaussian_basis():
 
 
 # ============================================================ lecture 6.2: perturbation theory
-# Model system of the lecture: a box of length L with a bump of height V_0 = 2 E_1 on its middle fifth
+# Model system of the lecture: a box of length L with a bump of height V_b = 2 E_1 on its middle fifth
 # (0.4 L to 0.6 L). Energies in units of the box ground-state energy E_1.
 
 # ------------------------------------------------------------ a solved problem plus a small change: box + bump = box with a bump (still)
@@ -433,7 +433,7 @@ def perturbation_split():
         axes[2].hlines(levels[n - 1], 0, 1, color="k", lw=2.6)
         axes[2].text(1.07, levels[n - 1], rf"$E_{n}$", ha="left", va="center", fontsize=13.5)
     axes[1].annotate("", xy=(0.72, V0), xytext=(0.72, 0), arrowprops=dict(arrowstyle="<->", color="k", lw=1.2, shrinkA=0, shrinkB=0))
-    axes[1].text(0.77, V0 / 2, "$V_0$", ha="left", va="center", fontsize=14)
+    axes[1].text(0.77, V0 / 2, "$V_b$", ha="left", va="center", fontsize=14)
     for j, lab in enumerate((r"$\hat{H}^{(0)}$", r"$\hat{H}^{(1)}$", r"$\hat{H}$")):
         fig.text(0.134 + 0.33 * j, 0.03, lab, ha="center", va="bottom", fontsize=15)
     fig.text(0.335, 0.5, "+", ha="center", va="center", fontsize=30)
@@ -460,7 +460,7 @@ def two_level_series():
     ax.text(1.19, 0.5 * (1 - root[-1]) + 0.2, "exact", fontsize=13, ha="right", va="bottom")
     ax.text(1.0, -1.12, "second order", fontsize=13, color=ORANGE, ha="right", va="top")
     ax.set_xlim(0, 1.2); ax.set_ylim(-1.5, 2.5)
-    ax.set_xticks([0, 0.5, 1]); ax.set_xticklabels(["0", r"$\Delta/2$", r"$\Delta$"])
+    ax.set_xticks([0, 0.5, 1]); ax.set_xticklabels(["0", r"$\Delta E/2$", r"$\Delta E$"])
     ax.set_yticks([0, 1]); ax.set_yticklabels([r"$E_1^{(0)}$", r"$E_2^{(0)}$"]); ax.tick_params(labelsize=13)
     ax.set_xlabel(r"coupling $|v|$", fontsize=13)
     fig.subplots_adjust(left=0.1, right=0.97, top=0.96, bottom=0.15)
@@ -531,7 +531,7 @@ def orders_vs_strength():
         ax.text(0.25, n * n + (0.3 if n == 2 else -0.22), rf"$n = {n}$", ha="left", va="center", fontsize=13)
     ax.set_xlim(0, 10); ax.set_ylim(0.6, 5.4)
     ax.set_xticks([0, 2, 4, 6, 8, 10]); ax.set_yticks([1, 2, 3, 4, 5]); ax.tick_params(labelsize=11)
-    ax.set_xlabel(r"bump height $V_0$ (units of $E_1^{(0)}$)", fontsize=12.5)
+    ax.set_xlabel(r"bump height $V_b$ (units of $E_1^{(0)}$)", fontsize=12.5)
     ax.set_ylabel(r"energy (units of $E_1^{(0)}$)", fontsize=12.5)
     ax.legend(loc="lower right", frameon=False, fontsize=12.5, handlelength=2.6)
     fig.subplots_adjust(left=0.09, right=0.97, top=0.97, bottom=0.14)
