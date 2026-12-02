@@ -524,7 +524,7 @@ Left: the light emitted by a long-lived and a short-lived excited state, a wave 
 | condition | lower is better | coupling small compared with the gap | resonance, $\hbar\omega = E_f - E_i$ |
 | two-level problem | exact roots $E_\pm$ | the roots as a series in $v/\Delta E$ | the two levels driven by light |
 
-With these three tools the course leaves the systems that can be solved exactly. [Chapter 7](../ch07/01-multi-electron-atoms.md) applies the first two to atoms with more than one electron, and [Chapter 8](../ch08/01-born-oppenheimer-approximation.md) to molecules.
+With these three tools the course leaves the systems that can be solved exactly. [Chapter 7](../ch07/01-multi-electron-atoms.md) applies the first two to atoms with more than one electron, and then to [molecules](../ch07/03-chemical-bond.md).
 
 ### Problems
 

@@ -74,7 +74,7 @@ def approx_roadmap():
                              r"$\langle E\rangle \geq E_0$: Lecture 6.1"], TEAL)
     box(x3, yb, 2.75, 1.25, ["perturbation theory", r"$\hat{H} = \hat{H}^{(0)} + \hat{H}^{(1)}$",
                              "correct in steps: 6.2, 6.3"], PURPLE)
-    box(x4, ym, 2.0, 1.3, ["chemistry", "orbitals, bonds, spectra", "Chapters 7 and 8"], ORANGE)
+    box(x4, ym, 2.0, 1.3, ["chemistry", "orbitals, bonds, spectra", "Chapter 7"], ORANGE)
     arrow((x1 + 0.95, ym), (x2 - 1.0, ym))
     arrow((x2 + 1.0, ym + 0.25), (x3 - 1.38, yt - 0.1), TEAL)
     arrow((x2 + 1.0, ym - 0.25), (x3 - 1.38, yb + 0.1), PURPLE)

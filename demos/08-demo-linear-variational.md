@@ -126,7 +126,7 @@ plt.show()
 ```
 
 - **Two equal levels split in two.** Alone, each well has the energy 0.5. Together they give one level below and one above: the two-level problem of Lecture 6.1 with $\Delta = 0$.
-- **The lower state has no node between the wells**; the upper one changes sign there. Replace the wells by two protons and the Gaussians by 1s orbitals, and these are the bonding and antibonding orbitals of H$_2^+$ ([Chapter 8](../ch08/02-hydrogen-molecule-ion.md)).
+- **The lower state has no node between the wells**; the upper one changes sign there. Replace the wells by two protons and the Gaussians by 1s orbitals, and these are the bonding and antibonding orbitals of H$_2^+$ ([Chapter 7](../ch07/03-chemical-bond.md)).
 - **Two functions already come close** to the exact levels. More functions close the rest of the gap:
 
 ```{code-cell} python

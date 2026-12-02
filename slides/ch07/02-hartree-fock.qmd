@@ -6,7 +6,7 @@ format:
   revealjs:
     theme: [default, ../theme.scss]
     slide-number: c/t
-    incremental: true
+    incremental: false
     width: 1280
     height: 720
     transition: fade
@@ -16,125 +16,172 @@ format:
       buttons: true
     preview-links: auto
     footer: "Chem 3240 · Quantum Mechanics"
+    html-math-method: katex
 resources:
   - ../../ch07/images
 ---
 
-## The Many-Electron Problem
+## Who finds the orbitals?
 
-- The Schrodinger equation is **unsolvable** for $N > 1$ electrons.
+- Lecture 7.1 took the orbitals on trust. For lithium it **froze** the 1s core and solved for the third electron
+- But the core feels the outer electron too
+- **Hartree's idea**: every electron moves in the field of the nucleus and the **average cloud** of all the others
+- The clouds are made of the orbitals, and the orbitals are shaped by the clouds
+- Orbitals that reproduce the field they were calculated in are **self-consistent**
 
-- The culprit: **electron, electron repulsion** couples every coordinate.
+## Replace the repulsion by its average
 
-- **Idea:** let each electron feel only the **average field** of all the others.
-- A many-body problem becomes many **one-electron** problems.
+For electron 1 of helium, the trouble is the term $1/r_{12}$: it needs to know where electron 2 is
 
-## The Slater Determinant
+$$\underbrace{\frac{1}{r_{12}}}_{\text{where electron 2 is at this instant}} \quad\longrightarrow\quad \underbrace{J(\vec{r}_1) = \int\left|\phi(\vec{r}_2)\right|^2\,\frac{1}{r_{12}}\,d\tau_2}_{\text{averaged over everywhere electron 2 can be}}$$
 
-- The total wavefunction must be **antisymmetric** (Pauli).
+- $|\phi(\vec{r}_2)|^2\,d\tau_2$ is the probability of finding electron 2 in $d\tau_2$ (Born rule): $J$ is an **average** of the repulsion
+- Electron 1 now moves in a **fixed** potential: a one-electron problem
+- The price: electron 1 no longer responds to where electron 2 really is
 
-::: {.fragment}
-$$\Psi(1, 2, \ldots, N) = \frac{1}{\sqrt{N!}}
-\begin{vmatrix}
-\psi_1(1) & \psi_2(1) & \cdots & \psi_N(1) \\
-\psi_1(2) & \psi_2(2) & \cdots & \psi_N(2) \\
-\vdots & \vdots & \ddots & \vdots \\
-\psi_1(N) & \psi_2(N) & \cdots & \psi_N(N)
-\end{vmatrix}$$
-:::
-
-- Swapping two electrons **swaps rows**, flipping the sign automatically.
-
-## The Hartree-Fock Equation
-
-- Each orbital is an **eigenfunction** of one effective operator.
-
-::: {.fragment}
-$$\hat{F}\,\psi_i = \varepsilon_i\,\psi_i$$
-:::
-
-- $\hat{F}$ is the **Fock operator**.
-- $\varepsilon_i$ are the **orbital energies**.
-
-## Inside the Fock Operator
-
-$$\hat{F} = \hat{h} + \sum_{j}\left(\hat{J}_j - \hat{K}_j\right)$$
-
-- $\hat{h}$: **kinetic energy** plus **nuclear attraction**.
-
-- $\hat{J}_j$: **Coulomb** operator, classical electron, electron repulsion.
-
-- $\hat{K}_j$: **exchange** operator, a purely **quantum** effect with no classical analogue.
-
-## The Self-Consistent Field
+## One electron in the cloud of the other
 
 :::: {.columns}
-::: {.column width="48%"}
-![](../../ch07/images/HF_iter.png)
-:::
 ::: {.column width="52%"}
-$\hat{F}$ depends on the very orbitals it determines, so we **iterate**:
+![](../../ch07/images/mean_field_helium.png){width="100%"}
+:::
+::: {.column width="48%"}
+::: {.keyeq}
+$$\left[-\frac{1}{2}\nabla^2 - \frac{2}{r} + J(r)\right]\phi = \varepsilon\,\phi$$
+:::
 
-1. **Guess** the orbitals $\psi_i$.
-2. **Build** the Fock operator $\hat{F}$.
-3. **Solve** $\hat{F}\psi_i = \varepsilon_i\psi_i$.
-4. **Repeat** until the orbitals stop changing.
+- Helium: $J(r)$ is the repulsion from the cloud $|\phi|^2$ of the other electron
+- Near the nucleus the electron sees a charge of 2, far away a charge of 1
+- $J(r)$ is built from $\phi$, the function we are solving for
 :::
 ::::
 
-## The Mean Field in Action
+## The self-consistent field
+
+![](../../ch07/images/scf_loop.png){.nostretch width="84%" fig-align="center"}
+
+- The equation cannot be solved in one step, so it is solved in a **loop**
+- Each cycle is an ordinary one-electron problem in a known potential
+- The loop ends when the orbitals that come out are the orbitals that went in
+
+## The loop at work: helium
+
+![](../../ch07/images/scf_helium.gif){.nostretch width="66%" fig-align="center"}
+
+- Start with no cloud: the orbital of He$^+$. The first cloud pushes the electron outward
+- $-77.86$ eV, below the $-77.49$ eV of one exponential (6.1): the orbital is free in **shape**
+
+## The Hartree-Fock equations
+
+::: {.keyeq}
+$$\hat{F}\,\phi_i = \varepsilon_i\,\phi_i, \qquad\quad \hat{F} = \hat{h} + \sum_j\left(2\hat{J}_j - \hat{K}_j\right)$$
+:::
+
+- The same idea with a **Slater determinant** in place of a product
+- $\hat{h}$: kinetic energy and attraction to the nucleus
+- $\hat{J}_j$: repulsion from the **cloud** of orbital $j$, which holds two electrons
+- $\hat{K}_j$: **exchange**. Electrons of the same spin stay apart (the Fermi hole), so they repel less
+- The best that **one determinant** can do
+
+## In a basis: the matrix problem of 6.1
+
+::: {.keyeq}
+$$\phi_i = \sum_\mu c_{\mu i}\,\chi_\mu \quad\Longrightarrow\quad \mathbf{F}\,\mathbf{c} = \varepsilon\,\mathbf{S}\,\mathbf{c}$$
+:::
+
+- $\chi_\mu$: fixed **basis functions**, Gaussians centered on the nuclei. Only the coefficients are unknown
+- $\mathbf{F}$ and $\mathbf{S}$: the matrices $\mathbf{H}$ and $\mathbf{S}$ of Lecture 6.1, with $\hat{F}$ as the Hamiltonian
+- $\mathbf{F}$ depends on the coefficients: one eigenvalue problem **per cycle**
+- This is what a quantum chemistry program does, for atoms and for molecules
+
+## Orbital energies are ionization energies
 
 :::: {.columns}
 ::: {.column width="50%"}
-![](../../ch07/images/HF_He.png)
+![](../../ch07/images/koopmans.png){width="100%"}
 :::
 ::: {.column width="50%"}
-- **Helium:** the simplest closed-shell test.
+Remove an electron from orbital $i$, the others unchanged: the energy rises by $-\varepsilon_i$
 
-- Each $1s$ electron moves in the **average field** of the other.
+$$E_{\text{kin}} = h\nu - E_{\text{binding}}$$
 
-- The two-electron problem splits into **two one-electron** problems.
+- The photoelectric effect (1.3) on a gas, with X-rays
+- Agreement within a few percent, from 16 eV to 3200 eV
+- Shells are **measured**: argon gives five groups of electrons
 :::
 ::::
 
-## The Effective Potential
+## Example: photoelectrons from neon
+
+::: {.worked}
+X-rays of 1253.6 eV strike neon. Hartree-Fock orbital energies: $-891.8$ (1s), $-52.5$ (2s), $-23.1$ eV (2p). Kinetic energies of the ejected electrons?
+:::
+
+:::: {.fragment}
+
+::: {.soln}
+$E_{\text{kin}} = h\nu + \varepsilon_i$
+
+| orbital | predicted (eV) | measured (eV) |
+|:--------|:--------------:|:-------------:|
+| 1s | 361.8 | 383.4 |
+| 2s | 1201.1 | 1205.1 |
+| 2p | 1230.5 | 1232.0 |
+:::
+
+- Three peaks, as observed. The inner electron is worst: when it leaves, the others relax the most
+
+::::
+
+## Independent electrons
+
+![](../../ch07/images/coulomb_hole.png){.nostretch width="60%" fig-align="center"}
+
+$$P(1, 2) = |\phi(\vec{r}_1)|^2\,|\phi(\vec{r}_2)|^2$$
+
+- Hartree-Fock: a **product**. The position of electron 1 says nothing about electron 2
+- The real atom: electron 2 avoids electron 1's side (red) and favors the far side (teal)
+
+## What is left out: correlation
 
 :::: {.columns}
-::: {.column width="50%"}
-![](../../ch07/images/V_eff.png)
+::: {.column width="52%"}
+![](../../ch07/images/helium_ladder.png){width="100%"}
 :::
-::: {.column width="50%"}
-- One electron feels the bare **nuclear attraction**...
+::: {.column width="48%"}
+::: {.keyeq}
+$$E_{\text{corr}} = E_{\text{exact}} - E_{\text{HF}}$$
+:::
 
-- ...**screened** by the averaged charge cloud of the other.
-
-- The net pull is **weaker** than the bare nucleus: **shielding**.
+- Each electron sees only the **average** of the others
+- Real electrons dodge each other from moment to moment
+- Helium: 1.14 eV, 1.4% of the total, but 110 kJ/mol: the size of a chemical bond
 :::
 ::::
 
-## The Total Energy
+## Where it works, where it fails
 
-$$E_{HF} = \sum_{i}\langle \psi_i | \hat{h} | \psi_i \rangle + \frac{1}{2}\sum_{i,j}\left(J_{ij} - K_{ij}\right)$$
+| Hartree-Fock does well | Hartree-Fock does poorly |
+|:-------------------------------------------|:-------------------------------------------|
+| total energies, to about 1% | bond energies, often a third too small |
+| shapes and sizes of orbitals, shells | breaking a bond into atoms |
+| orbital and ionization energies | attraction between closed-shell atoms |
+| bond lengths and molecular shapes | |
 
-- $J_{ij}$: **Coulomb** integral, classical repulsion.
-- $K_{ij}$: **exchange** integral, lowers the energy.
+- Chemistry is energy **differences** of a few eV, between totals of thousands
+- Correlation is worth 1 to 2 eV for every pair of electrons
 
-- The factor $\tfrac{1}{2}$ removes **double counting** of each pair.
+## Beyond Hartree-Fock: the tools of Chapter 6
 
-## Strengths and Limits
+| method | idea | tool |
+|:--------------|:----------------------------------------------------|:----------|
+| MP2 | the missing repulsion as a perturbation, to second order | 6.2 |
+| configuration interaction | mix several determinants: a matrix eigenvalue problem | 6.1 |
+| density functional theory | one determinant, exchange and correlation from the density | a model |
 
-**Strengths**
-
-- **Efficient:** intractable many-body problem becomes coupled one-electron equations.
-- **Exchange** is captured **exactly** through the determinant.
-
-::: {.fragment}
-**Limits**
-
-- **No dynamic correlation:** each electron sees only the *average*, not instantaneous, positions.
-- **Post-HF** methods (MP2, CCSD) add correlation on top.
-:::
+- All of them start from the Hartree-Fock orbitals
+- Next: put several nuclei in $\hat{h}$ and the same loop gives **molecular orbitals**
 
 # Takeaway {.center}
 
-> Hartree-Fock replaces the impossible many-body problem with a **self-consistent** set of one-electron equations, where each electron moves in the **averaged field** of all the others. The **Slater determinant** enforces antisymmetry and captures **exchange exactly**, but **correlation** only on average.
+> Each electron moves in the field of the nucleus and the average cloud of the others. The cloud comes from the orbitals and the orbitals from the cloud, so the equations are solved in a loop until the two agree. With a Slater determinant this is the Hartree-Fock method, and in a basis of Gaussians it is the matrix problem of Lecture 6.1 solved once per cycle. Its orbital energies are the ionization energies seen in photoelectron spectra. What it misses is correlation, the way electrons avoid each other from moment to moment: about 1% of the energy, and the size of a chemical bond.

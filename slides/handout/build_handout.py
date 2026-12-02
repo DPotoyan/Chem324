@@ -6,7 +6,7 @@ CH_TITLES={
  'ch01':'Chapter 1: Intro to Quantum Mechanics','ch02':'Chapter 2: Waves and the Wave Equation',
  'ch03':'Chapter 3: The Schrodinger Equation','ch04':'Chapter 4: Model Systems',
  'ch05':'Chapter 5: The Hydrogen Atom','ch06':'Chapter 6: Approximation Methods',
- 'ch07':'Chapter 7: Multi-Electron Atoms','ch08':'Chapter 8: Molecular Orbital Theory'}
+ 'ch07':'Chapter 7: Many-Electron Atoms and Molecules'}
 
 FRONT='''---
 title: "Chem 3240: Quantum Mechanics"

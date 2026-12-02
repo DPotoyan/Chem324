@@ -477,7 +477,7 @@ Fig. The same point (red) and the same function, the cosine of the angle from th
 
 - The atom cannot tell which axis we drew. So the dumbbell along $x$ is a solution of the same Schrödinger equation, with the same energy $E_n$ and the same $l = 1$, and so is a dumbbell along $y$ or along any other direction.
 - The dumbbell along $z$ is $Y_1^0$, and its orbital is called $p_z$. The dumbbells along $x$ and $y$ are called $p_x$ and $p_y$.
-- A direction becomes special only when something outside the atom marks it. A magnetic field along $z$ gives the three $m$ states three different energies ([Spin](03-spin.md)); then they are no longer one level, and the $m$ states are the ones to use. A neighbouring atom on the $x$ axis marks $x$; then $p_x$, which points at the neighbour, is the natural one ([Chapter 8](../ch08/01-born-oppenheimer-approximation.md)).
+- A direction becomes special only when something outside the atom marks it. A magnetic field along $z$ gives the three $m$ states three different energies ([Spin](03-spin.md)); then they are no longer one level, and the $m$ states are the ones to use. A neighbouring atom on the $x$ axis marks $x$; then $p_x$, which points at the neighbour, is the natural one ([Chapter 7](../ch07/03-chemical-bond.md)).
 
 One thing does not add up yet. A level with $l = 1$ holds three independent angular functions, and we already have three: $Y_1^{+1}$, $Y_1^{0}$, $Y_1^{-1}$. The dumbbell along $x$ cannot be a fourth. It must be made of the three we have.
 
@@ -574,7 +574,7 @@ plt.show()
 Fig. Top: the angular densities $\lvert Y_1^m\rvert^2$ of the three $L_z$ eigenstates with $l = 1$, drawn as surfaces whose distance from the origin in each direction is the density in that direction: two rings and a dumbbell. Bottom: the three real orbitals $p_x$, $p_y$, $p_z$, coloured by the sign of the wavefunction (teal positive, orange negative).
 
 - The two rings become two dumbbells. Nothing was added or lost: $p_x$ and $p_y$ span the same two-dimensional space as $Y_1^{+1}$ and $Y_1^{-1}$.
-- Each real $p$ orbital has one **nodal plane**, where $x$, $y$ or $z$ is zero, and changes sign across it. The sign is not visible in the density, but it matters whenever two orbitals overlap: bonding in [Chapter 8](../ch08/01-born-oppenheimer-approximation.md) is built on it.
+- Each real $p$ orbital has one **nodal plane**, where $x$, $y$ or $z$ is zero, and changes sign across it. The sign is not visible in the density, but it matters whenever two orbitals overlap: bonding in [Chapter 7](../ch07/03-chemical-bond.md) is built on it.
 - These surfaces show the angular part only. They say nothing about size; the radial factor $R_{n1}$ does that, and 2p and 3p have the same three shapes.
 - Add the three densities of either row and the direction drops out: $\lvert p_x\rvert^2 + \lvert p_y\rvert^2 + \lvert p_z\rvert^2 = \frac{3}{4\pi}\,\frac{x^2 + y^2 + z^2}{r^2} = \frac{3}{4\pi}$, and $\sum_m\lvert Y_1^m\rvert^2$ gives the same constant. A filled $p$ shell is spherical whichever set is used (Unsöld's theorem), which is why a closed-shell atom has no preferred direction.
 
@@ -803,7 +803,7 @@ Every real orbital with $n \leq 3$, as a cloud of positions drawn from $\lvert\p
 | point cloud | the density itself | the sign unless coloured, the nodes unless cut open |
 
 - No picture is the orbital. The orbital is a function of three coordinates; each drawing projects one aspect of it. The textbook "shapes" are angular surfaces or boundary surfaces, and the "sizes" are 90% radii.
-- The sign is physics, not decoration. $\lvert\psi\rvert^2$ hides it, but the overlap of two orbitals, $\int\psi_A\psi_B\,dV$, depends on it, and that overlap is bonding ([Chapter 8](../ch08/01-born-oppenheimer-approximation.md)). Drawings of $\psi$ colour the lobes; drawings of the density do not.
+- The sign is physics, not decoration. $\lvert\psi\rvert^2$ hides it, but the overlap of two orbitals, $\int\psi_A\psi_B\,dV$, depends on it, and that overlap is bonding ([Chapter 7](../ch07/03-chemical-bond.md)). Drawings of $\psi$ colour the lobes; drawings of the density do not.
 - Real or complex is a choice of axes in a degenerate level. Nothing about the atom changes; what changes is which question the picture answers.
 - The next lecture adds what the Schrödinger equation left out: the electron's own angular momentum, **spin**, which doubles every orbital and, in a magnetic field, separates the $m$ states that this lecture combined ([Spin](03-spin.md)).
 

@@ -48,20 +48,12 @@ One reveal.js deck per lecture, distilled from the corresponding lecture page. P
 - <a href="https://dpotoyan.github.io/Chem324/slides/ch06/02-perturbation-theory.html">Perturbation Theory</a>
 - <a href="https://dpotoyan.github.io/Chem324/slides/ch06/03-time-dependent-perturbation-and-selection-rules.html">Time-Dependent Perturbations and Selection Rules</a>
 
-## Chapter 7
+## Chapter 7: Many-Electron Atoms and Molecules
 
-- <a href="https://dpotoyan.github.io/Chem324/slides/ch07/01-multi-electron-atoms.html">Multi Electron Atoms</a>
-- <a href="https://dpotoyan.github.io/Chem324/slides/ch07/02-hartree-fock.html">Hartree Fock</a>
-- <a href="https://dpotoyan.github.io/Chem324/slides/ch07/03-angular-momentum-and-term-symbols.html">Angular Momentum and Term Symbols</a>
-
-## Chapter 8
-
-- <a href="https://dpotoyan.github.io/Chem324/slides/ch08/01-born-oppenheimer-approximation.html">Born Oppenheimer Approximation</a>
-- <a href="https://dpotoyan.github.io/Chem324/slides/ch08/02-hydrogen-molecule-ion.html">Hydrogen Molecule Ion</a>
-- <a href="https://dpotoyan.github.io/Chem324/slides/ch08/03-hydrogen-molecule.html">Hydrogen Molecule</a>
-- <a href="https://dpotoyan.github.io/Chem324/slides/ch08/04-polyatomic-molecules.html">Polyatomic Molecules</a>
-- <a href="https://dpotoyan.github.io/Chem324/slides/ch08/05-huckel-theory.html">Huckel Theory</a>
-- <a href="https://dpotoyan.github.io/Chem324/slides/ch08/06-dipole-moments-and-ionic-bonding.html">Dipole Moments and Ionic Bonding</a>
+- <a href="https://dpotoyan.github.io/Chem324/slides/ch07/01-multi-electron-atoms.html">Many-Electron Atoms</a>
+- <a href="https://dpotoyan.github.io/Chem324/slides/ch07/02-hartree-fock.html">The Hartree-Fock Method</a>
+- <a href="https://dpotoyan.github.io/Chem324/slides/ch07/03-chemical-bond.html">The Chemical Bond</a>
+- <a href="https://dpotoyan.github.io/Chem324/slides/ch07/04-molecular-orbitals.html">Molecular Orbitals</a>
 
 ## Appendix A: Mathematical Background
 

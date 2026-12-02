@@ -992,7 +992,7 @@ Fig. The two ways to add the orbital and the spin angular momentum of a p electr
 - **The squaring trick is the law of cosines.** In a triangle the third side fixes the angle between the other two, which here is $\vec{L}\cdot\vec{S}$. For a p electron the squared lengths are $2\hbar^2$ for $\vec{L}$, $\frac{3}{4}\hbar^2$ for $\vec{S}$, and $\frac{15}{4}\hbar^2$ or $\frac{3}{4}\hbar^2$ for $\vec{J}$. So $\vec{L}\cdot\vec{S} = +\frac{1}{2}\hbar^2$ when $j = \frac{3}{2}$ and $-\hbar^2$ when $j = \frac{1}{2}$: the energies $+\frac{1}{2}A$ and $-A$ of the box.
 - **$\vec{L}$ and $\vec{S}$ circle around $\vec{J}$.** The coupling turns the triangle about $\vec{J}$. The $z$ components of $\vec{L}$ and $\vec{S}$ change all the while, which is the picture behind "$m_l$ and $m_s$ are not sharp". $\vec{J}$ stays put.
 - **Never exactly parallel.** The lengths $\sqrt{j(j+1)}\,\hbar$ do not let the two arrows line up, just as no angular momentum lies exactly along $z$. "Parallel" and "antiparallel" are short names for these two triangles.
-- **The general rule.** Two angular momenta with quantum numbers $j_1$ and $j_2$ add to $j = j_1 + j_2,\ j_1 + j_2 - 1,\ \dots,\ \lvert j_1 - j_2\rvert$, from as parallel as possible to as opposed as possible in steps of one. With $s = \frac{1}{2}$ only two values are left. [Lecture 7.3](../ch07/03-angular-momentum-and-term-symbols.md) adds the spins and the orbital momenta of several electrons the same way.
+- **The general rule.** Two angular momenta with quantum numbers $j_1$ and $j_2$ add to $j = j_1 + j_2,\ j_1 + j_2 - 1,\ \dots,\ \lvert j_1 - j_2\rvert$, from as parallel as possible to as opposed as possible in steps of one. With $s = \frac{1}{2}$ only two values are left. [Lecture 7.3](../ch07/05-angular-momentum-and-term-symbols.md) adds the spins and the orbital momenta of several electrons the same way.
 
 #### Adding $l = 1$ and $s = \frac{1}{2}$: count the states
 
@@ -1072,7 +1072,7 @@ where $L$ is the capital letter of $l$ (S, P, D, F for $l = 0, 1, 2, 3$), the su
 | d | 2 | $^2D_{3/2}$, $^2D_{5/2}$ | 4, 6 | $-\frac{3}{2}A$, $+A$ |
 | f | 3 | $^2F_{5/2}$, $^2F_{7/2}$ | 6, 8 | $-2A$, $+\frac{3}{2}A$ |
 
-For atoms with several electrons the same symbol is built from the total spin and total orbital angular momentum ([Lecture 7.3](../ch07/03-angular-momentum-and-term-symbols.md)).
+For atoms with several electrons the same symbol is built from the total spin and total orbital angular momentum ([Lecture 7.3](../ch07/05-angular-momentum-and-term-symbols.md)).
 
 ```{code-cell} python
 :tags: [hide-input]

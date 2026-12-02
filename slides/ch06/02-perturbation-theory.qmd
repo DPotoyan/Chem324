@@ -160,11 +160,13 @@ $$E_1^{(1)} = 0.387\,V_b, \qquad E_2^{(1)} = 0.049\,V_b, \qquad E_3^{(1)} = 0.30
 
 ## Second order: levels repel
 
+Four levels of $\hat{H}^{(0)}$, every pair coupled by the same matrix element $\langle k|\hat{H}^{(1)}|n\rangle = v$
+
 ```{=html}
 <div id="lr-live" style="width: 1060px; margin: 0 auto;"></div>
 <script type="module">
   import widget from "../../widgets/level_repulsion.mjs";
-  const opts = { fontSize: "19px", level: 1, coupling: 0.35, note: false };
+  const opts = { fontSize: "19px", level: 1, coupling: 0.35, note: false, status: false };
   widget.render({ model: { get: (k) => opts[k] }, el: document.getElementById("lr-live") });
 </script>
 ```

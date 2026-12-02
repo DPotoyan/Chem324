@@ -187,7 +187,7 @@ $$
 \hat{H}_{\text{nuc}} = \sum_{i=1}^{N} -\frac{\hbar^2}{2m_i}\nabla_i^2 + E(\mathbf{R}_1, \dots, \mathbf{R}_N)
 $$
 
-- With no external field, $E$ depends only on the **shape** of the molecule (its bond lengths and angles), not on where the molecule is or which way it points. That is what lets the motions separate. The full story of this approximation is in [Chapter 8](../ch08/01-born-oppenheimer-approximation.md).
+- With no external field, $E$ depends only on the **shape** of the molecule (its bond lengths and angles), not on where the molecule is or which way it points. That is what lets the motions separate. The full story of this approximation is in [Chapter 7](../ch07/03-chemical-bond.md).
 
 #### A sum of Hamiltonians gives a product of wavefunctions
 

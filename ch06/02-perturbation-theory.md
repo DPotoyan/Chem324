@@ -405,7 +405,7 @@ $$
 E_n^{(2)} = \sum_{k \neq n}\frac{\left|\langle k|\hat{H}^{(1)}|n\rangle\right|^2}{E_n^{(0)} - E_k^{(0)}}
 $$
 
-Pick a level, drag the others closer or farther, and change the coupling. Each bar is one term of the sum, the push on the picked level from one other level.
+In the widget the unperturbed Hamiltonian $\hat{H}^{(0)}$ has four levels, and the perturbation couples every pair of them with the same matrix element, $\langle k|\hat{H}^{(1)}|n\rangle = v$. Pick the level $n$, drag the others closer or farther, and change $v$. Each bar is one term of the sum, $v^2/(E_n^{(0)} - E_k^{(0)})$: the push on level $n$ from level $k$.
 
 ```{anywidget} ../widgets/level_repulsion.mjs
 {"level": 1, "coupling": 0.35}

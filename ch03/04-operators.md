@@ -643,7 +643,7 @@ $$
 $$
 A_{jk} = \langle \mathbf{e}_j \vert A \vert \mathbf{e}_k \rangle
 $$
-- In a basis of functions instead of grid points, the same sandwich builds the matrices that quantum chemistry programs diagonalize: $H_{mn} = \langle \phi_m \vert \hat{H} \vert \phi_n \rangle$ for a set of orbitals $\phi_n$ ([Hückel Theory](../ch08/05-huckel-theory.md)).
+- In a basis of functions instead of grid points, the same sandwich builds the matrices that quantum chemistry programs diagonalize: $H_{mn} = \langle \phi_m \vert \hat{H} \vert \phi_n \rangle$ for a set of orbitals $\phi_n$ ([Hückel Theory](../ch07/04-molecular-orbitals.md)).
 
 #### Diagonalizing a Hamiltonian
 
@@ -790,7 +790,7 @@ The matrix $R = \begin{pmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\th
 
 #### Problem 6: Butadiene as a matrix
 
-In Hückel theory ([Chapter 8](../ch08/05-huckel-theory.md)) the $\pi$ electrons of butadiene are described by the matrix
+In Hückel theory ([Chapter 7](../ch07/04-molecular-orbitals.md)) the $\pi$ electrons of butadiene are described by the matrix
 
 $$
 H = \begin{pmatrix} \alpha & \beta & 0 & 0 \\ \beta & \alpha & \beta & 0 \\ 0 & \beta & \alpha & \beta \\ 0 & 0 & \beta & \alpha \end{pmatrix}

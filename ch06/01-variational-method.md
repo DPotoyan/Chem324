@@ -12,7 +12,7 @@ kernelspec:
 - **The variational theorem.** Take any function $\phi$ that obeys the boundary conditions and compute its average energy. The result can never lie below the true ground-state energy: $\langle\phi|\hat{H}|\phi\rangle/\langle\phi|\phi\rangle \geq E_0$. Every guess gives an **upper bound**, so of two guesses the one with the lower energy is the better one.
 - **The recipe.** Put adjustable parameters in the guess, compute the energy as a function of them, and minimize. A Gaussian for hydrogen gives $-0.424\,E_h$ against the exact $-0.5$; a screened nuclear charge for helium gives $\zeta = 27/16$ and $-77.5$ eV against $-79.0$ eV.
 - **The linear variational method.** Write the guess as a sum of fixed **basis functions**, $\phi = \sum_n c_nf_n$, and vary only the coefficients. Minimizing turns the Schrödinger equation into the matrix problem $\mathbf{H}\mathbf{c} = E\,\mathbf{S}\mathbf{c}$, solved by the **secular determinant** $\det(\mathbf{H} - E\,\mathbf{S}) = 0$ or by one line of numpy. Adding basis functions can only lower the energy.
-- Two functions that mix give two levels pushed apart, $E_\pm$: one below both starting energies and one above. This **two-level problem** returns as perturbation theory in Lecture 6.2, as absorption of light in Lecture 6.3 and as the chemical bond in Chapter 8. Every electronic-structure program solves the same equation with thousands of basis functions.
+- Two functions that mix give two levels pushed apart, $E_\pm$: one below both starting energies and one above. This **two-level problem** returns as perturbation theory in Lecture 6.2, as absorption of light in Lecture 6.3 and as the chemical bond in Chapter 7. Every electronic-structure program solves the same equation with thousands of basis functions.
 
 :::
 
@@ -69,7 +69,7 @@ box(x3, yt, 2.75, 1.25, ["variational method", r"guess $\phi$, minimize $\langle
                          r"$\langle E\rangle \geq E_0$: Lecture 6.1"], TEAL)
 box(x3, yb, 2.75, 1.25, ["perturbation theory", r"$\hat{H} = \hat{H}^{(0)} + \hat{H}^{(1)}$",
                          "correct in steps: 6.2, 6.3"], PURPLE)
-box(x4, ym, 2.0, 1.3, ["chemistry", "orbitals, bonds, spectra", "Chapters 7 and 8"], ORANGE)
+box(x4, ym, 2.0, 1.3, ["chemistry", "orbitals, bonds, spectra", "Chapter 7"], ORANGE)
 arrow((x1 + 0.95, ym), (x2 - 1.0, ym))
 arrow((x2 + 1.0, ym + 0.25), (x3 - 1.38, yt - 0.1), TEAL)
 arrow((x2 + 1.0, ym - 0.25), (x3 - 1.38, yb + 0.1), PURPLE)
@@ -78,7 +78,7 @@ arrow((x3 + 1.38, yb + 0.1), (x4 - 1.0, ym - 0.25), PURPLE)
 plt.show()
 ```
 
-Fig. The plan of the chapter. Beyond the exactly solved models there are two ways forward: guess the wavefunction and improve the guess (the variational method), or start from a solved problem and correct it step by step (perturbation theory). Both lead to the atoms and molecules of Chapters 7 and 8.
+Fig. The plan of the chapter. Beyond the exactly solved models there are two ways forward: guess the wavefunction and improve the guess (the variational method), or start from a solved problem and correct it step by step (perturbation theory). Both lead to the atoms and molecules of Chapter 7.
 
 - **The variational method** asks for a guess of the wavefunction. It returns an energy that is guaranteed to be too high, so guesses can be ranked and improved.
 - **Perturbation theory** asks for a solved problem close to the real one. It returns corrections to the energies and states, order by order ([Lecture 6.2](02-perturbation-theory.md)), and with a perturbation that changes in time it explains how light moves molecules between levels ([Lecture 6.3](03-time-dependent-perturbation-and-selection-rules.md)).
@@ -742,7 +742,7 @@ Fig. The two-level problem. Left: the levels $E_1$ and $E_2$ before mixing, and 
 
 - **Mixing pushes the levels apart.** $E_-$ lies below both starting levels and $E_+$ above both. The lower state gains exactly what the upper one loses.
 - **The roots are the extremes of the energy.** The curve on the right is the variational energy of every possible mixture. Finding its minimum and solving the eigenvalue problem are the same task.
-- **Equal levels make the chemical bond.** Two identical atomic orbitals on neighboring atoms have $\Delta E = 0$. Chemists write their energy $\alpha$ and their coupling $\beta$, so the two levels are $\alpha \pm \beta$, and the lower mixture is the bond ([Chapter 8](../ch08/02-hydrogen-molecule-ion.md)).
+- **Equal levels make the chemical bond.** Two identical atomic orbitals on neighboring atoms have $\Delta E = 0$. Chemists write their energy $\alpha$ and their coupling $\beta$, so the two levels are $\alpha \pm \beta$, and the lower mixture is the bond ([Chapter 7](../ch07/03-chemical-bond.md)).
 - **Distant levels give perturbation theory.** The small push $v^2/\Delta E$, coupling squared over gap, is the second-order shift of [Lecture 6.2](02-perturbation-theory.md). [Lecture 6.3](03-time-dependent-perturbation-and-selection-rules.md) then drives the same two levels with light.
 
 Set the gap and turn the coupling on. The two bars in the middle are the mixed states, each split by how much of $f_1$ and of $f_2$ it holds, and the plot on the right follows the two roots.
@@ -863,7 +863,7 @@ Fig. Hydrogen from one to five Gaussians, each set with its best exponents. Left
 
 - **Three Gaussians recover 99.4% of the energy**, $-0.4970$ of $-0.5$ hartree, and five recover 99.96%.
 - **This is a basis set.** The name STO-3G on a quantum chemistry program's menu means three Gaussians standing in for each exponential orbital, exactly as here.
-- **Every electronic-structure program solves $\mathbf{H}\mathbf{c} = E\,\mathbf{S}\mathbf{c}$.** The basis functions are Gaussians on each atom, the matrices have thousands of rows, and the eigenvectors are the molecular orbitals ([Hartree-Fock](../ch07/02-hartree-fock.md), [Chapter 8](../ch08/02-hydrogen-molecule-ion.md)).
+- **Every electronic-structure program solves $\mathbf{H}\mathbf{c} = E\,\mathbf{S}\mathbf{c}$.** The basis functions are Gaussians on each atom, the matrices have thousands of rows, and the eigenvectors are the molecular orbitals ([Hartree-Fock](../ch07/02-hartree-fock.md), [Chapter 7](../ch07/03-chemical-bond.md)).
 
 The variational method needs a guess and returns a bound, with no estimate of how far above the truth the bound lies. When the problem is a small change to one that is already solved, no guess is needed: [perturbation theory](02-perturbation-theory.md) corrects the known answer directly.
 
@@ -972,7 +972,7 @@ $$
 E_+ - \alpha = \frac{\beta - \alpha S}{1 + S}, \qquad E_- - \alpha = -\frac{\beta - \alpha S}{1 - S}
 $$
 
-The two shifts have the same numerator and opposite signs, but the second is divided by the smaller number $1 - S$. For a bond, $\beta - \alpha S$ is negative: $f_1 + f_2$ is the bonding orbital, lowered by $|\beta - \alpha S|/(1 + S)$, and $f_1 - f_2$ is the antibonding orbital, raised by the larger amount $|\beta - \alpha S|/(1 - S)$. That asymmetry is why filling both orbitals, as in He$_2$, gives no bond ([Chapter 8](../ch08/03-hydrogen-molecule.md)).
+The two shifts have the same numerator and opposite signs, but the second is divided by the smaller number $1 - S$. For a bond, $\beta - \alpha S$ is negative: $f_1 + f_2$ is the bonding orbital, lowered by $|\beta - \alpha S|/(1 + S)$, and $f_1 - f_2$ is the antibonding orbital, raised by the larger amount $|\beta - \alpha S|/(1 - S)$. That asymmetry is why filling both orbitals, as in He$_2$, gives no bond ([Chapter 7](../ch07/03-chemical-bond.md)).
 :::
 
 #### Problem 6: Two-electron ions

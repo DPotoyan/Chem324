@@ -685,7 +685,7 @@ The hydrogen atom is solved: every level, every state. Three lectures build on i
 
 - **Shapes and sizes.** $|\psi_{nlm}|^2$ and the radial distribution $r^2R_{nl}^2$, the real orbitals $p_x$, $p_y$, $d_{xy}$, most probable and average distances: [Atomic Orbitals](02-atomic-orbitals.md).
 - **Spin.** The electron carries its own angular momentum, $s = \frac{1}{2}$, which the Schrödinger equation does not contain. It doubles every level, couples to the orbital motion (fine structure, a $10^{-4}$ eV splitting of the levels) and responds to magnetic fields: [Lecture 5.3](03-spin.md).
-- **More electrons.** Helium's two electrons repel each other and the exact solution is gone, but the hydrogen orbitals remain the language: [Chapter 7](../ch07/01-multi-electron-atoms.md) builds atoms from them, with the $l$ degeneracy lifted by screening, and [Chapter 8](../ch08/01-born-oppenheimer-approximation.md) builds molecules.
+- **More electrons.** Helium's two electrons repel each other and the exact solution is gone, but the hydrogen orbitals remain the language: [Chapter 7](../ch07/01-multi-electron-atoms.md) builds atoms from them, with the $l$ degeneracy lifted by screening, and then [molecules](../ch07/03-chemical-bond.md).
 
 ### Problems
 
