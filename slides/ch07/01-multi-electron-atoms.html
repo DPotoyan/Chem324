@@ -10,7 +10,7 @@
   <meta name="generator" content="quarto-1.11.9">
 
   <meta name="author" content="Davit Potoyan">
-  <title>Multi-Electron Atoms</title>
+  <title>Many-Electron Atoms</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -36,6 +36,22 @@
     }
   </style>
   <link rel="stylesheet" href="01-multi-electron-atoms_files/libs/revealjs/dist/theme/quarto-dc94b28e964d2c001f312a7e9aad6349.css">
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
   <link href="01-multi-electron-atoms_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="01-multi-electron-atoms_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="01-multi-electron-atoms_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -135,7 +151,7 @@
     <div class="slides">
 
 <section id="title-slide" class="quarto-title-block center">
-  <h1 class="title">Multi-Electron Atoms</h1>
+  <h1 class="title">Many-Electron Atoms</h1>
   <p class="subtitle">Chem 3240 · Lecture 7.1</p>
 
 <div class="quarto-title-authors">
@@ -147,155 +163,268 @@ Davit Potoyan
 </div>
 
 </section>
-<section id="why-helium-is-hard" class="slide level2">
-<h2>Why Helium Is Hard</h2>
-<div class="columns">
-<div class="column" style="width:50%;">
-<p><img data-src="../../ch07/images/HvsHe.png" style="width:100.0%"></p>
-</div><div class="column" style="width:50%;">
+<section id="from-one-electron-to-many" class="slide level2">
+<h2>From one electron to many</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="../../ch07/images/many_electron_roadmap.png" class="quarto-figure quarto-figure-center" style="width:74.0%"></p>
+</figure>
+</div>
+<p><span class="math display">\hat{H} = \sum_{i}\left(-\frac{1}{2}\nabla_i^2 - \frac{Z}{r_i}\right) + \sum_{i&lt;j}\frac{1}{r_{ij}}</span></p>
 <ul>
-<li class="fragment"><p>One extra <strong>electron-electron repulsion</strong> term couples the coordinates.</p></li>
-<li class="fragment"><p>The coordinates <strong>do not separate</strong>, so there is <strong>no exact analytical solution</strong>.</p></li>
-<li class="fragment"><p>We must <strong>approximate</strong> the many-electron wavefunction.</p></li>
+<li>One hydrogenlike atom per electron (solved), plus the <strong>repulsion</strong> that ties them together</li>
 </ul>
-</div></div>
 </section>
 <section id="the-orbital-approximation" class="slide level2">
-<h2>The Orbital Approximation</h2>
-<ul>
-<li class="fragment">Build the wavefunction from <strong>single-electron orbitals</strong>.</li>
-</ul>
-<div class="fragment">
-<p><span class="math display">\[\Psi(r_1, r_2, \ldots, r_n) \approx \phi_1(r_1)\phi_2(r_2)\cdots\phi_n(r_n)\]</span></p>
+<h2>The orbital approximation</h2>
+<div class="keyeq">
+<p><span class="math display">\Psi(1, 2, \dots, N) \approx \phi_a(1)\,\phi_b(2)\cdots\phi_k(N)</span></p>
 </div>
 <ul>
-<li class="fragment">Each <span class="math inline">\(\phi_i(r)\)</span> is an <strong>atomic orbital</strong> holding one electron.</li>
-<li class="fragment">Orbitals come from <strong>computation</strong> (for example, variationally).</li>
+<li><span class="math inline">(1)</span>: the coordinates of electron 1. Each <span class="math inline">\phi</span> is an <strong>orbital</strong>, a wavefunction of one electron</li>
+<li>The list of occupied orbitals is the <strong>configuration</strong>: <span class="math inline">1s^2</span> for helium, <span class="math inline">1s^2\,2s</span> for lithium</li>
+<li>Helium (6.1): two 1s orbitals with charge <span class="math inline">\zeta = 27/16</span> give <span class="math inline">-77.5</span> eV. Measured: <span class="math inline">-79.0</span> eV</li>
+<li>A product still says <strong>which</strong> electron is in which orbital. That cannot be right</li>
 </ul>
 </section>
-<section id="three-problems-with-a-plain-product" class="slide level2">
-<h2>Three Problems With a Plain Product</h2>
-<p>For helium, <span class="math inline">\(\Psi(r_1,r_2) \approx \phi_1(r_1)\phi_2(r_2)\)</span> fails because of:</p>
+<section id="electrons-are-identical" class="slide level2">
+<h2>Electrons are identical</h2>
+<p>No experiment can tell electron 1 from electron 2:</p>
+<p><span class="math display">|\Psi(2, 1)|^2 = |\Psi(1, 2)|^2 \quad\Longrightarrow\quad \Psi(2, 1) = \pm\,\Psi(1, 2)</span></p>
 <ul>
-<li class="fragment"><p><strong>Indistinguishability</strong>: cannot label “electron 1” with “orbital 1”.</p></li>
-<li class="fragment"><p><strong>Spin</strong>: a spin function is needed so the total state is antisymmetric.</p></li>
-<li class="fragment"><p><strong>Correlation</strong>: a product assumes electrons move independently.</p></li>
+<li>Plus: <strong>symmetric</strong> under exchange. Minus: <strong>antisymmetric</strong></li>
+<li>A product of two different orbitals, <span class="math inline">a(1)\,b(2)</span>, is neither. Two combinations are:</li>
 </ul>
+<p><span class="math display">\Psi_\pm(1, 2) = \frac{1}{\sqrt{2}}\left[a(1)\,b(2) \pm b(1)\,a(2)\right]</span></p>
 </section>
-<section id="antisymmetry-requirement" class="slide level2">
-<h2>Antisymmetry Requirement</h2>
-<ul>
-<li class="fragment">Electrons are <strong>fermions</strong>: swapping two must flip the sign.</li>
-</ul>
-<div class="fragment">
-<p><span class="math display">\[\Psi(\ldots, r_m, \ldots, r_n, \ldots) = -\Psi(\ldots, r_n, \ldots, r_m, \ldots)\]</span></p>
+<section id="where-the-two-particles-are" class="slide level2">
+<h2>Where the two particles are</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="../../ch07/images/exchange_maps.png" class="quarto-figure quarto-figure-center" style="width:70.0%"></p>
+</figure>
 </div>
-<div class="fragment">
 <ul>
-<li class="fragment">Antisymmetrized helium spatial part: <span class="math display">\[\Psi(r_1,r_2) \propto \phi_1(r_1)\phi_2(r_2) - \phi_1(r_2)\phi_2(r_1)\]</span></li>
+<li>Two particles in a box (<span class="math inline">n = 1</span> and <span class="math inline">n = 2</span>). On the dashed line they are at the same place</li>
+<li>Symmetric: found <strong>together</strong>. Antisymmetric: <strong>never</strong> at the same place, the <strong>Fermi hole</strong></li>
+<li>No force acts between them: the symmetry of the wavefunction does it</li>
 </ul>
-</div>
 </section>
-<section id="spin-pairs-with-space" class="slide level2">
-<h2>Spin Pairs With Space</h2>
-<ul>
-<li class="fragment"><p>Total wavefunction = <strong>spatial</strong> times <strong>spin</strong>, and must be <strong>antisymmetric</strong>.</p></li>
-<li class="fragment"><p><strong>Symmetric</strong> space pairs with <strong>antisymmetric</strong> spin.</p></li>
-<li class="fragment"><p><strong>Antisymmetric</strong> space pairs with <strong>symmetric</strong> spin.</p></li>
-</ul>
-<div class="fragment">
-<ul>
-<li class="fragment">This is the <strong>Pauli exclusion principle</strong>: &gt; No two electrons can possess identical sets of quantum numbers.</li>
-</ul>
+<section id="the-pauli-principle" class="slide level2">
+<h2>The Pauli principle</h2>
+<div class="keyeq">
+<p><span class="math display">\Psi(2, 1) = -\,\Psi(1, 2)</span></p>
 </div>
-</section>
-<section id="slater-determinant" class="slide level2">
-<h2>Slater Determinant</h2>
 <ul>
-<li class="fragment">A compact, universal way to enforce antisymmetry.</li>
+<li>The wavefunction of electrons <strong>changes sign</strong> when any two of them are exchanged</li>
+<li>Exchanged means <strong>position and spin</strong> together</li>
+<li>A new postulate. It holds for every particle of half-integer spin (<strong>fermions</strong>)</li>
 </ul>
-<div class="fragment">
-<p><span class="math display">\[\Psi(r_1,\ldots, r_n) = \frac{1}{\sqrt{n!}}
+</section>
+<section id="heliums-ground-state" class="slide level2">
+<h2>Helium’s ground state</h2>
+<p>Both electrons in 1s: the space part is symmetric, so the spin part must carry the minus sign</p>
+<p><span class="math display">\Psi_{\text{He}} = 1s(1)\,1s(2)\times\frac{1}{\sqrt{2}}\left[\alpha(1)\,\beta(2) - \beta(1)\,\alpha(2)\right]</span></p>
+<ul>
+<li>Two electrons in one orbital must have <strong>opposite spins</strong></li>
+<li>Both spins up, <span class="math inline">\alpha(1)\,\alpha(2)</span>, is symmetric: the total would be symmetric, not allowed</li>
+<li><strong>Exclusion principle</strong>: no two electrons in the same <strong>spin orbital</strong> (orbital times <span class="math inline">\alpha</span> or <span class="math inline">\beta</span>)</li>
+</ul>
+</section>
+<section id="the-slater-determinant" class="slide level2">
+<h2>The Slater determinant</h2>
+<p><span class="math display">\Psi_{\text{He}} = \frac{1}{\sqrt{2}}
 \begin{vmatrix}
-\chi_1(1) &amp; \chi_2(1) &amp; \cdots &amp; \chi_n(1) \\
-\chi_1(2) &amp; \chi_2(2) &amp; \cdots &amp; \chi_n(2) \\
-\vdots    &amp; \vdots    &amp; \ddots &amp; \vdots    \\
-\chi_1(n) &amp; \chi_2(n) &amp; \cdots &amp; \chi_n(n)
-\end{vmatrix}\]</span></p>
+1s(1)\,\alpha(1) &amp; 1s(1)\,\beta(1)\\
+1s(2)\,\alpha(2) &amp; 1s(2)\,\beta(2)
+\end{vmatrix}</span></p>
+<div class="keyeq">
+<p><span class="math display">\Psi(1, \dots, N) = \frac{1}{\sqrt{N!}}
+\begin{vmatrix}
+\chi_1(1) &amp; \cdots &amp; \chi_N(1)\\
+\vdots &amp; &amp; \vdots\\
+\chi_1(N) &amp; \cdots &amp; \chi_N(N)
+\end{vmatrix}</span></p>
 </div>
 <ul>
-<li class="fragment"><span class="math inline">\(\chi_j(i)\)</span> is a <strong>spin-orbital</strong>; swapping two rows flips the sign.</li>
+<li>One <strong>column</strong> per spin orbital <span class="math inline">\chi</span>, one <strong>row</strong> per electron</li>
+<li>Swap two electrons: two rows swap, the <strong>sign changes</strong></li>
+<li>Two electrons in one spin orbital: two equal columns, <strong>zero</strong></li>
 </ul>
 </section>
-<section id="singlets-and-triplets" class="slide level2">
-<h2>Singlets and Triplets</h2>
-<div class="columns">
-<div class="column" style="width:50%;">
-<p><img data-src="../../ch07/images/He_exc1.png" style="width:100.0%"></p>
-</div><div class="column" style="width:50%;">
-<p>For <span class="math inline">\(1s2s\)</span> helium, the spatial part is symmetric <strong>or</strong> antisymmetric:</p>
+<section id="example-why-lithium-needs-a-2s-orbital" class="slide level2">
+<h2>Example: why lithium needs a 2s orbital</h2>
+<div class="worked">
+<p>Lithium has three electrons. Why is its ground state not <span class="math inline">1s^3</span>?</p>
+</div>
+<div class="fragment">
+<div class="soln">
+<p><span class="math display">\frac{1}{\sqrt{6}}
+\begin{vmatrix}
+1s(1)\alpha(1) &amp; 1s(1)\beta(1) &amp; 1s(1)\alpha(1)\\
+1s(2)\alpha(2) &amp; 1s(2)\beta(2) &amp; 1s(2)\alpha(2)\\
+1s(3)\alpha(3) &amp; 1s(3)\beta(3) &amp; 1s(3)\alpha(3)
+\end{vmatrix} = 0</span></p>
+</div>
 <ul>
-<li class="fragment"><p><strong>Triplet</strong> (<span class="math inline">\(S=1\)</span>): symmetric spin, <strong>antisymmetric</strong> space.</p></li>
-<li class="fragment"><p><strong>Singlet</strong> (<span class="math inline">\(S=0\)</span>): antisymmetric spin, <strong>symmetric</strong> space.</p></li>
+<li>Only two 1s spin orbitals exist. Using one twice makes two columns equal: no such state</li>
+<li>The third electron takes the next orbital: <span class="math inline">1s^2\,2s</span></li>
+</ul>
+</div>
+</section>
+<section id="two-electrons-two-orbitals" class="slide level2">
+<h2>Two electrons, two orbitals</h2>
+<p>Helium excited to <span class="math inline">1s\,2s</span>: the space part can have either symmetry, and the spin part supplies the opposite one</p>
+<table class="caption-top">
+<colgroup>
+<col style="width: 32%">
+<col style="width: 41%">
+<col style="width: 10%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">space part</th>
+<th style="text-align: left;">spin part</th>
+<th style="text-align: center;">total spin</th>
+<th style="text-align: left;">name</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">1s(1)2s(2) + 2s(1)1s(2)</span></td>
+<td style="text-align: left;"><span class="math inline">\alpha(1)\beta(2) - \beta(1)\alpha(2)</span></td>
+<td style="text-align: center;"><span class="math inline">S = 0</span></td>
+<td style="text-align: left;"><strong>singlet</strong>, 1 state</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">1s(1)2s(2) - 2s(1)1s(2)</span></td>
+<td style="text-align: left;"><span class="math inline">\alpha(1)\alpha(2)</span>, <span class="math inline">\ \alpha(1)\beta(2) + \beta(1)\alpha(2)</span>, <span class="math inline">\ \beta(1)\beta(2)</span></td>
+<td style="text-align: center;"><span class="math inline">S = 1</span></td>
+<td style="text-align: left;"><strong>triplet</strong>, 3 states</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Two spins of <span class="math inline">\frac{1}{2}</span> add to <span class="math inline">S = 1</span> or <span class="math inline">S = 0</span> (5.3). The number of orientations, <span class="math inline">2S + 1</span>, is the <strong>multiplicity</strong></li>
+</ul>
+</section>
+<section id="the-triplet-lies-lower" class="slide level2">
+<h2>The triplet lies lower</h2>
+<div class="columns">
+<div class="column" style="width:56%;">
+<p><img data-src="../../ch07/images/helium_levels.png" style="width:100.0%"></p>
+</div><div class="column" style="width:44%;">
+<div class="keyeq">
+<p><span class="math display">E = E_a + E_b + J \pm K</span></p>
+</div>
+<ul>
+<li><span class="math inline">J</span>: repulsion of the two clouds. <span class="math inline">K</span>: the <strong>exchange</strong> term, positive</li>
+<li>Triplet: space part antisymmetric, the electrons stay apart and repel less</li>
+<li>The Hamiltonian has no spin in it. Spin sets the symmetry of the space part</li>
 </ul>
 </div></div>
 </section>
-<section id="exchange-stabilization" class="slide level2">
-<h2>Exchange Stabilization</h2>
+<section id="shielding-and-penetration" class="slide level2">
+<h2>Shielding and penetration</h2>
 <div class="columns">
-<div class="column" style="width:50%;">
-<p><img data-src="../../ch07/images/He_exc2.png" style="width:100.0%"></p>
-</div><div class="column" style="width:50%;">
+<div class="column" style="width:56%;">
+<p><img data-src="../../ch07/images/shielding_penetration.png" style="width:100.0%"></p>
+</div><div class="column" style="width:44%;">
+<p>Lithium’s third electron: nucleus <span class="math inline">+3</span>, screened by the <span class="math inline">1s^2</span> core</p>
 <ul>
-<li class="fragment"><p><strong>Triplet</strong> electrons are spatially <strong>antisymmetric</strong>: they avoid each other, feel <strong>less repulsion</strong>, lie <strong>lower</strong>.</p></li>
-<li class="fragment"><p><strong>Singlet</strong> electrons overlap more and lie <strong>higher</strong>.</p></li>
-<li class="fragment"><p>The split is the origin of <strong>exchange stabilization</strong>.</p></li>
+<li>Outside the core it feels a charge of 1, inside up to 3</li>
+<li><strong>2s</strong> has an inner peak inside the core: it is pulled down</li>
+<li><strong>2p</strong> stays outside: nearly hydrogenlike</li>
+</ul>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: center;">2s</th>
+<th style="text-align: center;">2p</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">hydrogen, <span class="math inline">n = 2</span></td>
+<td style="text-align: center;">3.40 eV</td>
+<td style="text-align: center;">3.40 eV</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">lithium, measured</td>
+<td style="text-align: center;">5.39 eV</td>
+<td style="text-align: center;">3.54 eV</td>
+</tr>
+</tbody>
+</table>
+</div></div>
+</section>
+<section id="the-order-of-the-orbitals" class="slide level2">
+<h2>The order of the orbitals</h2>
+<div class="columns">
+<div class="column" style="width:58%;">
+<p><img data-src="../../ch07/images/aufbau_split.png" style="width:100.0%"></p>
+</div><div class="column" style="width:42%;">
+<p>Penetration splits each shell: <span class="math inline">ns &lt; np &lt; nd</span></p>
+<ol type="1">
+<li><strong>Aufbau</strong>: fill from the lowest orbital up</li>
+<li><strong>Pauli</strong>: two electrons per orbital, spins opposite</li>
+<li><strong>Hund</strong>: within a subshell, separate orbitals and parallel spins first</li>
+</ol>
+<ul>
+<li>Rows of the periodic table: 2, 8, 8, 18</li>
 </ul>
 </div></div>
 </section>
-<section id="coulomb-and-exchange-integrals" class="slide level2">
-<h2>Coulomb and Exchange Integrals</h2>
-<ul>
-<li class="fragment">The repulsion energy splits into two kinds of integral.</li>
-</ul>
-<div class="fragment">
-<p><span class="math display">\[J_{ij} = \int |\phi_i(r_1)|^2 \frac{e^2}{4\pi\epsilon_0 r_{12}} |\phi_j(r_2)|^2 \, d^3r_1 \, d^3r_2\]</span> always <strong>positive</strong>.</p>
-</div>
-<div class="fragment">
-<p><span class="math display">\[K_{ij} = \int \phi_i^*(r_1)\phi_j^*(r_2) \frac{e^2}{4\pi\epsilon_0 r_{12}} \phi_j(r_1)\phi_i(r_2) \, d^3r_1 \, d^3r_2\]</span> purely quantum; lowers the <strong>triplet</strong>.</p>
-</div>
-</section>
-<section id="the-splitting-made-explicit" class="slide level2">
-<h2>The Splitting Made Explicit</h2>
-<div class="fragment">
-<p><span class="math display">\[E_{\text{triplet}} = I(1s) + I(2s) + J(1s,2s) - K(1s,2s)\]</span></p>
-</div>
-<div class="fragment">
-<p><span class="math display">\[E_{\text{singlet}} = I(1s) + I(2s) + J(1s,2s) + K(1s,2s)\]</span></p>
+<section id="evidence-ionization-energies" class="slide level2">
+<h2>Evidence: ionization energies</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="../../ch07/images/ionization_energies.png" class="quarto-figure quarto-figure-center" style="width:66.0%"></p>
+</figure>
 </div>
 <ul>
-<li class="fragment"><span class="math inline">\(J\)</span> shifts <strong>both</strong> up; <span class="math inline">\(K\)</span> <strong>splits</strong> them.</li>
-<li class="fragment">Triplet sits <strong>lower by</strong> <span class="math inline">\(2K(1s,2s)\)</span>.</li>
+<li><strong>Peaks</strong>: noble gases, full shells. <strong>Minima</strong>: alkali metals, one well-shielded electron</li>
+<li>Dip at <strong>boron</strong>: the first 2p electron, above 2s (penetration)</li>
+<li>Dip at <strong>oxygen</strong>: the first paired 2p electron loses its Fermi hole (exchange)</li>
 </ul>
 </section>
-<section id="filling-the-orbitals" class="slide level2">
-<h2>Filling the Orbitals</h2>
+<section id="naming-an-atoms-states-term-symbols" class="slide level2">
+<h2>Naming an atom’s states: term symbols</h2>
 <div class="columns">
-<div class="column" style="width:45%;">
-<p><img data-src="../../ch07/images/Hund1.png" style="width:100.0%"></p>
-</div><div class="column" style="width:55%;">
+<div class="column" style="width:52%;">
+<p><img data-src="../../ch07/images/carbon_terms.png" style="width:100.0%"></p>
+</div><div class="column" style="width:48%;">
+<div class="keyeq">
+<p><span class="math display">{}^{2S+1}L_J</span></p>
+</div>
 <ul>
-<li class="fragment"><p><strong>Aufbau</strong>: fill orbitals in order of increasing energy.</p></li>
-<li class="fragment"><p><strong>Pauli</strong>: two electrons per orbital, opposite spins.</p></li>
-<li class="fragment"><p><strong>Hund</strong>: fill degenerate orbitals <strong>singly with parallel spins</strong> first.</p></li>
-<li class="fragment"><p>Same <strong>exchange stabilization</strong> that split helium’s triplet below its singlet.</p></li>
+<li><span class="math inline">L</span>: total orbital angular momentum, written <span class="math inline">S, P, D, F</span>. <span class="math inline">S</span>: total spin. <span class="math inline">J = L + S, \dots, |L - S|</span></li>
+<li><strong>Hund’s rules</strong>: largest <span class="math inline">S</span> lowest, then largest <span class="math inline">L</span></li>
+<li><span class="math inline">J</span>: smallest if the subshell is less than half full. Carbon: <span class="math inline">^3P_0</span></li>
 </ul>
 </div></div>
+</section>
+<section id="example-the-ground-term-of-nitrogen" class="slide level2">
+<h2>Example: the ground term of nitrogen</h2>
+<div class="worked">
+<p>Nitrogen is <span class="math inline">1s^2\,2s^2\,2p^3</span>. What is its ground term?</p>
+</div>
+<div class="fragment">
+<div class="soln">
+<p>Three 2p electrons in <span class="math inline">m_l = +1, 0, -1</span>, spins parallel (Hund)</p>
+<p><span class="math display">S = \tfrac{1}{2} + \tfrac{1}{2} + \tfrac{1}{2} = \tfrac{3}{2}, \qquad L = 1 + 0 - 1 = 0, \qquad J = \tfrac{3}{2}: \qquad {}^4S_{3/2}</span></p>
+</div>
+<ul>
+<li>A half-filled subshell is round, <span class="math inline">L = 0</span>, like a filled one</li>
+</ul>
+</div>
 </section>
 <section id="takeaway" class="title-slide slide level1 center">
 <h1>Takeaway</h1>
 <blockquote>
-<p>Multi-electron atoms do not separate, so we build wavefunctions from <strong>orbitals</strong> made <strong>antisymmetric</strong> by a <strong>Slater determinant</strong>. Antisymmetry forces <strong>Pauli exclusion</strong>, and the <strong>exchange integral</strong> <span class="math inline">\(K\)</span> lowers parallel-spin (triplet) states, the origin of <strong>exchange stabilization</strong> and <strong>Hund’s rule</strong>.</p>
+<p>Give each electron its own orbital, and make the whole wavefunction change sign when two electrons are exchanged. A Slater determinant does both, and it vanishes when two electrons share a spin orbital: two per orbital, spins opposite. Antisymmetry keeps electrons of parallel spin apart, which puts the triplet below the singlet and gives Hund’s rules. Inner electrons shield the nucleus, s orbitals penetrate the shield more than p or d, and filling the orbitals in that order builds the periodic table. Where the orbitals themselves come from is the next lecture.</p>
 </blockquote>
 
 </section>
@@ -320,7 +449,6 @@ Davit Potoyan
   <script src="01-multi-electron-atoms_files/libs/revealjs/plugin/notes/notes.js"></script>
   <script src="01-multi-electron-atoms_files/libs/revealjs/plugin/search/search.js"></script>
   <script src="01-multi-electron-atoms_files/libs/revealjs/plugin/zoom/zoom.js"></script>
-  <script src="01-multi-electron-atoms_files/libs/revealjs/plugin/math/math.js"></script>
   <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
 
   <script>
@@ -489,27 +617,9 @@ Davit Potoyan
         // Factor of the display size that should remain empty around the content
         margin: 0.1,
 
-        math: {
-          mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js',
-          config: 'TeX-AMS_HTML-full',
-          tex2jax: {
-            inlineMath: [['\\(','\\)']],
-            displayMath: [['\\[','\\]']],
-            balanceBraces: true,
-            processEscapes: false,
-            processRefs: true,
-            processEnvironments: true,
-            preview: 'TeX',
-            skipTags: ['script','noscript','style','textarea','pre','code'],
-            ignoreClass: 'tex2jax_ignore',
-            processClass: 'tex2jax_process'
-          },
-        },
-
         // reveal.js plugins
         plugins: [QuartoLineHighlight, PdfExport, RevealMenu, RevealChalkboard, QuartoSupport,
 
-          RevealMath,
           RevealNotes,
           RevealSearch,
           RevealZoom

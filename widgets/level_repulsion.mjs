@@ -66,15 +66,20 @@ function html(tag, cls, parent, text) {
   return e;
 }
 
-// text with subscripts written as _{...}: SVG has no <sub>, and Unicode subscript glyphs render badly in some fonts
+// text with subscripts _{...} and superscripts ^{...}: SVG has no <sub> or <sup>, and the Unicode glyphs render
+// badly in some fonts. Offsets are tracked in units of the normal font size, so a subscript may be followed by a
+// superscript (E_{n}^{(0)}).
 function rich(t, str) {
   t.textContent = "";
-  str.split(/(_\{[^}]*\})/).forEach((part) => {
+  let cur = 0;
+  str.split(/([_^]\{[^}]*\})/).forEach((part) => {
     if (!part) return;
-    const ts = document.createElementNS(SVGNS, "tspan"), isSub = part.startsWith("_{");
-    ts.textContent = isSub ? part.slice(2, -1) : part;
-    if (isSub) { ts.setAttribute("dy", "0.3em"); ts.setAttribute("font-size", "75%"); }
-    else if (t.lastChild && t.lastChild.getAttribute("dy") === "0.3em") ts.setAttribute("dy", "-0.225em");
+    const ts = document.createElementNS(SVGNS, "tspan"), small = /^[_^]\{/.test(part);
+    const target = !small ? 0 : part[0] === "_" ? 0.225 : -0.4;
+    ts.textContent = small ? part.slice(2, -1) : part;
+    if (small) ts.setAttribute("font-size", "75%");
+    if (target !== cur) ts.setAttribute("dy", `${((target - cur) / (small ? 0.75 : 1)).toFixed(3)}em`);
+    cur = target;
     t.appendChild(ts);
   });
 }
@@ -94,14 +99,14 @@ function render({ model, el }) {
 
   const controls = html("div", "lr-controls", root);
   const btns = html("div", "lr-btns", controls);
-  html("span", null, btns).innerHTML = "push on level <i>n</i> =";
+  html("span", null, btns).innerHTML = "shift of level <i>n</i> =";
   const buttons = START.map((_, i) => {
     const b = html("button", "lr-btn", btns, String(i + 1)); b.type = "button";
     b.addEventListener("click", () => { b.blur(); n = i; update(); });
     return b;
   });
   const box = html("label", "lr-slider", controls);
-  html("span", null, box).innerHTML = "coupling |<i>v</i>|";
+  html("span", null, box).innerHTML = "coupling <i>v</i>";
   const input = html("input", null, box); input.type = "range"; input.min = 0; input.max = VMAX; input.step = 0.01; input.value = v;
   const val = html("span", "lr-val", box);
   input.addEventListener("change", () => input.blur());
@@ -116,8 +121,8 @@ function render({ model, el }) {
   const Y = (e) => PB - (e - ELO) / (EHI - ELO) * (PB - PT);
 
   // left: the ladder and the shifted level
-  lab(LX0, PT - 22, "levels alone (drag them)", { style: muted });
-  lab(SX0, PT - 22, "second order", { style: orange, "font-weight": 600 });
+  lab(LX0 - 70, PT - 22, "levels of \u0124^{(0)} (drag them)", { style: muted });
+  lab(SX0 - 6, PT - 22, "shift E_{n}^{(2)}", { style: orange, "font-weight": 600 });
   const link = svg("line", { stroke: "var(--lr-muted)", "stroke-width": 1.2, "stroke-dasharray": "2 4" }, plot);
   const ghost = svg("line", { x1: SX0, x2: SX1, stroke: "var(--lr-muted)", "stroke-width": 1.4, "stroke-dasharray": "6 5" }, plot);
   const moved = svg("line", { x1: SX0, x2: SX1, stroke: "var(--lr-orange)", "stroke-width": 5 }, plot);
@@ -130,7 +135,7 @@ function render({ model, el }) {
 
   // right: the terms of the sum
   const mid = 0.5 * (PT + PB), YB = (p) => mid - Math.max(-BMAX, Math.min(BMAX, p)) / BMAX * 0.5 * (PB - PT);
-  const title = lab(CX0 - 44, PT - 22, "", { style: muted });
+  const title = lab(CX0 - 6, PT - 22, "", { style: muted });
   svg("line", { x1: CX0, x2: CX0, y1: PT, y2: PB, stroke: "var(--lr-muted)" }, plot);
   for (const p of [-0.4, -0.2, 0, 0.2, 0.4]) {
     svg("line", { x1: CX0 - 6, x2: CX0, y1: YB(p), y2: YB(p), stroke: "var(--lr-muted)" }, plot);
@@ -148,8 +153,9 @@ function render({ model, el }) {
   if (get("status", true) === false) status.style.display = "none";
   const note = html("div", "lr-note", root);
   if (get("note", true) === false) note.style.display = "none";
-  note.innerHTML = "Each bar is one term of the second-order sum, <i>v</i>²/(<i>E</i><sub><i>n</i></sub> − <i>E</i><sub><i>k</i></sub>): " +
-    "the push on level <i>n</i> from level <i>k</i>. Every level is coupled to level <i>n</i> by the same |<i>v</i>|, so the bars " +
+  note.innerHTML = "The unperturbed Hamiltonian \u0124<sup>(0)</sup> has the four levels on the left. The perturbation " +
+    "\u0124<sup>(1)</sup> couples every pair of them with the same matrix element <i>v</i>. Each bar is one term of the " +
+    "second-order sum for level <i>n</i>, <i>v</i>\u00b2/(<i>E</i><sub><i>n</i></sub> \u2212 <i>E</i><sub><i>k</i></sub>), so the bars " +
     "differ only through the gaps. Red: the coupling is more than half the gap, and second order cannot be trusted.";
 
   // dragging a level: map the pointer through the SVG's own box, so it stays right under slide scaling
@@ -171,7 +177,7 @@ function render({ model, el }) {
     const s = pushes(E, n, v), num = n + 1;
     val.textContent = `${v.toFixed(2)} eV`;
     buttons.forEach((b, i) => b.classList.toggle("lr-active", i === n));
-    rich(title, `push on level ${num} from each other level (eV)`);
+    rich(title, "one bar per term:  v\u00b2/(E_{n}^{(0)} \u2212 E_{k}^{(0)})  in eV");
 
     rows.forEach((r, i) => {
       const y = Y(E[i]), on = i === n;
