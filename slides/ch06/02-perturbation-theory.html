@@ -220,15 +220,15 @@ Davit Potoyan
 <section id="the-two-level-problem-expanded" class="slide level2">
 <h2>The two-level problem, expanded</h2>
 <div class="columns">
-<div class="column" style="width:48%;">
+<div class="column" style="width:45%;">
 <p><img data-src="../../ch06/images/two_level_series.png" style="width:100.0%"></p>
-</div><div class="column" style="width:52%;">
-<p>From 6.1: two levels a gap <span class="math inline">\Delta</span> apart, with a coupling <span class="math inline">\lambda v</span> dialed on from <span class="math inline">\lambda = 0</span> to 1</p>
-<p><span class="math display">E_- = \frac{E_1^{(0)} + E_2^{(0)}}{2} - \sqrt{\left(\frac{\Delta}{2}\right)^2 + \lambda^2v^2}</span></p>
-<p><span class="math display">\phantom{E_-} = E_1^{(0)} - \lambda^2\,\frac{v^2}{\Delta} + \lambda^4\,\frac{v^4}{\Delta^3} - \dots</span></p>
+</div><div class="column" style="width:55%;">
+<p>From 6.1: two levels a gap <span class="math inline">\Delta E</span> apart, with a coupling <span class="math inline">\lambda v</span> dialed on from <span class="math inline">\lambda = 0</span> to 1</p>
+<p><span class="math display">E_- = \frac{E_1^{(0)} + E_2^{(0)}}{2} - \sqrt{\left(\frac{\Delta E}{2}\right)^2 + \lambda^2v^2}</span></p>
+<p><span class="math display">\phantom{E_-} = E_1^{(0)} - \lambda^2\,\frac{v^2}{\Delta E} + \lambda^4\,\frac{v^4}{(\Delta E)^3} - \dots</span></p>
 <ul>
 <li>The exact root is a <strong>power series</strong> in <span class="math inline">\lambda</span></li>
-<li>It needs coupling <strong>small compared with the gap</strong></li>
+<li>It needs <span class="math inline">|v| \ll \Delta E</span>: a coupling <strong>small compared with the gap</strong></li>
 </ul>
 </div></div>
 </section>
@@ -245,32 +245,52 @@ Davit Potoyan
 <li>The first is the solved problem. The second holds two unknowns, <span class="math inline">E_n^{(1)}</span> and <span class="math inline">\psi_n^{(1)}</span></li>
 </ul>
 </section>
+<section id="first-order-multiply-by-langle-n-from-the-left" class="slide level2">
+<h2>First order: multiply by <span class="math inline">\langle n|</span> from the left</h2>
+<p><strong>1. The <span class="math inline">\lambda^1</span> equation, with kets</strong> (<span class="math inline">|n\rangle</span> is the unperturbed state <span class="math inline">\psi_n^{(0)}</span>)</p>
+<p><span class="math display">\hat{H}^{(0)}|\psi_n^{(1)}\rangle + \hat{H}^{(1)}|n\rangle = E_n^{(0)}|\psi_n^{(1)}\rangle + E_n^{(1)}|n\rangle</span></p>
+<p><strong>2. Multiply every term from the left by <span class="math inline">\langle n|</span></strong></p>
+<p><span class="math display">\underbrace{\langle n|\hat{H}^{(0)}|\psi_n^{(1)}\rangle}_{E_n^{(0)}\langle n|\psi_n^{(1)}\rangle} + \langle n|\hat{H}^{(1)}|n\rangle = E_n^{(0)}\langle n|\psi_n^{(1)}\rangle + E_n^{(1)}\underbrace{\langle n|n\rangle}_{1}</span></p>
+<p><strong>3. <span class="math inline">\hat{H}^{(0)}</span> is Hermitian</strong>: it acts to the <strong>left</strong> on <span class="math inline">\langle n|</span> and gives <span class="math inline">E_n^{(0)}</span></p>
+<ul>
+<li>The first terms on the two sides are equal and <strong>cancel</strong>: the unknown <span class="math inline">\psi_n^{(1)}</span> drops out</li>
+</ul>
+</section>
 <section id="first-order-average-the-perturbation" class="slide level2">
 <h2>First order: average the perturbation</h2>
-<p>Project the <span class="math inline">\lambda^1</span> equation onto the unperturbed state: multiply by <span class="math inline">\psi_n^{(0)*}</span> and integrate</p>
-<p><span class="math display">\langle n|\hat{H}^{(0)}|\psi_n^{(1)}\rangle + \langle n|\hat{H}^{(1)}|n\rangle = E_n^{(0)}\langle n|\psi_n^{(1)}\rangle + E_n^{(1)}\langle n|n\rangle</span></p>
-<ul>
-<li><span class="math inline">\hat{H}^{(0)}</span> is Hermitian: acting to the <strong>left</strong> on <span class="math inline">\langle n|</span> it gives <span class="math inline">E_n^{(0)}</span>. The first terms on the two sides are equal and <strong>cancel</strong></li>
-</ul>
+<p>What is left of the <span class="math inline">\lambda^1</span> equation:</p>
 <div class="keyeq">
 <p><span class="math display">E_n^{(1)} = \langle n|\hat{H}^{(1)}|n\rangle = \int\psi_n^{(0)*}\,\hat{H}^{(1)}\,\psi_n^{(0)}\,d\tau</span></p>
 </div>
 <ul>
 <li>The average of the perturbation in the <strong>unperturbed</strong> state: no new wavefunction needed</li>
 </ul>
+<p><span class="math display">E_n^{(1)} = \int\left|\psi_n^{(0)}\right|^2\hat{H}^{(1)}(x)\,dx</span></p>
+</section>
+<section id="perturbation-theory-through-second-order" class="slide level2">
+<h2>Perturbation theory through second order</h2>
+<div class="keyeq">
+<p><span class="math display">E_n \approx E_n^{(0)} + \langle n|\hat{H}^{(1)}|n\rangle + \sum_{k \neq n}\frac{\left|\langle k|\hat{H}^{(1)}|n\rangle\right|^2}{E_n^{(0)} - E_k^{(0)}}</span></p>
+<p><span class="math display">\psi_n \approx \psi_n^{(0)} + \sum_{k \neq n}\frac{\langle k|\hat{H}^{(1)}|n\rangle}{E_n^{(0)} - E_k^{(0)}}\,\psi_k^{(0)}</span></p>
+</div>
+<ul>
+<li>The three terms of <span class="math inline">E_n</span> are <span class="math inline">E_n^{(0)}</span>, <span class="math inline">E_n^{(1)}</span>, <span class="math inline">E_n^{(2)}</span>. The sum in <span class="math inline">\psi_n</span> is <span class="math inline">\psi_n^{(1)}</span></li>
+<li><strong>Why <span class="math inline">\psi</span> stops one order earlier</strong>: each correction to the state gives the <em>next</em> correction to the energy. <span class="math inline">\psi_n^{(0)}</span> gave <span class="math inline">E_n^{(1)}</span>, and <span class="math inline">\psi_n^{(1)}</span> gives <span class="math inline">E_n^{(2)}</span></li>
+</ul>
 </section>
 <section id="example-a-bump-in-a-box" class="slide level2">
 <h2>Example: a bump in a box</h2>
 <div class="worked">
-<p>A box of length <span class="math inline">L</span> has a bump of height <span class="math inline">V_0</span> between <span class="math inline">0.4L</span> and <span class="math inline">0.6L</span>. First-order shifts of the three lowest levels?</p>
+<p>A box of length <span class="math inline">L</span> has a bump of height <span class="math inline">V_b</span> between <span class="math inline">0.4L</span> and <span class="math inline">0.6L</span>. First-order shifts of the three lowest levels?</p>
 </div>
 <div class="fragment">
 <div class="soln">
-<p><span class="math display">E_n^{(1)} = \int_0^L\left|\psi_n^{(0)}\right|^2V^{(1)}(x)\,dx = V_0\int_{0.4L}^{0.6L}\frac{2}{L}\sin^2\frac{n\pi x}{L}\,dx</span></p>
-<p><span class="math display">E_1^{(1)} = 0.387\,V_0, \qquad E_2^{(1)} = 0.049\,V_0, \qquad E_3^{(1)} = 0.301\,V_0</span></p>
+<p>The perturbation is <span class="math inline">\hat{H}^{(1)} = V_b</span> on the bump and zero elsewhere</p>
+<p><span class="math display">E_n^{(1)} = \langle n|\hat{H}^{(1)}|n\rangle = V_b\int_{0.4L}^{0.6L}\frac{2}{L}\sin^2\frac{n\pi x}{L}\,dx</span></p>
+<p><span class="math display">E_1^{(1)} = 0.387\,V_b, \qquad E_2^{(1)} = 0.049\,V_b, \qquad E_3^{(1)} = 0.301\,V_b</span></p>
 </div>
 <ul>
-<li>The shift is <span class="math inline">V_0</span> times the <strong>probability of finding the particle on the bump</strong></li>
+<li>The shift is <span class="math inline">V_b</span> times the <strong>probability of finding the particle on the bump</strong></li>
 </ul>
 </div>
 </section>
@@ -283,53 +303,39 @@ Davit Potoyan
 </div>
 <ul>
 <li>States 1 and 3 have a maximum on the bump and rise strongly. State 2 has a <strong>node</strong> there and barely moves</li>
-<li>With <span class="math inline">V_0 = 2E_1^{(0)}</span>: shifts 0.77, 0.10, 0.60 (units of <span class="math inline">E_1^{(0)}</span>). Exact: 0.71, 0.09, 0.64</li>
+<li>With <span class="math inline">V_b = 2E_1^{(0)}</span>: shifts 0.77, 0.10, 0.60 (units of <span class="math inline">E_1^{(0)}</span>). Exact: 0.71, 0.09, 0.64</li>
 </ul>
 </section>
-<section id="the-state-changes-too" class="slide level2">
-<h2>The state changes too</h2>
-<p>Expand the correction to the state in the other unperturbed states (3.6):</p>
-<p><span class="math display">\psi_n^{(1)} = \sum_{k \neq n} c_k\,\psi_k^{(0)}</span></p>
-<p>Project the <span class="math inline">\lambda^1</span> equation onto another state, <span class="math inline">\langle k|</span> with <span class="math inline">k \neq n</span>:</p>
-<p><span class="math display">E_k^{(0)}c_k + \langle k|\hat{H}^{(1)}|n\rangle = E_n^{(0)}c_k \quad\Longrightarrow\quad c_k = \frac{\langle k|\hat{H}^{(1)}|n\rangle}{E_n^{(0)} - E_k^{(0)}}</span></p>
-<ul>
-<li>A state is mixed in strongly if the perturbation <strong>connects</strong> it to <span class="math inline">\psi_n^{(0)}</span>, and if its energy is <strong>close</strong></li>
-</ul>
+<section id="live-turn-the-perturbation-on" class="slide level2">
+<h2>Live: turn the perturbation on</h2>
+<div id="pd-live" style="width: 1060px; margin: 0 auto;"></div>
+<script type="module">
+  import widget from "../../widgets/perturbation_dial.mjs";
+  const opts = { fontSize: "19px", shape: "bump", strength: 2, note: false };
+  widget.render({ model: { get: (k) => opts[k] }, el: document.getElementById("pd-live") });
+</script>
 </section>
-<section id="mixing-moves-the-particle" class="slide level2">
-<h2>Mixing moves the particle</h2>
+<section id="the-state-borrows-from-its-neighbors" class="slide level2">
+<h2>The state borrows from its neighbors</h2>
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="../../ch06/images/tilt_mixing.png" class="quarto-figure quarto-figure-center" style="width:74.0%"></p>
+<p><img data-src="../../ch06/images/tilt_mixing.png" class="quarto-figure quarto-figure-center" style="width:70.0%"></p>
 </figure>
 </div>
 <ul>
 <li>A floor that slopes up to the right, <span class="math inline">\hat{H}^{(1)} = F(x - L/2)</span>: the ground state borrows 0.18 of <span class="math inline">\psi_2^{(0)}</span> and leans to the low side</li>
+<li>A neighbor mixes in strongly if the perturbation <strong>connects</strong> it and its level is <strong>close</strong></li>
 <li>Purple: first order. Thick gray: exact. For a charge in a field this lean is an <strong>induced dipole</strong></li>
 </ul>
 </section>
-<section id="perturbation-theory-through-second-order" class="slide level2">
-<h2>Perturbation theory through second order</h2>
-<div class="keyeq">
-<p><span class="math display">E_n \approx E_n^{(0)} + \langle n|\hat{H}^{(1)}|n\rangle + \sum_{k \neq n}\frac{\left|\langle k|\hat{H}^{(1)}|n\rangle\right|^2}{E_n^{(0)} - E_k^{(0)}}</span></p>
-<p><span class="math display">\psi_n \approx \psi_n^{(0)} + \sum_{k \neq n}\frac{\langle k|\hat{H}^{(1)}|n\rangle}{E_n^{(0)} - E_k^{(0)}}\,\psi_k^{(0)}</span></p>
-</div>
-<ul>
-<li>First order: one <strong>diagonal</strong> matrix element. Second order: the <strong>off-diagonal</strong> ones, each over a gap</li>
-<li>Everything on the right belongs to the solved problem</li>
-</ul>
-</section>
-<section id="levels-repel" class="slide level2">
-<h2>Levels repel</h2>
-<div class="quarto-figure quarto-figure-center">
-<figure>
-<p><img data-src="../../ch06/images/level_repulsion.png" class="quarto-figure quarto-figure-center" style="width:62.0%"></p>
-</figure>
-</div>
-<ul>
-<li>One arrow per term. A level <strong>above</strong> pushes down, a level <strong>below</strong> pushes up, the nearest hardest</li>
-<li>The ground state always <strong>drops</strong> in second order. Valid when each coupling is small compared with its gap</li>
-</ul>
+<section id="second-order-levels-repel" class="slide level2">
+<h2>Second order: levels repel</h2>
+<div id="lr-live" style="width: 1060px; margin: 0 auto;"></div>
+<script type="module">
+  import widget from "../../widgets/level_repulsion.mjs";
+  const opts = { fontSize: "19px", level: 1, coupling: 0.35, note: false };
+  widget.render({ model: { get: (k) => opts[k] }, el: document.getElementById("lr-live") });
+</script>
 </section>
 <section id="example-a-charged-oscillator-in-a-field" class="slide level2">
 <h2>Example: a charged oscillator in a field</h2>
@@ -359,27 +365,6 @@ Davit Potoyan
 <li><strong>Polarizability</strong> <span class="math inline">\alpha = q^2/k</span>, and energy <span class="math inline">-\frac{1}{2}\alpha\,\mathcal{E}^2</span>: a second-order effect</li>
 </ul>
 </div></div>
-</section>
-<section id="how-far-it-can-be-pushed" class="slide level2">
-<h2>How far it can be pushed</h2>
-<div class="quarto-figure quarto-figure-center">
-<figure>
-<p><img data-src="../../ch06/images/orders_vs_strength.png" class="quarto-figure quarto-figure-center" style="width:56.0%"></p>
-</figure>
-</div>
-<ul>
-<li>First order is the <strong>tangent</strong> at <span class="math inline">V_0 = 0</span>; second order adds the curvature</li>
-<li>Shaded: the bump exceeds the gap <span class="math inline">E_2^{(0)} - E_1^{(0)}</span>. Too large: diagonalize the matrix (6.1)</li>
-</ul>
-</section>
-<section id="live-turn-the-perturbation-on" class="slide level2">
-<h2>Live: turn the perturbation on</h2>
-<div id="pd-live" style="width: 1060px; margin: 0 auto;"></div>
-<script type="module">
-  import widget from "../../widgets/perturbation_dial.mjs";
-  const opts = { fontSize: "19px", shape: "bump", strength: 2, note: false };
-  widget.render({ model: { get: (k) => opts[k] }, el: document.getElementById("pd-live") });
-</script>
 </section>
 <section id="example-helium-order-by-order" class="slide level2">
 <h2>Example: helium, order by order</h2>

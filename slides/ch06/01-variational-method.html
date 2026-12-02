@@ -343,12 +343,21 @@ c_1\left(H_{12} - ES_{12}\right) + c_2\left(H_{22} - ES_{22}\right) &amp;= 0
 <p>Two <strong>orthonormal</strong> functions <span class="math inline">f_1</span>, <span class="math inline">f_2</span> (<span class="math inline">\mathbf{S} = \mathbf{1}</span>). Short names for the matrix elements:</p>
 <p><span class="math display">E_1 = H_{11}, \qquad E_2 = H_{22}, \qquad v = H_{12} = \langle f_1|\hat{H}|f_2\rangle</span></p>
 <div class="keyeq">
-<p><span class="math display">\mathbf{H} = \begin{pmatrix} E_1 &amp; v\\ v &amp; E_2\end{pmatrix} \quad\Longrightarrow\quad E_\pm = \frac{E_1 + E_2}{2} \pm \sqrt{\left(\frac{\Delta}{2}\right)^2 + v^2}</span></p>
+<p><span class="math display">\mathbf{H} = \begin{pmatrix} E_1 &amp; v\\ v &amp; E_2\end{pmatrix} \quad\Longrightarrow\quad E_\pm = \frac{E_1 + E_2}{2} \pm \sqrt{\left(\frac{\Delta E}{2}\right)^2 + v^2}</span></p>
 </div>
 <ul>
-<li><span class="math inline">E_1</span>, <span class="math inline">E_2</span>: the energy of each function <strong>alone</strong>. <span class="math inline">\Delta = E_2 - E_1</span>: the <strong>gap</strong> between them</li>
+<li><span class="math inline">E_1</span>, <span class="math inline">E_2</span>: the energy of each function <strong>alone</strong>. <span class="math inline">\Delta E = E_2 - E_1</span>: the <strong>gap</strong> between them</li>
 <li><span class="math inline">v</span>: the <strong>coupling</strong>, the off-diagonal element. With <span class="math inline">v = 0</span> nothing mixes</li>
 </ul>
+</section>
+<section id="live-turn-the-coupling-on" class="slide level2">
+<h2>Live: turn the coupling on</h2>
+<div id="tl-live" style="width: 1060px; margin: 0 auto;"></div>
+<script type="module">
+  import widget from "../../widgets/two_level.mjs";
+  const opts = { fontSize: "19px", gap: 1, coupling: 0.3, note: false };
+  widget.render({ model: { get: (k) => opts[k] }, el: document.getElementById("tl-live") });
+</script>
 </section>
 <section id="example-two-equal-levels" class="slide level2">
 <h2>Example: two equal levels</h2>
@@ -357,12 +366,12 @@ c_1\left(H_{12} - ES_{12}\right) + c_2\left(H_{22} - ES_{22}\right) &amp;= 0
 </div>
 <div class="fragment">
 <div class="soln">
-<p><span class="math display">\Delta = 0: \qquad E_\pm = \alpha \pm \beta</span></p>
+<p><span class="math display">\Delta E = 0: \qquad E_\pm = \alpha \pm \beta</span></p>
 <p><span class="math display">c_1(\alpha - E) + c_2\beta = 0 \quad\Longrightarrow\quad c_2 = \pm c_1: \qquad \phi_\pm = \frac{f_1 \pm f_2}{\sqrt{2}}</span></p>
 </div>
 <ul>
 <li>Equal levels mix <strong>half and half</strong>: the lower mixture is the chemical bond (Chapter 8)</li>
-<li>Distant levels, <span class="math inline">|v| \ll \Delta</span>, shift by only <span class="math inline">v^2/\Delta</span>: perturbation theory (Lecture 6.2)</li>
+<li>Distant levels, <span class="math inline">|v| \ll \Delta E</span>, shift by only <span class="math inline">v^2/\Delta E</span>: perturbation theory (Lecture 6.2)</li>
 </ul>
 </div>
 </section>

@@ -677,17 +677,17 @@ The smallest case, two orthonormal basis functions, is worth solving once and ke
 :::{important} **The two-level problem**
 
 $$
-\mathbf{H} = \begin{pmatrix} H_{11} & H_{12}\\ H_{12} & H_{22}\end{pmatrix} = \begin{pmatrix} E_1 & v\\ v & E_2\end{pmatrix}, \qquad \Delta = E_2 - E_1
+\mathbf{H} = \begin{pmatrix} H_{11} & H_{12}\\ H_{12} & H_{22}\end{pmatrix} = \begin{pmatrix} E_1 & v\\ v & E_2\end{pmatrix}, \qquad \Delta E = E_2 - E_1
 $$
 
 $$
-E_\pm = \frac{E_1 + E_2}{2} \pm \sqrt{\left(\frac{\Delta}{2}\right)^2 + v^2}
+E_\pm = \frac{E_1 + E_2}{2} \pm \sqrt{\left(\frac{\Delta E}{2}\right)^2 + v^2}
 $$
 
-- $E_1 = \langle f_1|\hat{H}|f_1\rangle$ and $E_2 = \langle f_2|\hat{H}|f_2\rangle$: the energies of the two orthonormal states before they mix. $\Delta$: the **gap** between them
+- $E_1 = \langle f_1|\hat{H}|f_1\rangle$ and $E_2 = \langle f_2|\hat{H}|f_2\rangle$: the energies of the two orthonormal states before they mix. $\Delta E$: the **gap** between them
 - $v = \langle f_1|\hat{H}|f_2\rangle$: the **coupling**, the off-diagonal element of $\hat{H}$ that connects the two states. With $v = 0$ they do not mix
-- **Equal levels** ($\Delta = 0$): $E_\pm = E_1 \pm |v|$, and the states mix half and half, $(f_1 \pm f_2)/\sqrt{2}$
-- **Distant levels** ($|v| \ll \Delta$): $E_- \approx E_1 - v^2/\Delta$ and $E_+ \approx E_2 + v^2/\Delta$, and the states barely mix
+- **Equal levels** ($\Delta E = 0$): $E_\pm = E_1 \pm |v|$, and the states mix half and half, $(f_1 \pm f_2)/\sqrt{2}$
+- **Distant levels** ($|v| \ll \Delta E$): $E_- \approx E_1 - v^2/\Delta E$ and $E_+ \approx E_2 + v^2/\Delta E$, and the states barely mix
 :::
 
 ```{code-cell} python
@@ -742,8 +742,17 @@ Fig. The two-level problem. Left: the levels $E_1$ and $E_2$ before mixing, and 
 
 - **Mixing pushes the levels apart.** $E_-$ lies below both starting levels and $E_+$ above both. The lower state gains exactly what the upper one loses.
 - **The roots are the extremes of the energy.** The curve on the right is the variational energy of every possible mixture. Finding its minimum and solving the eigenvalue problem are the same task.
-- **Equal levels make the chemical bond.** Two identical atomic orbitals on neighboring atoms have $\Delta = 0$. Chemists write their energy $\alpha$ and their coupling $\beta$, so the two levels are $\alpha \pm \beta$, and the lower mixture is the bond ([Chapter 8](../ch08/02-hydrogen-molecule-ion.md)).
-- **Distant levels give perturbation theory.** The small push $v^2/\Delta$, coupling squared over gap, is the second-order shift of [Lecture 6.2](02-perturbation-theory.md). [Lecture 6.3](03-time-dependent-perturbation-and-selection-rules.md) then drives the same two levels with light.
+- **Equal levels make the chemical bond.** Two identical atomic orbitals on neighboring atoms have $\Delta E = 0$. Chemists write their energy $\alpha$ and their coupling $\beta$, so the two levels are $\alpha \pm \beta$, and the lower mixture is the bond ([Chapter 8](../ch08/02-hydrogen-molecule-ion.md)).
+- **Distant levels give perturbation theory.** The small push $v^2/\Delta E$, coupling squared over gap, is the second-order shift of [Lecture 6.2](02-perturbation-theory.md). [Lecture 6.3](03-time-dependent-perturbation-and-selection-rules.md) then drives the same two levels with light.
+
+Set the gap and turn the coupling on. The two bars in the middle are the mixed states, each split by how much of $f_1$ and of $f_2$ it holds, and the plot on the right follows the two roots.
+
+:::{anywidget} ../widgets/two_level.mjs
+{"gap": 1, "coupling": 0.3}
+:::
+
+- **Slide the gap to zero.** Any coupling at all now mixes the two states half and half, and the levels split by $2|v|$.
+- **Open the gap.** The same coupling moves the levels less and less, and each state stays close to its own function. What counts is the ratio of the coupling to the gap.
 
 #### The box again, with two polynomials
 
