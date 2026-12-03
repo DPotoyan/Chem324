@@ -870,6 +870,10 @@ Fitting each band as above gives:
 
 One gas cell and one scan measure a bond length to a part in a thousand, the stiffness of the bond and how far it departs from a parabola.
 
+:::{seealso} Computational lab
+[Spectra from First Principles](../demos/14-demo-spectra.md) computes this band from the charges and masses alone, in a Colab notebook: the potential energy curve of HCl by quantum chemistry, the vibrations on a grid, then every line of the P and R branches. It also finds the normal modes of CO$_2$ and the inversion splitting of ammonia.
+:::
+
 ### Problems
 
 #### Problem 1: Carbon-13

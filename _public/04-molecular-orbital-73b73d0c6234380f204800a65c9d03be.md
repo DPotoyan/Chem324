@@ -319,7 +319,7 @@ $$
 The patterns of this lecture survive the better calculation: the count of nodes, the pairs of degenerate levels in a ring, the gap that shrinks with length. The numbers come from the programs. Both rest on one equation, $\mathbf{H}\mathbf{c} = E\,\mathbf{S}\mathbf{c}$, and one principle, two electrons to an orbital.
 
 :::{seealso} Computational lab
-[Benzene with PySCF](../demos/13-demo-benzene.md) computes the molecular orbitals of benzene by Hartree-Fock in a Colab notebook.
+[From a Bond to a Molecule](../demos/13-demo-bonds-and-molecules.md) computes O$_2$ and its ions, the absorption of polyenes and the orbitals of benzene by Hartree-Fock in a Colab notebook. [Extended Hückel Theory](../demos/16-demo-extended-huckel.md) writes Hoffmann's method for all valence electrons in fifteen lines: the barrier of ethane, the bend of water, and the $\pi$ orbitals of benzene without assuming them.
 :::
 
 ### Problems

@@ -684,7 +684,7 @@ The methods that add correlation start from the Hartree-Fock answer, and each us
 Nothing in the Hartree-Fock equations is special to an atom. Put several nuclei in $\hat{h}$, center Gaussians on each of them, and the same loop returns orbitals that spread over the whole molecule: **molecular orbitals**. The next lecture starts with the smallest molecule, where two basis functions are enough and the matrix problem is the two-level problem of Lecture 6.1.
 
 :::{seealso} Computational lab
-[Hartree-Fock with PySCF](../demos/11-demo-hartree-fock.md) runs these calculations for a row of atoms in a Colab notebook.
+[Atoms with Hartree-Fock](../demos/11-demo-hartree-fock.md) runs these calculations in a Colab notebook: the ionization energies of hydrogen to argon, the two errors (basis and method), photoelectron spectra and the chemical shift.
 :::
 
 ### Problems
