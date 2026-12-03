@@ -23,11 +23,17 @@ resources:
 
 ## Who finds the orbitals?
 
-- Lecture 7.1 took the orbitals on trust. For lithium it **froze** the 1s core and solved for the third electron
-- But the core feels the outer electron too
+:::: {.columns}
+::: {.column width="54%"}
+![](../../ch07/images/orbital_picture.png){width="100%"}
+:::
+::: {.column width="46%"}
+- Lecture 7.1 took the orbitals on trust
 - **Hartree's idea**: every electron moves in the field of the nucleus and the **average cloud** of all the others
 - The clouds are made of the orbitals, and the orbitals are shaped by the clouds
 - Orbitals that reproduce the field they were calculated in are **self-consistent**
+:::
+::::
 
 ## Replace the repulsion by its average
 
@@ -50,10 +56,30 @@ $$\underbrace{\frac{1}{r_{12}}}_{\text{where electron 2 is at this instant}} \qu
 $$\left[-\frac{1}{2}\nabla^2 - \frac{2}{r} + J(r)\right]\phi = \varepsilon\,\phi$$
 :::
 
-- Helium: $J(r)$ is the repulsion from the cloud $|\phi|^2$ of the other electron
 - Near the nucleus the electron sees a charge of 2, far away a charge of 1
 - $J(r)$ is built from $\phi$, the function we are solving for
+- $\varepsilon$: the **orbital energy**, the $E_a$ of 7.1 with the average repulsion now in it
 :::
+::::
+
+## Example: the potential of a 1s cloud
+
+::: {.worked}
+The cloud of a 1s orbital $e^{-\zeta r}$ has the potential below. What does an electron of helium feel far from the nucleus, and close to it?
+
+$$J(r) = \frac{1}{r} - e^{-2\zeta r}\left(\frac{1}{r} + \zeta\right)$$
+:::
+
+:::: {.fragment}
+
+::: {.soln}
+**Far**: $e^{-2\zeta r} \to 0$, so $J \to 1/r$ and $-2/r + J \to -1/r$. A charge of 1
+
+**Close**: the two terms in $1/r$ cancel and $J \to \zeta$, so $-2/r + J \to -2/r + \zeta$. The full charge 2, raised by a constant
+:::
+
+- The two ends of the orange curve: screening, with no fitted number
+
 ::::
 
 ## The self-consistent field
@@ -64,12 +90,36 @@ $$\left[-\frac{1}{2}\nabla^2 - \frac{2}{r} + J(r)\right]\phi = \varepsilon\,\phi
 - Each cycle is an ordinary one-electron problem in a known potential
 - The loop ends when the orbitals that come out are the orbitals that went in
 
-## The loop at work: helium
+## Live: run the loop yourself
 
-![](../../ch07/images/scf_helium.gif){.nostretch width="66%" fig-align="center"}
+```{=html}
+<div id="sc-live" style="width: 1120px; margin: 0 auto;"></div>
+<script type="module">
+  import widget from "../../widgets/scf_loop.mjs";
+  const opts = { fontSize: "21px", ion: "He", note: false };
+  widget.render({ model: { get: (k) => opts[k] }, el: document.getElementById("sc-live") });
+</script>
+```
 
-- Start with no cloud: the orbital of He$^+$. The first cloud pushes the electron outward
-- $-77.86$ eV, below the $-77.49$ eV of one exponential (6.1): the orbital is free in **shape**
+## Example: the energy is not the sum of the orbital energies
+
+::: {.worked}
+Helium, self-consistent: orbital energy $\varepsilon = -24.97$ eV, average repulsion between the two electrons $\langle J\rangle = 27.92$ eV. Is the energy of the atom $2\varepsilon$?
+:::
+
+:::: {.fragment}
+
+::: {.soln}
+One electron: $\langle h\rangle$ (kinetic energy and attraction to the nucleus) plus the repulsion $\langle J\rangle$
+
+$$\varepsilon = \langle h\rangle + \langle J\rangle, \qquad E = 2\langle h\rangle + \langle J\rangle = 2\varepsilon - \langle J\rangle$$
+
+$$E = 2(-24.97) - 27.92 = -77.86\ \text{eV}, \qquad\text{not}\quad 2\varepsilon = -49.94\ \text{eV}$$
+:::
+
+- Each $\varepsilon$ contains the whole repulsion, so $2\varepsilon$ counts it **twice**
+
+::::
 
 ## The Hartree-Fock equations
 
@@ -79,20 +129,47 @@ $$\hat{F}\,\phi_i = \varepsilon_i\,\phi_i, \qquad\quad \hat{F} = \hat{h} + \sum_
 
 - The same idea with a **Slater determinant** in place of a product
 - $\hat{h}$: kinetic energy and attraction to the nucleus
-- $\hat{J}_j$: repulsion from the **cloud** of orbital $j$, which holds two electrons
-- $\hat{K}_j$: **exchange**. Electrons of the same spin stay apart (the Fermi hole), so they repel less
-- The best that **one determinant** can do
+- $\hat{J}_j$: repulsion from the **cloud** of orbital $j$, counted twice for its two electrons
+- $\hat{K}_j$: **exchange**, which appears because the wavefunction is antisymmetric
+- The sum runs over the filled orbitals. The best that **one determinant** can do
+
+## What J and K do
+
+$$\begin{aligned}
+\hat{J}_j\,\phi_i(1) &= \left[\int\phi_j(2)^2\,\frac{1}{r_{12}}\,d\tau_2\right]\phi_i(1) &&\quad \textbf{Coulomb}\text{: the cloud of orbital } j\\[4pt]
+\hat{K}_j\,\phi_i(1) &= \left[\int\phi_j(2)\,\phi_i(2)\,\frac{1}{r_{12}}\,d\tau_2\right]\phi_j(1) &&\quad \textbf{exchange}\text{: the cross term of 7.1}
+\end{aligned}$$
+
+- $\hat{J}_j$ multiplies $\phi_i$ by a potential: the $J(r)$ of helium, one for each orbital
+- $\hat{K}_j$ lowers the repulsion: electrons of the same spin stay apart (the Fermi hole)
+
+**Check: helium**, one filled orbital ($i = j$). No electron repels **itself**
+
+$$\hat{K}\phi = \hat{J}\phi \quad\Longrightarrow\quad \hat{F} = \hat{h} + 2\hat{J} - \hat{K} = \hat{h} + \hat{J}$$
 
 ## In a basis: the matrix problem of 6.1
 
 ::: {.keyeq}
-$$\phi_i = \sum_\mu c_{\mu i}\,\chi_\mu \quad\Longrightarrow\quad \mathbf{F}\,\mathbf{c} = \varepsilon\,\mathbf{S}\,\mathbf{c}$$
+$$\phi_i = \sum_\mu c_{\mu i}\,f_\mu \quad\Longrightarrow\quad \mathbf{F}\,\mathbf{c} = \varepsilon\,\mathbf{S}\,\mathbf{c}$$
 :::
 
-- $\chi_\mu$: fixed **basis functions**, Gaussians centered on the nuclei. Only the coefficients are unknown
+- $f_\mu$: fixed **basis functions** as in 6.1, Gaussians centered on the nuclei. Only the coefficients are unknown
 - $\mathbf{F}$ and $\mathbf{S}$: the matrices $\mathbf{H}$ and $\mathbf{S}$ of Lecture 6.1, with $\hat{F}$ as the Hamiltonian
 - $\mathbf{F}$ depends on the coefficients: one eigenvalue problem **per cycle**
 - This is what a quantum chemistry program does, for atoms and for molecules
+
+## More functions: the Hartree-Fock limit
+
+:::: {.columns}
+::: {.column width="56%"}
+![](../../ch07/images/basis_limit.png){width="100%"}
+:::
+::: {.column width="44%"}
+- Helium's orbital built from 1 to 6 Gaussians, as hydrogen was in 6.1
+- More functions bring the energy down to the **Hartree-Fock limit**, and no further
+- Two separate errors: the **basis** (cured by more functions) and the **method** (one determinant)
+:::
+::::
 
 ## Shells: argon from Hartree-Fock
 
@@ -114,7 +191,7 @@ $$\phi_i = \sum_\mu c_{\mu i}\,\chi_\mu \quad\Longrightarrow\quad \mathbf{F}\,\m
 ![](../../ch07/images/koopmans.png){width="100%"}
 :::
 ::: {.column width="50%"}
-Remove an electron from orbital $i$, the others unchanged: the energy rises by $-\varepsilon_i$
+**Koopmans' theorem**: remove an electron from orbital $i$, the others unchanged, and the energy rises by $-\varepsilon_i$
 
 $$E_{\text{kin}} = h\nu - E_{\text{binding}}$$
 
@@ -195,19 +272,17 @@ $$E_{\text{corr}} = E_{\text{exact}} - E_{\text{HF}}$$
 | bond lengths and molecular shapes | |
 
 - Chemistry is energy **differences** of a few eV, between totals of thousands
-- Correlation is worth 1 to 2 eV for every pair of electrons
-
-## Beyond Hartree-Fock: the tools of Chapter 6
-
-| method | idea | tool |
-|:--------------|:----------------------------------------------------|:----------|
-| MP2 | the missing repulsion as a perturbation, to second order | 6.2 |
-| configuration interaction | mix several determinants: a matrix eigenvalue problem | 6.1 |
-| density functional theory | one determinant, exchange and correlation from the density | a model |
-
-- All of them start from the Hartree-Fock orbitals
+- Beyond Hartree-Fock: correlation as a **perturbation** (MP2, the tool of 6.2), a mix of **several determinants** (6.1), or taken from the **density** (DFT)
 - Next: put several nuclei in $\hat{h}$ and the same loop gives **molecular orbitals**
 
-# Takeaway {.center}
+## Summary
 
-> Each electron moves in the field of the nucleus and the average cloud of the others. The cloud comes from the orbitals and the orbitals from the cloud, so the equations are solved in a loop until the two agree. With a Slater determinant this is the Hartree-Fock method, and in a basis of Gaussians it is the matrix problem of Lecture 6.1 solved once per cycle. Its orbital energies are the ionization energies seen in photoelectron spectra. What it misses is correlation, the way electrons avoid each other from moment to moment: about 1% of the energy, and the size of a chemical bond.
+| idea | key equation | what it says |
+|:------------------|:------------------------------|:------------------------------------------|
+| average field | $\dfrac{1}{r_{12}} \to J(\vec{r}_1)$ | each electron feels the cloud of the others, not where they are |
+| self-consistent field | guess, field, solve, repeat | the orbitals that come out are the ones that went in |
+| Hartree-Fock equations | $\hat{F}\phi_i = \varepsilon_i\phi_i$ | nucleus, clouds and exchange in one operator: the best single determinant |
+| in a basis | $\mathbf{F}\mathbf{c} = \varepsilon\,\mathbf{S}\mathbf{c}$ | the matrix problem of 6.1, solved once per cycle |
+| energy of helium | $E = 2\varepsilon - \langle J\rangle$ | orbital energies count the repulsion twice |
+| Koopmans' theorem | $E_{\text{binding}} \approx -\varepsilon_i$ | orbital energies are seen in photoelectron spectra |
+| correlation | $E_{\text{corr}} = E_{\text{exact}} - E_{\text{HF}}$ | electrons dodge each other: 1% of the energy, the size of a bond |

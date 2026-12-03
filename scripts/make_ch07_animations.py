@@ -600,6 +600,48 @@ def scf_helium():
 scf_helium.fps = 2
 
 
+# ------------------------------------------------------------ helium in 1 to 6 Gaussians: more functions approach the Hartree-Fock limit, not the exact energy (still)
+@register
+def basis_limit():
+    from scipy.linalg import eigh
+    plt.rcParams.update({"axes.spines.top": False, "axes.spines.right": False})
+    # the best exponents for 1 to 6 Gaussians exp(-a r^2), found by minimizing the Hartree-Fock energy
+    best = {1: [0.767], 2: [0.5321, 4.0978], 3: [0.3829, 1.9989, 13.6231], 4: [0.2976, 1.2399, 5.7689, 38.3549],
+            5: [0.2446, 0.8741, 3.3186, 14.7644, 98.0783], 6: [0.2089, 0.6671, 2.2124, 7.9911, 35.174, 234.06]}
+    Es = []
+    for n in best:
+        a = np.array(best[n]); p = a[:, None] + a[None, :]
+        S = (np.pi / p) ** 1.5                                       # overlap
+        h = 3 * a[:, None] * a[None, :] / p * S - 4 * np.pi / p      # kinetic energy and attraction to the nucleus
+        g = 2 * np.pi**2.5 / (p[:, :, None, None] * p[None, None] * np.sqrt(p[:, :, None, None] + p[None, None]))
+        J = np.zeros_like(S)
+        for cycle in range(40):                                      # the loop: F c = eps S c with F = h + J
+            c = eigh(h + J, S)[1][:, 0]
+            J = np.einsum("mnls,l,s->mn", g, c, c)
+        Es.append(27.2114 * (2 * c @ h @ c + c @ J @ c))
+    hf, exact = -77.87, -79.01
+    fig, ax = plt.subplots(figsize=(7.2, 4.5))
+    ns = np.array(list(best))
+    ax.axhline(hf, color=ORANGE, lw=1.6, ls=(0, (5, 3))); ax.axhline(exact, color="k", lw=1.6, ls=(0, (5, 3)))
+    ax.text(0.75, hf - 0.1, "Hartree-Fock limit $-77.87$", ha="left", va="top", fontsize=13.5, color=ORANGE)
+    ax.text(0.75, exact + 0.1, "exact $-79.01$", ha="left", va="bottom", fontsize=13.5)
+    ax.plot(ns[1:], Es[1:], "-o", color=TEAL, lw=2, ms=9, zorder=3)
+    ax.plot([1.42, 2], [-73.75, Es[1]], color=TEAL, lw=2, zorder=2)   # the line runs on, off the top, to the one-Gaussian point
+    ax.annotate("", xy=(1, -73.55), xytext=(1, -74.3), arrowprops=dict(arrowstyle="-|>", color=TEAL, lw=1.8, mutation_scale=16))
+    ax.text(0.8, -74.4, f"${Es[0]:.2f}$", ha="left", va="top", fontsize=13, color=TEAL)
+    for n, E in zip(ns[1:], Es[1:]):
+        ax.text(n + 0.1, E + 0.14, f"${E:.2f}$", ha="left", va="bottom", fontsize=13, color=TEAL)
+    ax.annotate("", xy=(6.55, exact), xytext=(6.55, hf), arrowprops=dict(arrowstyle="<->", color=CARDINAL, lw=1.7, shrinkA=0, shrinkB=0))
+    ax.text(6.43, 0.5 * (hf + exact), "correlation\n1.14 eV", ha="right", va="center", fontsize=13.5, color=CARDINAL, linespacing=1.15)
+    ax.set_xlim(0.7, 6.75); ax.set_ylim(-79.5, -73.5); ax.set_xticks(ns); ax.set_yticks([-79, -78, -77, -76, -75, -74])
+    ax.tick_params(labelsize=12.5)
+    ax.set_xlabel("number of Gaussians in the orbital", fontsize=13.5); ax.set_ylabel("energy of helium (eV)", fontsize=13.5)
+    fig.subplots_adjust(left=0.125, right=0.985, top=0.975, bottom=0.135)
+    fig.savefig(f"{OUT}/basis_limit.png", dpi=200)
+    print("wrote", f"{OUT}/basis_limit.png", " ".join(f"{E:.3f}" for E in Es))
+    return fig, None
+
+
 # ------------------------------------------------------------ argon from Hartree-Fock: the radial distribution of all 18 electrons and of each shell (still; PySCF)
 @register
 def argon_shells():
