@@ -18,7 +18,8 @@ import re, glob, os, subprocess, tempfile
 
 DEMO_PAGES = sorted(glob.glob("demos/[0-9]*.md"))
 PROJECT_PAGES = sorted(glob.glob("projects/0[1-9]-*.md"))
-PYSCF_PAGES = {"demos/11-demo-hartree-fock.md", "demos/13-demo-benzene.md"}
+PYSCF_PAGES = {"demos/11-demo-hartree-fock.md", "demos/13-demo-bonds-and-molecules.md", "demos/14-demo-spectra.md",
+               "demos/15-demo-h-plus-h2.md", "demos/16-demo-extended-huckel.md"}
 MARIMO_BLOCK = re.compile(r"```\{marimo-config\}.*?```\n|```\{marimo\}.*?```\n", re.S)
 BADGE_LINE = re.compile(r"\n?\[!\[Open in Colab\]\([^)]*\)\]\([^)]*\)\n", re.M)
 COLAB = "https://colab.research.google.com/github/DPotoyan/Chem324/blob/master/notebooks"

@@ -334,7 +334,7 @@ In HF or LiH the two atoms differ, and their orbitals have different energies be
 Everything in this lecture used two atomic orbitals at a time. [Lecture 7.4](04-molecular-orbitals.md) lets many orbitals on many atoms mix at once.
 
 :::{seealso} Computational lab
-[The hydrogen molecule ion](../demos/12-demo-h2plus.md) computes these curves in a Colab notebook.
+[The hydrogen molecule ion](../demos/12-demo-h2plus.md) computes these curves in a Colab notebook. [From a Bond to a Molecule](../demos/13-demo-bonds-and-molecules.md) pulls H$_2$ apart with one determinant and with all of them, and finds the attraction between two argon atoms. [The Reaction H + H$_2$](../demos/15-demo-h-plus-h2.md) turns the curve $E(R)$ into a surface for three atoms and follows a reaction across it.
 :::
 
 ### Problems
