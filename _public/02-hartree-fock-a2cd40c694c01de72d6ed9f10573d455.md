@@ -284,6 +284,47 @@ for atom in ("He", "Ne", "Ar"):
 - **Helium agrees with the grid**: $-77.87$ eV here, $-77.86$ eV there. Two very different sets of functions, one answer.
 - **The orbital energies come in shells.** Neon has three, for 1s, 2s and 2p; argon has five.
 
+The shells can be seen in the orbitals themselves. Add up the radial distributions of the nine filled orbitals of argon, two electrons in each:
+
+```{code-cell} python
+:tags: [hide-input]
+# synced: argon_shells
+import numpy as np
+import matplotlib.pyplot as plt
+from matplotlib.animation import FuncAnimation
+from IPython.display import HTML
+
+TEAL, CARDINAL, GRAY, PURPLE, ORANGE = "#107895", "#C8102E", "#6c757d", "#6a3d9a", "#e07b00"
+from pyscf import gto, scf
+plt.rcParams.update({"axes.spines.top": False, "axes.spines.right": False})
+mol = gto.M(atom="Ar 0 0 0", basis="cc-pvqz", verbose=0)
+mf = scf.RHF(mol).run()
+r = np.linspace(1e-4, 3.6, 1800)
+pts = np.zeros((len(r), 3)); pts[:, 2] = r                      # a filled subshell is round, so one ray is enough
+mo = mol.eval_gto("GTOval_sph", pts) @ mf.mo_coeff[:, :9]       # the nine filled orbitals along the ray
+shells = (("$n = 1$", [0], GRAY), ("$n = 2$", [1, 2, 3, 4], TEAL), ("$n = 3$", [5, 6, 7, 8], PURPLE))
+fig, ax = plt.subplots(figsize=(7.4, 4.3))
+total = np.zeros_like(r)
+for (lab, idx, col), (xt, yt) in zip(shells, ((0.01, 22.2), (0.3, 9.0), (1.3, 2.3))):
+    P = 4 * np.pi * r**2 * 2 * (mo[:, idx] ** 2).sum(axis=1)    # two electrons in each orbital
+    total += P
+    ax.fill_between(r, 0, P, color=col, alpha=0.22, lw=0); ax.plot(r, P, color=col, lw=2)
+    ax.text(xt, yt, lab, ha="left" if xt < 0.1 else "center", va="center", fontsize=14.5, color=col)
+ax.plot(r, total, color="k", lw=2.6)
+ax.text(2.3, 3.2, "all 18 electrons", ha="left", va="center", fontsize=13.5)
+ax.set_xlim(0, 3.6); ax.set_ylim(0, 23.5); ax.set_yticks([])
+ax.spines["left"].set_visible(False); ax.tick_params(labelsize=12.5)
+ax.set_xlabel("$r$ ($a_0$)", fontsize=13); ax.set_ylabel("$P(r)$", fontsize=13)
+fig.subplots_adjust(left=0.06, right=0.98, top=0.97, bottom=0.14)
+plt.show()
+```
+
+Fig. The radial distribution of the 18 electrons of argon from Hartree-Fock (black), and the parts that come from the orbitals with $n = 1$, 2 and 3.
+
+- **Three peaks, three shells**, holding 2, 8 and 8 electrons.
+- **The inner shells are pulled far in.** The 1s electrons feel nearly the whole nuclear charge of 18, and their peak lies near $a_0/18$. In hydrogen it lies at $a_0$.
+- **The orbitals keep hydrogen's node counts, not its sizes.** The 3s and 3p orbitals have small inner peaks under the $n = 2$ shell: the penetration of Lecture 7.1.
+
 ### Orbital energies are ionization energies
 
 Remove one electron from orbital $i$ and suppose that the other orbitals stay as they were. The energy of the atom then rises by exactly $-\varepsilon_i$ (**Koopmans' theorem**). The orbital energies can therefore be checked against experiment, one at a time.
@@ -344,6 +385,43 @@ $E_{\text{kin}} = h\nu + \varepsilon_i$:
 
 Three peaks, as observed. The 1s electron shows the largest error, 22 eV out of 870: when an inner electron is torn out, the others relax the most.
 :::
+
+#### One orbital, four surroundings: the chemical shift
+
+An inner orbital takes no part in bonding, but its energy still depends on the surroundings of its atom. Ethyl trifluoroacetate, $\text{CF}_3\text{COOCH}_2\text{CH}_3$, has four carbon atoms, each with different neighbors:
+
+```{code-cell} python
+:tags: [hide-input]
+# synced: esca_shift
+import numpy as np
+import matplotlib.pyplot as plt
+from matplotlib.animation import FuncAnimation
+from IPython.display import HTML
+
+TEAL, CARDINAL, GRAY, PURPLE, ORANGE = "#107895", "#C8102E", "#6c757d", "#6a3d9a", "#e07b00"
+plt.rcParams.update({"axes.spines.top": False, "axes.spines.right": False})
+# vertical C 1s ionization energies in eV: Travnikova et al., J. Phys. Chem. A 123, 7619 (2019), Table 1
+lines = [(r"CF$_3$", 298.89), ("C=O", 295.79), (r"CH$_2$", 293.14), (r"CH$_3$", 291.47)]
+E = np.linspace(289.5, 301, 1400)
+I = sum(np.exp(-0.5 * ((E - e0) / 0.34) ** 2) for lab, e0 in lines)   # four carbons, one each: equal peaks
+fig, ax = plt.subplots(figsize=(7.2, 4.2))
+ax.fill_between(E, 0, I, color=TEAL, alpha=0.2, lw=0); ax.plot(E, I, color=TEAL, lw=2.4)
+for lab, e0 in lines:
+    ax.text(e0, 1.2, lab, ha="center", va="bottom", fontsize=15)
+    ax.text(e0, 1.06, f"{e0:.1f}", ha="center", va="bottom", fontsize=12.5, color=GRAY)
+ax.text(295.2, 1.62, r"CF$_3$$-$CO$-$O$-$CH$_2$$-$CH$_3$", ha="center", va="center", fontsize=16)
+ax.set_xlim(301, 289.5); ax.set_ylim(0, 1.8); ax.set_yticks([]); ax.spines["left"].set_visible(False)
+ax.set_xticks([300, 298, 296, 294, 292, 290]); ax.tick_params(labelsize=12.5)
+ax.set_xlabel("C 1s binding energy (eV)", fontsize=13)
+fig.subplots_adjust(left=0.04, right=0.97, top=0.98, bottom=0.15)
+plt.show()
+```
+
+Fig. The carbon 1s photoelectron lines of ethyl trifluoroacetate. The positions are measured [@travnikova2019]; the four peaks are drawn with equal height and width.
+
+- **Four lines from one kind of orbital.** The binding energy of a carbon 1s electron runs from 291.5 eV in the $\text{CH}_3$ group to 298.9 eV in the $\text{CF}_3$ group.
+- **Electronegative neighbors raise the binding energy.** Three fluorine atoms pull valence electrons away from their carbon. Those electrons shielded the 1s orbital a little; with less shielding it feels more of the nucleus. The carbon bonded to two oxygens comes next, then the one bonded to one oxygen.
+- **This is the chemical shift.** It makes photoelectron spectroscopy a tool for analysis: the lines tell which elements are present, and their shifts tell how each atom is bonded.
 
 ### What Hartree-Fock leaves out: correlation
 
