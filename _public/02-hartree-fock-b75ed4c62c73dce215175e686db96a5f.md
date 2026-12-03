@@ -56,7 +56,7 @@ $$
 
 - A one-electron Schrödinger equation: kinetic energy, attraction to the nucleus, and repulsion from the **cloud** of the other electron
 - $J(r)$ is built from $\phi$, the function the equation is supposed to find
-- $\varepsilon$ is the **orbital energy**
+- $\varepsilon$ is the **orbital energy**: the $E_a$ of Lecture 7.1, with the average repulsion now included
 :::
 
 ```{code-cell} python
@@ -231,6 +231,19 @@ Fig. The loop at work on helium. Left: the radial distribution of the 1s orbital
 - **The orbital energy is $-24.97$ eV.** The energy needed to remove an electron from helium is 24.59 eV.
 - **The energy of the atom is not the sum of the orbital energies.** Each orbital energy contains the repulsion between the two electrons, so $2\varepsilon$ counts it twice: $E = 2\varepsilon - \langle J\rangle$ (Problem 3).
 
+#### Try it: run the loop yourself
+
+The widget runs the same loop one cycle at a time, for helium and for the two other atoms with two electrons in a 1s orbital: the hydride ion H$^-$ and the lithium ion Li$^+$. The dashed orange curve is the cloud that went into the cycle and made the field; the teal curve is the orbital that came out. The loop is finished when the two coincide.
+
+```{anywidget} ../widgets/scf_loop.mjs
+{}
+```
+
+- **The answer does not depend on the first guess.** Start helium from no cloud, or from a cloud that is far too wide: the loop ends on the same orbital and the same energy.
+- **A larger nuclear charge settles faster.** In Li$^+$ the nucleus dominates and the other electron is a small correction; three or four cycles are enough.
+- **The hydride ion does not settle.** With one proton holding two electrons, the cloud of one electron nearly cancels the nucleus for the other. A tight cloud pushes the next orbital far out, a spread-out cloud lets the next one fall back in, and the loop jumps between the two forever.
+- **Mixing cures it.** Build the next field from half the old cloud and half the new one, and the loop settles. Programs do this, in more refined ways, for every molecule.
+
 ### The Hartree-Fock equations
 
 A product of orbitals is not an allowed wavefunction for electrons; a Slater determinant is (Lecture 7.1). Vladimir Fock repeated Hartree's argument with a determinant, asking the variational method for the orbitals that make its energy lowest.
@@ -248,25 +261,132 @@ $$
 - $\hat{F}$, the **Fock operator**, is built from the orbitals it determines: solve by the SCF loop
 :::
 
-- **Exchange is the Fermi hole at work.** Electrons of the same spin stay apart (Lecture 7.1), so an electron feels less repulsion from them than from a smooth cloud. $-\hat{K}_j$ is that reduction.
-- **No electron repels itself.** For the orbital's own term, $2\hat{J}_i - \hat{K}_i$ acting on $\phi_i$ leaves a single $\hat{J}_i$: the cloud of the one other electron in the same orbital. For helium this gives back the equation above.
 - **It is the best single determinant.** No other choice of orbitals gives a determinant of lower energy.
 - **The equations are the same for a molecule.** Only $\hat{h}$ changes, to include every nucleus.
 
+#### What J and K do
+
+Both operators are defined by what they do to an orbital $\phi_i$. For real orbitals:
+
+$$
+\hat{J}_j\,\phi_i(1) = \left[\int\phi_j(2)^2\,\frac{1}{r_{12}}\,d\tau_2\right]\phi_i(1)
+$$
+
+$$
+\hat{K}_j\,\phi_i(1) = \left[\int\phi_j(2)\,\phi_i(2)\,\frac{1}{r_{12}}\,d\tau_2\right]\phi_j(1)
+$$
+
+- **$\hat{J}_j$ is a potential.** The bracket is the average repulsion from the cloud $\phi_j^2$, the $J(r)$ of helium, one for each orbital. It multiplies $\phi_i$.
+- **$\hat{K}_j$ comes from the cross term.** The bracket holds the product $\phi_j\phi_i$, the cross term of Lecture 7.1, and the two orbitals have traded places: $\phi_j$ stands outside. It has no classical counterpart.
+- **Exchange is the Fermi hole at work.** Electrons of the same spin stay apart (Lecture 7.1), so an electron feels less repulsion from them than from a smooth cloud. $-\hat{K}_j$ is that reduction.
+- **Their averages are the integrals of Lecture 7.1.** $\langle\phi_i|\hat{J}_j|\phi_i\rangle$ is the Coulomb integral $J$ of the two orbitals and $\langle\phi_i|\hat{K}_j|\phi_i\rangle$ is the exchange integral $K$.
+
+:::{note} **Example: helium gives back the mean-field equation**
+
+Helium has one filled orbital, so the sum has one term and $i = j$. Put $\phi_j = \phi_i = \phi$ in the two definitions: the brackets become the same integral and the function outside is the same, so
+
+$$
+\hat{K}\phi = \hat{J}\phi \quad\Longrightarrow\quad \hat{F} = \hat{h} + 2\hat{J} - \hat{K} = \hat{h} + \hat{J}
+$$
+
+This is the mean-field equation for helium. Of the two clouds counted by $2\hat{J}$, exchange removes one: the electron's own. **No electron repels itself.**
+:::
+
 ### In a basis: the matrix problem of Lecture 6.1
 
-A grid works for an atom, which is round. Programs for molecules use the linear variational method of [Lecture 6.1](../ch06/01-variational-method.md) in its place: each orbital is a combination of fixed **basis functions** $\chi_\mu$, usually Gaussians centered on the nuclei, and only the coefficients are unknown.
+A grid works for an atom, which is round. Programs for molecules use the linear variational method of [Lecture 6.1](../ch06/01-variational-method.md) in its place: each orbital is a combination of fixed **basis functions** $f_\mu$, usually Gaussians centered on the nuclei, and only the coefficients are unknown.
 
 :::{important} **Hartree-Fock in a basis**
 
 $$
-\phi_i = \sum_\mu c_{\mu i}\,\chi_\mu \quad\Longrightarrow\quad \mathbf{F}\,\mathbf{c} = \varepsilon\,\mathbf{S}\,\mathbf{c}
+\phi_i = \sum_\mu c_{\mu i}\,f_\mu \quad\Longrightarrow\quad \mathbf{F}\,\mathbf{c} = \varepsilon\,\mathbf{S}\,\mathbf{c}
 $$
 
-- $F_{\mu\nu} = \langle\chi_\mu|\hat{F}|\chi_\nu\rangle$ and $S_{\mu\nu} = \langle\chi_\mu|\chi_\nu\rangle$: the matrices $\mathbf{H}$ and $\mathbf{S}$ of Lecture 6.1, with $\hat{F}$ as the Hamiltonian
+- $F_{\mu\nu} = \langle f_\mu|\hat{F}|f_\nu\rangle$ and $S_{\mu\nu} = \langle f_\mu|f_\nu\rangle$: the matrices $\mathbf{H}$ and $\mathbf{S}$ of Lecture 6.1, with $\hat{F}$ as the Hamiltonian
 - $\mathbf{F}$ depends on the coefficients, so the eigenvalue problem is solved **once per cycle** of the loop
 - $N$ basis functions give $N$ orbitals. The lowest are filled, two electrons each; the rest are empty
 :::
+
+#### Helium in a few Gaussians
+
+For helium the basis functions can be Gaussians $e^{-ar^2}$ centered on the nucleus, the functions that built hydrogen's orbital in Lecture 6.1. Every integral between them has a closed form, so the whole method fits in a short function. The only new ingredient is the array `g`: the repulsion between the product of two basis functions and the product of two others. With it, the field of the cloud becomes a matrix $\mathbf{J}$, and for helium $\mathbf{F} = \mathbf{h} + \mathbf{J}$.
+
+```{code-cell} python
+from scipy.linalg import eigh
+
+def helium(a):
+    """Hartree-Fock energy of helium (eV) in the Gaussians exp(-a r^2)"""
+    p = a[:, None] + a[None, :]
+    S = (np.pi / p)**1.5                                     # overlap
+    h = 3 * a[:, None] * a[None, :] / p * S - 4 * np.pi / p  # kinetic energy and attraction to the nucleus
+    g = 2 * np.pi**2.5 / (p[:, :, None, None] * p[None, None] * np.sqrt(p[:, :, None, None] + p[None, None]))
+    J = np.zeros_like(S)                                     # first guess: no cloud
+    for cycle in range(40):
+        eps, c = eigh(h + J, S)                              # F c = eps S c, the solver of Lecture 6.1
+        c = c[:, 0]                                          # the filled orbital
+        J = np.einsum("mnls,l,s->mn", g, c, c)               # the field of its cloud, as a matrix
+    return 27.2114 * (2 * c @ h @ c + c @ J @ c)
+
+# the best exponents for 1 to 6 Gaussians
+best = {1: [0.767], 2: [0.5321, 4.0978], 3: [0.3829, 1.9989, 13.6231], 4: [0.2976, 1.2399, 5.7689, 38.3549],
+        5: [0.2446, 0.8741, 3.3186, 14.7644, 98.0783], 6: [0.2089, 0.6671, 2.2124, 7.9911, 35.174, 234.06]}
+for n, a in best.items():
+    print(f"{n} Gaussians:  E = {helium(np.array(a)):7.2f} eV")
+```
+
+```{code-cell} python
+:tags: [hide-input]
+# synced: basis_limit
+import numpy as np
+import matplotlib.pyplot as plt
+from matplotlib.animation import FuncAnimation
+from IPython.display import HTML
+
+TEAL, CARDINAL, GRAY, PURPLE, ORANGE = "#107895", "#C8102E", "#6c757d", "#6a3d9a", "#e07b00"
+from scipy.linalg import eigh
+plt.rcParams.update({"axes.spines.top": False, "axes.spines.right": False})
+# the best exponents for 1 to 6 Gaussians exp(-a r^2), found by minimizing the Hartree-Fock energy
+best = {1: [0.767], 2: [0.5321, 4.0978], 3: [0.3829, 1.9989, 13.6231], 4: [0.2976, 1.2399, 5.7689, 38.3549],
+        5: [0.2446, 0.8741, 3.3186, 14.7644, 98.0783], 6: [0.2089, 0.6671, 2.2124, 7.9911, 35.174, 234.06]}
+Es = []
+for n in best:
+    a = np.array(best[n]); p = a[:, None] + a[None, :]
+    S = (np.pi / p) ** 1.5                                       # overlap
+    h = 3 * a[:, None] * a[None, :] / p * S - 4 * np.pi / p      # kinetic energy and attraction to the nucleus
+    g = 2 * np.pi**2.5 / (p[:, :, None, None] * p[None, None] * np.sqrt(p[:, :, None, None] + p[None, None]))
+    J = np.zeros_like(S)
+    for cycle in range(40):                                      # the loop: F c = eps S c with F = h + J
+        c = eigh(h + J, S)[1][:, 0]
+        J = np.einsum("mnls,l,s->mn", g, c, c)
+    Es.append(27.2114 * (2 * c @ h @ c + c @ J @ c))
+hf, exact = -77.87, -79.01
+fig, ax = plt.subplots(figsize=(7.2, 4.5))
+ns = np.array(list(best))
+ax.axhline(hf, color=ORANGE, lw=1.6, ls=(0, (5, 3))); ax.axhline(exact, color="k", lw=1.6, ls=(0, (5, 3)))
+ax.text(0.75, hf - 0.1, "Hartree-Fock limit $-77.87$", ha="left", va="top", fontsize=13.5, color=ORANGE)
+ax.text(0.75, exact + 0.1, "exact $-79.01$", ha="left", va="bottom", fontsize=13.5)
+ax.plot(ns[1:], Es[1:], "-o", color=TEAL, lw=2, ms=9, zorder=3)
+ax.plot([1.42, 2], [-73.75, Es[1]], color=TEAL, lw=2, zorder=2)   # the line runs on, off the top, to the one-Gaussian point
+ax.annotate("", xy=(1, -73.55), xytext=(1, -74.3), arrowprops=dict(arrowstyle="-|>", color=TEAL, lw=1.8, mutation_scale=16))
+ax.text(0.8, -74.4, f"${Es[0]:.2f}$", ha="left", va="top", fontsize=13, color=TEAL)
+for n, E in zip(ns[1:], Es[1:]):
+    ax.text(n + 0.1, E + 0.14, f"${E:.2f}$", ha="left", va="bottom", fontsize=13, color=TEAL)
+ax.annotate("", xy=(6.55, exact), xytext=(6.55, hf), arrowprops=dict(arrowstyle="<->", color=CARDINAL, lw=1.7, shrinkA=0, shrinkB=0))
+ax.text(6.43, 0.5 * (hf + exact), "correlation\n1.14 eV", ha="right", va="center", fontsize=13.5, color=CARDINAL, linespacing=1.15)
+ax.set_xlim(0.7, 6.75); ax.set_ylim(-79.5, -73.5); ax.set_xticks(ns); ax.set_yticks([-79, -78, -77, -76, -75, -74])
+ax.tick_params(labelsize=12.5)
+ax.set_xlabel("number of Gaussians in the orbital", fontsize=13.5); ax.set_ylabel("energy of helium (eV)", fontsize=13.5)
+fig.subplots_adjust(left=0.125, right=0.985, top=0.975, bottom=0.135)
+plt.show()
+```
+
+Fig. The Hartree-Fock energy of helium with the orbital built from 1 to 6 Gaussians (one Gaussian gives $-62.61$ eV, off the scale).
+
+- **More functions, lower energy**, as in Lecture 6.1: the old answer stays available with the new coefficient zero.
+- **The energy approaches the Hartree-Fock limit, not the exact energy.** Six Gaussians give $-77.86$ eV, the grid gave the same, and no number of functions will pass $-77.87$ eV.
+- **Two errors, two cures.** The gap to the orange line is the fault of the **basis** and closes with more functions. The gap from the orange line to the exact energy is the fault of the **method**, one determinant, and no basis can close it. It is the subject of the last section.
+
+#### A quantum chemistry program
 
 This is the whole calculation in a quantum chemistry program. Here it is for three atoms with the program PySCF, using a standard set of Gaussians:
 
@@ -281,7 +401,7 @@ for atom in ("He", "Ne", "Ar"):
     print(f"{atom}:  E = {27.2114 * mf.e_tot:10.2f} eV    orbital energies (eV): {levels}")
 ```
 
-- **Helium agrees with the grid**: $-77.87$ eV here, $-77.86$ eV there. Two very different sets of functions, one answer.
+- **Helium agrees with the grid and with the six Gaussians**: $-77.87$ eV here, $-77.86$ eV there. Very different sets of functions, one answer.
 - **The orbital energies come in shells.** Neon has three, for 1s, 2s and 2p; argon has five.
 
 The shells can be seen in the orbitals themselves. Add up the radial distributions of the nine filled orbitals of argon, two electrons in each:
@@ -597,7 +717,7 @@ The two terms in $1/r$ cancel, and $J$ is finite at the nucleus: $J(0) = \zeta$.
 
 #### Problem 2: Other two-electron ions
 
-The numpy cell solves helium because of one number, the 2 in `- 2 / r`. (a) Change it to 3 and find the Hartree-Fock energy and orbital energy of Li$^+$. The measured energy needed to remove an electron from Li$^+$ is 75.64 eV. (b) Change it to 1 for the hydride ion H$^-$. The loop no longer settles: the loosely held cloud sloshes in and out from one cycle to the next. Replace the last line by `J = 0.5 * (J + J_new)`, which mixes the old cloud with the new, and run 30 cycles. Compare the energy with that of a hydrogen atom plus a free electron, $-13.61$ eV. What does Hartree-Fock say about whether H$^-$ exists? (c) H$^-$ does exist; its exact energy is $-14.36$ eV. What holds it together?
+The numpy cell solves helium because of one number, the 2 in `- 2 / r`. (a) Change it to 3 and find the Hartree-Fock energy and orbital energy of Li$^+$. The measured energy needed to remove an electron from Li$^+$ is 75.64 eV. (b) Change it to 1 for the hydride ion H$^-$. The loop no longer settles: the loosely held cloud sloshes in and out from one cycle to the next. Replace the last line by `J = 0.5 * (J + J_new)`, which mixes the old cloud with the new, and run 30 cycles. Compare the energy with that of a hydrogen atom plus a free electron, $-13.61$ eV (the widget in the text runs the same two loops). What does Hartree-Fock say about whether H$^-$ exists? (c) H$^-$ does exist; its exact energy is $-14.36$ eV. What holds it together?
 
 #### Problem 3: Why the energies do not add
 

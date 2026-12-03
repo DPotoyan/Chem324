@@ -165,13 +165,17 @@ Davit Potoyan
 </section>
 <section id="who-finds-the-orbitals" class="slide level2">
 <h2>Who finds the orbitals?</h2>
+<div class="columns">
+<div class="column" style="width:54%;">
+<p><img data-src="../../ch07/images/orbital_picture.png" style="width:100.0%"></p>
+</div><div class="column" style="width:46%;">
 <ul>
-<li>Lecture 7.1 took the orbitals on trust. For lithium it <strong>froze</strong> the 1s core and solved for the third electron</li>
-<li>But the core feels the outer electron too</li>
+<li>Lecture 7.1 took the orbitals on trust</li>
 <li><strong>Hartree’s idea</strong>: every electron moves in the field of the nucleus and the <strong>average cloud</strong> of all the others</li>
 <li>The clouds are made of the orbitals, and the orbitals are shaped by the clouds</li>
 <li>Orbitals that reproduce the field they were calculated in are <strong>self-consistent</strong></li>
 </ul>
+</div></div>
 </section>
 <section id="replace-the-repulsion-by-its-average" class="slide level2">
 <h2>Replace the repulsion by its average</h2>
@@ -193,11 +197,27 @@ Davit Potoyan
 <p><span class="math display">\left[-\frac{1}{2}\nabla^2 - \frac{2}{r} + J(r)\right]\phi = \varepsilon\,\phi</span></p>
 </div>
 <ul>
-<li>Helium: <span class="math inline">J(r)</span> is the repulsion from the cloud <span class="math inline">|\phi|^2</span> of the other electron</li>
 <li>Near the nucleus the electron sees a charge of 2, far away a charge of 1</li>
 <li><span class="math inline">J(r)</span> is built from <span class="math inline">\phi</span>, the function we are solving for</li>
+<li><span class="math inline">\varepsilon</span>: the <strong>orbital energy</strong>, the <span class="math inline">E_a</span> of 7.1 with the average repulsion now in it</li>
 </ul>
 </div></div>
+</section>
+<section id="example-the-potential-of-a-1s-cloud" class="slide level2">
+<h2>Example: the potential of a 1s cloud</h2>
+<div class="worked">
+<p>The cloud of a 1s orbital <span class="math inline">e^{-\zeta r}</span> has the potential below. What does an electron of helium feel far from the nucleus, and close to it?</p>
+<p><span class="math display">J(r) = \frac{1}{r} - e^{-2\zeta r}\left(\frac{1}{r} + \zeta\right)</span></p>
+</div>
+<div class="fragment">
+<div class="soln">
+<p><strong>Far</strong>: <span class="math inline">e^{-2\zeta r} \to 0</span>, so <span class="math inline">J \to 1/r</span> and <span class="math inline">-2/r + J \to -1/r</span>. A charge of 1</p>
+<p><strong>Close</strong>: the two terms in <span class="math inline">1/r</span> cancel and <span class="math inline">J \to \zeta</span>, so <span class="math inline">-2/r + J \to -2/r + \zeta</span>. The full charge 2, raised by a constant</p>
+</div>
+<ul>
+<li>The two ends of the orange curve: screening, with no fitted number</li>
+</ul>
+</div>
 </section>
 <section id="the-self-consistent-field" class="slide level2">
 <h2>The self-consistent field</h2>
@@ -212,17 +232,30 @@ Davit Potoyan
 <li>The loop ends when the orbitals that come out are the orbitals that went in</li>
 </ul>
 </section>
-<section id="the-loop-at-work-helium" class="slide level2">
-<h2>The loop at work: helium</h2>
-<div class="quarto-figure quarto-figure-center">
-<figure>
-<p><img data-src="../../ch07/images/scf_helium.gif" class="quarto-figure quarto-figure-center" style="width:66.0%"></p>
-</figure>
+<section id="live-run-the-loop-yourself" class="slide level2">
+<h2>Live: run the loop yourself</h2>
+<div id="sc-live" style="width: 1120px; margin: 0 auto;"></div>
+<script type="module">
+  import widget from "../../widgets/scf_loop.mjs";
+  const opts = { fontSize: "21px", ion: "He", note: false };
+  widget.render({ model: { get: (k) => opts[k] }, el: document.getElementById("sc-live") });
+</script>
+</section>
+<section id="example-the-energy-is-not-the-sum-of-the-orbital-energies" class="slide level2">
+<h2>Example: the energy is not the sum of the orbital energies</h2>
+<div class="worked">
+<p>Helium, self-consistent: orbital energy <span class="math inline">\varepsilon = -24.97</span> eV, average repulsion between the two electrons <span class="math inline">\langle J\rangle = 27.92</span> eV. Is the energy of the atom <span class="math inline">2\varepsilon</span>?</p>
+</div>
+<div class="fragment">
+<div class="soln">
+<p>One electron: <span class="math inline">\langle h\rangle</span> (kinetic energy and attraction to the nucleus) plus the repulsion <span class="math inline">\langle J\rangle</span></p>
+<p><span class="math display">\varepsilon = \langle h\rangle + \langle J\rangle, \qquad E = 2\langle h\rangle + \langle J\rangle = 2\varepsilon - \langle J\rangle</span></p>
+<p><span class="math display">E = 2(-24.97) - 27.92 = -77.86\ \text{eV}, \qquad\text{not}\quad 2\varepsilon = -49.94\ \text{eV}</span></p>
 </div>
 <ul>
-<li>Start with no cloud: the orbital of He<span class="math inline">^+</span>. The first cloud pushes the electron outward</li>
-<li><span class="math inline">-77.86</span> eV, below the <span class="math inline">-77.49</span> eV of one exponential (6.1): the orbital is free in <strong>shape</strong></li>
+<li>Each <span class="math inline">\varepsilon</span> contains the whole repulsion, so <span class="math inline">2\varepsilon</span> counts it <strong>twice</strong></li>
 </ul>
+</div>
 </section>
 <section id="the-hartree-fock-equations" class="slide level2">
 <h2>The Hartree-Fock equations</h2>
@@ -232,22 +265,48 @@ Davit Potoyan
 <ul>
 <li>The same idea with a <strong>Slater determinant</strong> in place of a product</li>
 <li><span class="math inline">\hat{h}</span>: kinetic energy and attraction to the nucleus</li>
-<li><span class="math inline">\hat{J}_j</span>: repulsion from the <strong>cloud</strong> of orbital <span class="math inline">j</span>, which holds two electrons</li>
-<li><span class="math inline">\hat{K}_j</span>: <strong>exchange</strong>. Electrons of the same spin stay apart (the Fermi hole), so they repel less</li>
-<li>The best that <strong>one determinant</strong> can do</li>
+<li><span class="math inline">\hat{J}_j</span>: repulsion from the <strong>cloud</strong> of orbital <span class="math inline">j</span>, counted twice for its two electrons</li>
+<li><span class="math inline">\hat{K}_j</span>: <strong>exchange</strong>, which appears because the wavefunction is antisymmetric</li>
+<li>The sum runs over the filled orbitals. The best that <strong>one determinant</strong> can do</li>
 </ul>
+</section>
+<section id="what-j-and-k-do" class="slide level2">
+<h2>What J and K do</h2>
+<p><span class="math display">\begin{aligned}
+\hat{J}_j\,\phi_i(1) &amp;= \left[\int\phi_j(2)^2\,\frac{1}{r_{12}}\,d\tau_2\right]\phi_i(1) &amp;&amp;\quad \textbf{Coulomb}\text{: the cloud of orbital } j\\[4pt]
+\hat{K}_j\,\phi_i(1) &amp;= \left[\int\phi_j(2)\,\phi_i(2)\,\frac{1}{r_{12}}\,d\tau_2\right]\phi_j(1) &amp;&amp;\quad \textbf{exchange}\text{: the cross term of 7.1}
+\end{aligned}</span></p>
+<ul>
+<li><span class="math inline">\hat{J}_j</span> multiplies <span class="math inline">\phi_i</span> by a potential: the <span class="math inline">J(r)</span> of helium, one for each orbital</li>
+<li><span class="math inline">\hat{K}_j</span> lowers the repulsion: electrons of the same spin stay apart (the Fermi hole)</li>
+</ul>
+<p><strong>Check: helium</strong>, one filled orbital (<span class="math inline">i = j</span>). No electron repels <strong>itself</strong></p>
+<p><span class="math display">\hat{K}\phi = \hat{J}\phi \quad\Longrightarrow\quad \hat{F} = \hat{h} + 2\hat{J} - \hat{K} = \hat{h} + \hat{J}</span></p>
 </section>
 <section id="in-a-basis-the-matrix-problem-of-6.1" class="slide level2">
 <h2>In a basis: the matrix problem of 6.1</h2>
 <div class="keyeq">
-<p><span class="math display">\phi_i = \sum_\mu c_{\mu i}\,\chi_\mu \quad\Longrightarrow\quad \mathbf{F}\,\mathbf{c} = \varepsilon\,\mathbf{S}\,\mathbf{c}</span></p>
+<p><span class="math display">\phi_i = \sum_\mu c_{\mu i}\,f_\mu \quad\Longrightarrow\quad \mathbf{F}\,\mathbf{c} = \varepsilon\,\mathbf{S}\,\mathbf{c}</span></p>
 </div>
 <ul>
-<li><span class="math inline">\chi_\mu</span>: fixed <strong>basis functions</strong>, Gaussians centered on the nuclei. Only the coefficients are unknown</li>
+<li><span class="math inline">f_\mu</span>: fixed <strong>basis functions</strong> as in 6.1, Gaussians centered on the nuclei. Only the coefficients are unknown</li>
 <li><span class="math inline">\mathbf{F}</span> and <span class="math inline">\mathbf{S}</span>: the matrices <span class="math inline">\mathbf{H}</span> and <span class="math inline">\mathbf{S}</span> of Lecture 6.1, with <span class="math inline">\hat{F}</span> as the Hamiltonian</li>
 <li><span class="math inline">\mathbf{F}</span> depends on the coefficients: one eigenvalue problem <strong>per cycle</strong></li>
 <li>This is what a quantum chemistry program does, for atoms and for molecules</li>
 </ul>
+</section>
+<section id="more-functions-the-hartree-fock-limit" class="slide level2">
+<h2>More functions: the Hartree-Fock limit</h2>
+<div class="columns">
+<div class="column" style="width:56%;">
+<p><img data-src="../../ch07/images/basis_limit.png" style="width:100.0%"></p>
+</div><div class="column" style="width:44%;">
+<ul>
+<li>Helium’s orbital built from 1 to 6 Gaussians, as hydrogen was in 6.1</li>
+<li>More functions bring the energy down to the <strong>Hartree-Fock limit</strong>, and no further</li>
+<li>Two separate errors: the <strong>basis</strong> (cured by more functions) and the <strong>method</strong> (one determinant)</li>
+</ul>
+</div></div>
 </section>
 <section id="shells-argon-from-hartree-fock" class="slide level2">
 <h2>Shells: argon from Hartree-Fock</h2>
@@ -268,7 +327,7 @@ Davit Potoyan
 <div class="column" style="width:50%;">
 <p><img data-src="../../ch07/images/koopmans.png" style="width:100.0%"></p>
 </div><div class="column" style="width:50%;">
-<p>Remove an electron from orbital <span class="math inline">i</span>, the others unchanged: the energy rises by <span class="math inline">-\varepsilon_i</span></p>
+<p><strong>Koopmans’ theorem</strong>: remove an electron from orbital <span class="math inline">i</span>, the others unchanged, and the energy rises by <span class="math inline">-\varepsilon_i</span></p>
 <p><span class="math display">E_{\text{kin}} = h\nu - E_{\text{binding}}</span></p>
 <ul>
 <li>The photoelectric effect (1.3) on a gas, with X-rays</li>
@@ -393,52 +452,63 @@ Davit Potoyan
 </table>
 <ul>
 <li>Chemistry is energy <strong>differences</strong> of a few eV, between totals of thousands</li>
-<li>Correlation is worth 1 to 2 eV for every pair of electrons</li>
+<li>Beyond Hartree-Fock: correlation as a <strong>perturbation</strong> (MP2, the tool of 6.2), a mix of <strong>several determinants</strong> (6.1), or taken from the <strong>density</strong> (DFT)</li>
+<li>Next: put several nuclei in <span class="math inline">\hat{h}</span> and the same loop gives <strong>molecular orbitals</strong></li>
 </ul>
 </section>
-<section id="beyond-hartree-fock-the-tools-of-chapter-6" class="slide level2">
-<h2>Beyond Hartree-Fock: the tools of Chapter 6</h2>
+<section id="summary" class="slide level2">
+<h2>Summary</h2>
 <table class="caption-top">
 <colgroup>
-<col style="width: 18%">
-<col style="width: 67%">
-<col style="width: 13%">
+<col style="width: 20%">
+<col style="width: 33%">
+<col style="width: 46%">
 </colgroup>
 <thead>
 <tr class="header">
-<th style="text-align: left;">method</th>
 <th style="text-align: left;">idea</th>
-<th style="text-align: left;">tool</th>
+<th style="text-align: left;">key equation</th>
+<th style="text-align: left;">what it says</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">MP2</td>
-<td style="text-align: left;">the missing repulsion as a perturbation, to second order</td>
-<td style="text-align: left;">6.2</td>
+<td style="text-align: left;">average field</td>
+<td style="text-align: left;"><span class="math inline">\dfrac{1}{r_{12}} \to J(\vec{r}_1)</span></td>
+<td style="text-align: left;">each electron feels the cloud of the others, not where they are</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">configuration interaction</td>
-<td style="text-align: left;">mix several determinants: a matrix eigenvalue problem</td>
-<td style="text-align: left;">6.1</td>
+<td style="text-align: left;">self-consistent field</td>
+<td style="text-align: left;">guess, field, solve, repeat</td>
+<td style="text-align: left;">the orbitals that come out are the ones that went in</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">density functional theory</td>
-<td style="text-align: left;">one determinant, exchange and correlation from the density</td>
-<td style="text-align: left;">a model</td>
+<td style="text-align: left;">Hartree-Fock equations</td>
+<td style="text-align: left;"><span class="math inline">\hat{F}\phi_i = \varepsilon_i\phi_i</span></td>
+<td style="text-align: left;">nucleus, clouds and exchange in one operator: the best single determinant</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">in a basis</td>
+<td style="text-align: left;"><span class="math inline">\mathbf{F}\mathbf{c} = \varepsilon\,\mathbf{S}\mathbf{c}</span></td>
+<td style="text-align: left;">the matrix problem of 6.1, solved once per cycle</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">energy of helium</td>
+<td style="text-align: left;"><span class="math inline">E = 2\varepsilon - \langle J\rangle</span></td>
+<td style="text-align: left;">orbital energies count the repulsion twice</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Koopmans’ theorem</td>
+<td style="text-align: left;"><span class="math inline">E_{\text{binding}} \approx -\varepsilon_i</span></td>
+<td style="text-align: left;">orbital energies are seen in photoelectron spectra</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">correlation</td>
+<td style="text-align: left;"><span class="math inline">E_{\text{corr}} = E_{\text{exact}} - E_{\text{HF}}</span></td>
+<td style="text-align: left;">electrons dodge each other: 1% of the energy, the size of a bond</td>
 </tr>
 </tbody>
 </table>
-<ul>
-<li>All of them start from the Hartree-Fock orbitals</li>
-<li>Next: put several nuclei in <span class="math inline">\hat{h}</span> and the same loop gives <strong>molecular orbitals</strong></li>
-</ul>
-</section>
-<section id="takeaway" class="title-slide slide level1 center">
-<h1>Takeaway</h1>
-<blockquote>
-<p>Each electron moves in the field of the nucleus and the average cloud of the others. The cloud comes from the orbitals and the orbitals from the cloud, so the equations are solved in a loop until the two agree. With a Slater determinant this is the Hartree-Fock method, and in a basis of Gaussians it is the matrix problem of Lecture 6.1 solved once per cycle. Its orbital energies are the ionization energies seen in photoelectron spectra. What it misses is correlation, the way electrons avoid each other from moment to moment: about 1% of the energy, and the size of a chemical bond.</p>
-</blockquote>
 
 </section>
     </div>

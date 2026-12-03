@@ -412,11 +412,49 @@ c_1\left(H_{12} - ES_{12}\right) + c_2\left(H_{22} - ES_{22}\right) &amp;= 0
 <li>This is a <strong>basis set</strong> (STO-3G: three Gaussians per orbital)</li>
 </ul>
 </section>
-<section id="takeaway" class="title-slide slide level1 center">
-<h1>Takeaway</h1>
-<blockquote>
-<p>Any trial function gives an average energy at or above the true ground-state energy, because every state is a mixture of the exact levels. So guess, compute <span class="math inline">\langle\phi|\hat{H}|\phi\rangle/\langle\phi|\phi\rangle</span>, and minimize: a Gaussian gives hydrogen <span class="math inline">-0.424\,E_h</span>, a screened charge <span class="math inline">\zeta = 27/16</span> gives helium <span class="math inline">-77.5</span> eV. With a sum of fixed basis functions the minimization becomes the matrix equation <span class="math inline">\mathbf{H}\mathbf{c} = E\,\mathbf{S}\mathbf{c}</span> and the secular determinant. Two functions that mix are the two-level problem, with roots pushed apart, and more basis functions can only lower the energy: the working method of quantum chemistry.</p>
-</blockquote>
+<section id="summary" class="slide level2">
+<h2>Summary</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 17%">
+<col style="width: 42%">
+<col style="width: 40%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">idea</th>
+<th style="text-align: left;">key equation</th>
+<th style="text-align: left;">what it says</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">variational theorem</td>
+<td style="text-align: left;"><span class="math inline">E_\phi = \dfrac{\langle\phi\vert\hat{H}\vert\phi\rangle}{\langle\phi\vert\phi\rangle} \geq E_0</span></td>
+<td style="text-align: left;">any trial function lands at or above the true ground-state energy</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">the recipe</td>
+<td style="text-align: left;"><span class="math inline">\dfrac{dE}{d\alpha} = 0</span></td>
+<td style="text-align: left;">guess a family of functions, compute <span class="math inline">E(\alpha)</span>, take the lowest</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">linear combination</td>
+<td style="text-align: left;"><span class="math inline">\phi = \sum_n c_n f_n</span></td>
+<td style="text-align: left;">fixed basis functions, only the coefficients vary; more functions can only lower the energy</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">matrix equation</td>
+<td style="text-align: left;"><span class="math inline">\mathbf{H}\mathbf{c} = E\,\mathbf{S}\mathbf{c}</span></td>
+<td style="text-align: left;">minimizing over the coefficients is an eigenvalue problem: <span class="math inline">N</span> functions, <span class="math inline">N</span> roots</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">two-level problem</td>
+<td style="text-align: left;"><span class="math inline">E_\pm = \dfrac{E_1 + E_2}{2} \pm \sqrt{\left(\dfrac{\Delta E}{2}\right)^2 + v^2}</span></td>
+<td style="text-align: left;">coupled levels move apart; they mix strongly when <span class="math inline">v</span> is large compared with <span class="math inline">\Delta E</span></td>
+</tr>
+</tbody>
+</table>
 
 </section>
     </div>
