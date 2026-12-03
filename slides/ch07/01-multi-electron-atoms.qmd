@@ -29,16 +29,52 @@ $$\hat{H} = \sum_{i}\left(-\frac{1}{2}\nabla_i^2 - \frac{Z}{r_i}\right) + \sum_{
 
 - One hydrogenlike atom per electron (solved), plus the **repulsion** that ties them together
 
+## Orbitals: one wavefunction per electron
+
+Leave out the repulsion, and every electron is on its own:
+
+$$\hat{H}^{(0)} = \hat{h}(1) + \hat{h}(2) + \cdots + \hat{h}(N), \qquad \hat{h}(i) = -\frac{1}{2}\nabla_i^2 - \frac{Z}{r_i}$$
+
+$$\hat{h}\,\phi_a = E_a\,\phi_a \quad\Longrightarrow\quad \Psi = \phi_a(1)\,\phi_b(2)\cdots\phi_k(N), \qquad E = E_a + E_b + \cdots + E_k$$
+
+- $(1)$: the coordinates of electron 1
+- Each $\phi$ is an **orbital**: the wavefunction of **one** electron, with its own energy
+- Wavefunctions **multiply**, energies **add**, as for $x$, $y$, $z$ in the 3D box (3.2)
+- The list of occupied orbitals is the **configuration**: $1s^2$ for helium, $1s^2\,2s$ for lithium
+
 ## The orbital approximation
 
 ::: {.keyeq}
 $$\Psi(1, 2, \dots, N) \approx \phi_a(1)\,\phi_b(2)\cdots\phi_k(N)$$
 :::
 
-- $(1)$: the coordinates of electron 1. Each $\phi$ is an **orbital**, a wavefunction of one electron
-- The list of occupied orbitals is the **configuration**: $1s^2$ for helium, $1s^2\,2s$ for lithium
-- Helium (6.1): two 1s orbitals with charge $\zeta = 27/16$ give $-77.5$ eV. Measured: $-79.0$ eV
+:::: {.columns}
+::: {.column width="56%"}
+![](../../ch07/images/orbital_picture.png){width="100%"}
+:::
+::: {.column width="44%"}
+- Left, the atom itself: $1/r_{12}$ ties electron 1 to wherever electron 2 is
+- Right, the approximation: electron 1 feels electron 2 as a **cloud**, and keeps an orbital of its own
+- The cloud is round: the orbitals are still $1s, 2s, 2p, \dots$ Only their radial parts change (7.2)
+:::
+::::
+
+## A product means independent electrons
+
+:::: {.columns}
+::: {.column width="40%"}
+![](../../ch07/images/orbital_product.png){width="100%"}
+:::
+::: {.column width="60%"}
+Two particles in a box, one in orbital $a$ ($n = 1$), one in $b$ ($n = 2$):
+
+$$|\Psi(1, 2)|^2 = |a(1)|^2\,|b(2)|^2$$
+
+- A point of the map: one position for **each** particle
+- **Independent**: where particle 2 is found does not depend on where particle 1 is
 - A product still says **which** electron is in which orbital. That cannot be right
+:::
+::::
 
 ## Electrons are identical
 
@@ -122,6 +158,14 @@ $$\frac{1}{\sqrt{6}}
 
 ::::
 
+## Four ways to place two spins
+
+![](../../ch07/images/spin_arrangements.png){.nostretch width="70%" fig-align="center"}
+
+- Helium excited to $1s\,2s$: each electron up or down, four pictures
+- Both up or both down: total spin $S = 1$, seen along or against the axis
+- The two middle pictures have no definite total spin. Their sum and difference do: $S = 1$ and $S = 0$
+
 ## Two electrons, two orbitals
 
 Helium excited to $1s\,2s$: the space part can have either symmetry, and the spin part supplies the opposite one
@@ -132,6 +176,37 @@ Helium excited to $1s\,2s$: the space part can have either symmetry, and the spi
 | $1s(1)2s(2) - 2s(1)1s(2)$ | $\alpha(1)\alpha(2)$, $\ \alpha(1)\beta(2) + \beta(1)\alpha(2)$, $\ \beta(1)\beta(2)$ | $S = 1$ | **triplet**, 3 states |
 
 - Two spins of $\frac{1}{2}$ add to $S = 1$ or $S = 0$ (5.3). The number of orientations, $2S + 1$, is the **multiplicity**
+
+## Squaring the wavefunction: a cross term
+
+![](../../ch07/images/exchange_terms.png){.nostretch width="86%" fig-align="center"}
+
+$$|\Psi_\pm|^2 = \underbrace{\tfrac{1}{2}\left[a(1)^2\,b(2)^2 + b(1)^2\,a(2)^2\right]}_{\text{direct terms}} \;\pm\; \underbrace{a(1)\,b(1)\;a(2)\,b(2)}_{\text{cross term}}$$
+
+- On the dashed line (both at one place) the cross term is $a^2\,b^2$: **never negative**
+- Plus piles the particles together. Minus takes them apart: the Fermi hole
+
+## Average the repulsion: J and K
+
+Average $1/r_{12}$ over $|\Psi_\pm|^2$, term by term. The result is $J \pm K$
+
+:::: {.columns}
+::: {.column width="46%"}
+**Direct terms: the Coulomb integral**
+
+$$J = \iint a(1)^2\,\frac{1}{r_{12}}\,b(2)^2\,d\tau_1\,d\tau_2$$
+
+- The cloud $a^2$ repels the cloud $b^2$, as two classical clouds of charge would
+:::
+::: {.column width="54%"}
+**Cross term: the exchange integral**
+
+$$K = \iint a(1)\,b(1)\,\frac{1}{r_{12}}\,a(2)\,b(2)\,d\tau_1\,d\tau_2$$
+
+- **Positive**: the cross term is positive where the electrons are close
+- No classical counterpart: it is there only because electrons are identical
+:::
+::::
 
 ## The triplet lies lower
 
@@ -144,9 +219,22 @@ Helium excited to $1s\,2s$: the space part can have either symmetry, and the spi
 $$E = E_a + E_b + J \pm K$$
 :::
 
-- $J$: repulsion of the two clouds. $K$: the **exchange** term, positive
 - Triplet: space part antisymmetric, the electrons stay apart and repel less
+- Helium $1s\,2s$, measured: $2K = 0.80$ eV
 - The Hamiltonian has no spin in it. Spin sets the symmetry of the space part
+:::
+::::
+
+## Evidence: every triplet lies below its singlet
+
+:::: {.columns}
+::: {.column width="56%"}
+![](../../ch07/images/helium_grotrian.png){width="100%"}
+:::
+::: {.column width="44%"}
+- Excited helium, measured: each configuration $1s\,nl$ as a singlet and a triplet
+- The gap is $2K$. It shrinks as the two orbitals overlap less: from 0.80 eV down to 0.0005 eV
+- Light does not turn a spin over: no lines join the two colours, and helium has **two spectra**
 :::
 ::::
 
@@ -167,6 +255,20 @@ Lithium's third electron: nucleus $+3$, screened by the $1s^2$ core
 |:--|:--:|:--:|
 | hydrogen, $n = 2$ | 3.40 eV | 3.40 eV |
 | lithium, measured | 5.39 eV | 3.54 eV |
+:::
+::::
+
+## Effective nuclear charge across a row
+
+:::: {.columns}
+::: {.column width="54%"}
+![](../../ch07/images/zeff_row.png){width="100%"}
+:::
+::: {.column width="46%"}
+- $Z_{\text{eff}}$: the charge a hydrogenlike orbital needs to match the real one
+- Dashed: the $1s^2$ core cancels 2 charges and nothing else shields
+- Each step adds a proton and an electron in the **same shell**, which cancels only a third of it
+- $Z_{\text{eff}}$ grows by 0.65 per element: atoms **shrink** across a row, ionization energies **rise**
 :::
 ::::
 
@@ -221,7 +323,11 @@ Nitrogen is $1s^2\,2s^2\,2p^3$. What is its ground term?
 :::: {.fragment}
 
 ::: {.soln}
-Three 2p electrons in $m_l = +1, 0, -1$, spins parallel (Hund)
+Three 2p electrons in separate orbitals, spins parallel (Hund):
+
+| $m_l$ | $+1$ | $0$ | $-1$ |
+|:--|:-:|:-:|:-:|
+| spin | ↑ | ↑ | ↑ |
 
 $$S = \tfrac{1}{2} + \tfrac{1}{2} + \tfrac{1}{2} = \tfrac{3}{2}, \qquad L = 1 + 0 - 1 = 0, \qquad J = \tfrac{3}{2}: \qquad {}^4S_{3/2}$$
 :::

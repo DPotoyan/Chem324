@@ -86,7 +86,53 @@ This lecture covers the first two and sees the third at work in lithium. [Lectur
 
 ### The orbital approximation
 
-Lecture 6.1 treated helium by writing its wavefunction as a product of two 1s orbitals and adjusting their charge. The same step for any atom:
+#### Without the repulsion: one wavefunction per electron
+
+Leave out the second sum for a moment. What remains is a sum of one-electron Hamiltonians, $\hat{h}(i) = -\frac{1}{2}\nabla_i^2 - Z/r_i$, each acting on the coordinates of one electron only:
+
+$$
+\hat{H}^{(0)} = \hat{h}(1) + \hat{h}(2) + \dots + \hat{h}(N)
+$$
+
+A Hamiltonian that is a sum of independent parts separates, as the three-dimensional box did into $x$, $y$ and $z$ ([Lecture 3.2](../ch03/02-particle-in-a-box.md)). Solve the one-electron problem once, $\hat{h}\,\phi_a = E_a\,\phi_a$, and the atom follows:
+
+$$
+\Psi = \phi_a(1)\,\phi_b(2)\cdots\phi_k(N)
+$$
+
+$$
+E = E_a + E_b + \dots + E_k
+$$
+
+- $(1)$ stands for the coordinates of electron 1.
+- **Each $\phi$ is an orbital**: the wavefunction of one electron, as in [Lecture 5.2](../ch05/02-atomic-orbitals.md). $|\phi_a(1)|^2\,d\tau_1$ is the probability of finding electron 1 in the volume $d\tau_1$, and $E_a$ is the energy of that one electron.
+- **Wavefunctions multiply, energies add.** Without the repulsion the orbitals are the hydrogenlike 1s, 2s, 2p of Chapter 5.
+- **The list of occupied orbitals is the configuration**: $1s^2$ for helium, $1s^2\,2s$ for lithium.
+
+:::{note} **Example: check the product for two electrons**
+
+Show that $\phi_a(1)\,\phi_b(2)$ is an eigenfunction of $\hat{h}(1) + \hat{h}(2)$.
+
+$\hat{h}(1)$ acts on the coordinates of electron 1 only, so $\phi_b(2)$ passes through it like a constant, and the same for $\hat{h}(2)$ and $\phi_a(1)$:
+
+$$
+\left[\hat{h}(1) + \hat{h}(2)\right]\phi_a(1)\,\phi_b(2)
+$$
+
+$$
+= \left[\hat{h}(1)\,\phi_a(1)\right]\phi_b(2) + \phi_a(1)\left[\hat{h}(2)\,\phi_b(2)\right]
+$$
+
+$$
+= (E_a + E_b)\,\phi_a(1)\,\phi_b(2)
+$$
+
+The product is an eigenfunction and its energy is the sum. The repulsion $1/r_{12}$ contains both sets of coordinates and cannot be split this way.
+:::
+
+#### With the repulsion: keep the product
+
+Put the repulsion back. The product is no longer exact, but the idea of one wavefunction for each electron is kept:
 
 :::{important} **The orbital approximation**
 
@@ -99,8 +145,108 @@ $$
 - The list of occupied orbitals is the **configuration**: $1s^2$ for helium, $1s^2\,2s$ for lithium
 :::
 
-- **The orbitals are not hydrogen's.** They have the same angular parts $Y_l^m$, since the atom is still round, but their radial parts are adjusted to the other electrons. In helium the best 1s orbital has the charge $\zeta = 27/16$ in place of 2: each electron partly **screens** the nucleus from the other.
-- **It is an approximation.** With $\zeta = 27/16$ helium comes out at $-77.5$ eV against the measured $-79.0$ eV. A product says the electrons move independently; in truth they avoid each other, which is called **correlation**.
+```{code-cell} python
+:tags: [hide-input]
+# synced: orbital_picture
+import numpy as np
+import matplotlib.pyplot as plt
+from matplotlib.animation import FuncAnimation
+from IPython.display import HTML
+
+TEAL, CARDINAL, GRAY, PURPLE, ORANGE = "#107895", "#C8102E", "#6c757d", "#6a3d9a", "#e07b00"
+from matplotlib.colors import LinearSegmentedColormap
+W, Ht, s = 7.0, 3.4, 3.2                                                      # figure and the side of each square panel, inches
+fig = plt.figure(figsize=(W, Ht))
+e1, e2 = np.array([1.05, 0.8]), np.array([0.55, -1.1])                        # where the two electrons are at one instant
+g = np.linspace(-1.7, 1.7, 301)
+X, Y = np.meshgrid(g, g, indexing="ij")
+for j in range(2):
+    ax = fig.add_axes([(0.02 + j * (s + 0.56)) / W, 0.1 / Ht, s / W, s / Ht])
+    if j == 1:                                                                # electron 2 smeared out over its orbital
+        ax.contourf(g, g, np.exp(-2.1 * np.sqrt(X**2 + Y**2)).T, levels=np.linspace(0.065, 1, 14),
+                    cmap=LinearSegmentedColormap.from_list("w", ["#ffffff", ORANGE]), extend="max")
+        ax.text(0, -1.45, r"cloud of electron 2", ha="center", va="center", fontsize=18, color=ORANGE)
+    else:
+        ax.plot([0, e2[0]], [0, e2[1]], color=GRAY, lw=1.8, zorder=2)
+        ax.plot([e1[0], e2[0]], [e1[1], e2[1]], color=CARDINAL, lw=2.2, ls=(0, (5, 2.5)), zorder=2)
+        ax.plot(*e2, "o", color=TEAL, ms=15, zorder=4)
+        ax.text(e2[0] + 0.2, e2[1] - 0.05, "2", ha="left", va="center", fontsize=20, color=TEAL)
+        ax.text(0.02, -0.66, "$r_2$", ha="center", va="center", fontsize=21, color=GRAY)
+        ax.text(1.14, -0.2, "$r_{12}$", ha="center", va="center", fontsize=21, color=CARDINAL)
+    ax.plot([0, e1[0]], [0, e1[1]], color=GRAY, lw=1.8, zorder=2)
+    ax.plot(*e1, "o", color=TEAL, ms=15, zorder=4)
+    ax.text(e1[0] + 0.22, e1[1] + 0.1, "1", ha="left", va="center", fontsize=20, color=TEAL)
+    ax.text(0.38, 0.62, "$r_1$", ha="center", va="center", fontsize=21, color=GRAY)
+    ax.plot(0, 0, "o", color="k", ms=10, zorder=5)
+    ax.text(-0.16, 0.24, "$+2$", ha="right", va="center", fontsize=18)
+    ax.set_xlim(-1.55 + 0.45 * (1 - j), 1.55 + 0.45 * (1 - j)); ax.set_ylim(-1.6, 1.5); ax.set_aspect("equal"); ax.axis("off")
+ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, W); ax.set_ylim(0, Ht); ax.axis("off"); ax.patch.set_alpha(0)
+ax.annotate("", xy=(0.02 + s + 0.5, Ht / 2), xytext=(0.02 + s - 0.1, Ht / 2),
+            arrowprops=dict(arrowstyle="-|>", color=GRAY, lw=2, mutation_scale=22))
+plt.show()
+```
+
+Fig. Helium, twice. Left: the atom itself, where the repulsion depends on the distance $r_{12}$ between the two electrons. Right: the orbital approximation, where electron 1 feels electron 2 as a round cloud.
+
+- **Each electron feels the others as a cloud.** In the atom itself the force on electron 1 depends on where electron 2 is at that instant. In the orbital approximation electron 2 is smeared out over its own orbital, and electron 1 moves in the field of the nucleus and of that cloud. How the cloud and the orbital are found together is the subject of [Lecture 7.2](02-hartree-fock.md).
+- **The orbitals keep their names, but they are not hydrogen's.** The cloud is round, so the potential still depends on $r$ alone and the angular parts are still the $Y_l^m$: the orbitals are 1s, 2s, 2p and so on. Their radial parts adjust to the other electrons. In helium the best orbital of the form $e^{-\zeta r}$ has $\zeta = 27/16$ in place of 2 (Lecture 6.1). It is more spread out than the 1s orbital of He$^+$, because each electron partly **screens** the nucleus from the other.
+- **It is an approximation.** With that orbital helium comes out at $-77.5$ eV against the measured $-79.0$ eV. In truth the electrons avoid each other from instant to instant, which is called **correlation**.
+
+#### A product means independent electrons
+
+To see what a product claims, take two particles in a box of length $L$, one in the box state $n = 1$ (call it $a$) and one in $n = 2$ ($b$). A wavefunction of two particles is a function of two positions, so its density is a map on the plane of $x_1$ and $x_2$:
+
+```{code-cell} python
+:tags: [hide-input]
+# synced: orbital_product
+import numpy as np
+import matplotlib.pyplot as plt
+from matplotlib.animation import FuncAnimation
+from IPython.display import HTML
+
+TEAL, CARDINAL, GRAY, PURPLE, ORANGE = "#107895", "#C8102E", "#6c757d", "#6a3d9a", "#e07b00"
+from matplotlib.colors import LinearSegmentedColormap
+x = np.linspace(0, 1, 241)
+a, b = np.sqrt(2) * np.sin(np.pi * x), np.sqrt(2) * np.sin(2 * np.pi * x)     # box states n = 1 and n = 2
+W, Ht, s = 5.85, 6.15, 3.85                                                   # figure and the side of the square map, inches
+L0, B0 = 1.8, 1.72                                                            # lower left corner of the map
+fig = plt.figure(figsize=(W, Ht))
+ax = fig.add_axes([L0 / W, B0 / Ht, s / W, s / Ht])
+ax.contourf(x, x, np.outer(a**2, b**2).T, levels=np.linspace(0, 4.2, 15),
+            cmap=LinearSegmentedColormap.from_list("w", ["#ffffff", GRAY]))
+p1, p2 = 0.36, 0.75                                                           # one point of the map: particle 1 at p1, particle 2 at p2
+ax.plot([p1, p1], [0, p2], color=CARDINAL, lw=1.3, ls=":"); ax.plot([0, p1], [p2, p2], color=CARDINAL, lw=1.3, ls=":")
+ax.plot(p1, p2, "o", color=CARDINAL, ms=8, zorder=5)
+ax.set_xlim(0, 1); ax.set_ylim(0, 1); ax.set_xticks([]); ax.set_yticks([])
+fig.text((L0 + s / 2) / W, (B0 + s + 0.1) / Ht, r"$|a(x_1)|^2\,|b(x_2)|^2$", ha="center", va="bottom", fontsize=17, color=GRAY)
+axb = fig.add_axes([L0 / W, 0.62 / Ht, s / W, 0.95 / Ht])                     # particle 1, below the map
+axb.fill_between(x, 0, a**2, color=TEAL, alpha=0.16, lw=0); axb.plot(x, a**2, color=TEAL, lw=2.5)
+axb.plot([p1, p1], [0, 2.3], color=CARDINAL, lw=1.3, ls=":")
+axb.plot(p1, 2 * np.sin(np.pi * p1) ** 2, "o", color=CARDINAL, ms=6.5, zorder=5)
+axb.set_xlim(0, 1); axb.set_ylim(0, 2.3); axb.set_yticks([]); axb.set_xticks([0, 1]); axb.set_xticklabels(["0", "$L$"])
+axb.set_xlabel("$x_1$", fontsize=17, labelpad=-8); axb.tick_params(labelsize=14.5, length=3)
+axl = fig.add_axes([0.7 / W, B0 / Ht, 0.95 / W, s / Ht])                      # particle 2, left of the map, turned on its side
+axl.fill_betweenx(x, 0, b**2, color=TEAL, alpha=0.16, lw=0); axl.plot(b**2, x, color=TEAL, lw=2.5)
+axl.plot([0, 2.3], [p2, p2], color=CARDINAL, lw=1.3, ls=":")
+axl.plot(2 * np.sin(2 * np.pi * p2) ** 2, p2, "o", color=CARDINAL, ms=6.5, zorder=5)
+axl.set_xlim(2.3, 0); axl.set_ylim(0, 1); axl.set_xticks([]); axl.set_yticks([0, 1]); axl.set_yticklabels(["0", "$L$"])
+axl.set_ylabel("$x_2$", fontsize=17, labelpad=0, rotation=0, va="center"); axl.tick_params(labelsize=14.5, length=3)
+for axis in (axb, axl):
+    for side in ("top", "right", "left", "bottom"):
+        axis.spines[side].set_visible(False)
+axb.spines["bottom"].set_visible(True); axl.spines["left"].set_visible(True)
+fig.text((L0 - 0.2) / W, (0.62 + 0.45) / Ht, r"$|a(x_1)|^2$", ha="right", va="center", fontsize=17, color=TEAL)
+fig.text((0.7 + 0.5) / W, (B0 + s + 0.1) / Ht, r"$|b(x_2)|^2$", ha="center", va="bottom", fontsize=17, color=TEAL)
+plt.show()
+```
+
+Fig. The product $a(x_1)\,b(x_2)$ for two particles in a box. Each point of the map is one position for each particle: the red point has particle 1 at $0.36\,L$ and particle 2 at $0.75\,L$. The curves along the edges are the densities of the two orbitals.
+
+$$
+|\Psi(1, 2)|^2 = |a(1)|^2\,|b(2)|^2
+$$
+
+- **The particles are independent.** The probability of a pair of positions is the product of two separate probabilities, as for two dice. Every horizontal cut through the map has the same shape, $|a(x_1)|^2$: where particle 1 is found does not depend on where particle 2 is.
 - **Something is still wrong with the product**, and no choice of orbitals can mend it: it says which electron is in which orbital.
 
 ### Electrons are identical
@@ -123,7 +269,7 @@ $$
 
 #### Where the two particles are
 
-Take two particles in a box of length $L$, with $a$ and $b$ the box states $n = 1$ and $n = 2$. A wavefunction of two particles is a function of two positions, so its density is a map on the plane of $x_1$ and $x_2$:
+Take the two particles in a box again, with $a$ and $b$ the box states $n = 1$ and $n = 2$, and draw the same map for the plain product and for the two combinations:
 
 ```{code-cell} python
 :tags: [hide-input]
@@ -332,7 +478,50 @@ With $2s\,\beta$ in the last column the energy is the same: the ground state of 
 
 #### Four states from one configuration
 
-Excite helium to the configuration $1s\,2s$. The two electrons are now in different orbitals, so the space part can be symmetric or antisymmetric, and the spin part must supply the opposite symmetry:
+Excite helium to the configuration $1s\,2s$. Each of the two electrons can have its spin up or down, which makes four pictures:
+
+```{code-cell} python
+:tags: [hide-input]
+# synced: spin_arrangements
+import numpy as np
+import matplotlib.pyplot as plt
+from matplotlib.animation import FuncAnimation
+from IPython.display import HTML
+
+TEAL, CARDINAL, GRAY, PURPLE, ORANGE = "#107895", "#C8102E", "#6c757d", "#6a3d9a", "#e07b00"
+from matplotlib.patches import FancyBboxPatch
+W, Ht = 9.0, 3.5
+fig = plt.figure(figsize=(W, Ht))
+ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, W); ax.set_ylim(0, Ht); ax.axis("off")
+xs = (1.75, 3.85, 5.45, 7.55)                                   # centers of the four pictures
+spins = ((1, 1), (1, -1), (-1, 1), (-1, -1))                    # spin of the 1s and of the 2s electron
+y1s, y2s, DARK = 1.75, 2.75, "#343a40"
+for x0, x1, col in ((0.95, 2.55, "#fdf0e0"), (3.05, 6.25, "#f1f3f5"), (6.75, 8.35, "#fdf0e0")):
+    ax.add_patch(FancyBboxPatch((x0, 1.25), x1 - x0, 2.05, boxstyle="round,pad=0,rounding_size=0.12", fc=col, ec="none"))
+for x, (sa, sb) in zip(xs, spins):
+    for y, sg in ((y1s, sa), (y2s, sb)):
+        ax.plot([x - 0.42, x + 0.42], [y, y], color=DARK, lw=2.2)
+        ax.annotate("", xy=(x, y + 0.36 * sg), xytext=(x, y - 0.36 * sg),
+                    arrowprops=dict(arrowstyle="-|>", color=DARK, lw=2.4, mutation_scale=17, shrinkA=0, shrinkB=0))
+ax.text(0.72, y1s, "1s", ha="right", va="center", fontsize=15); ax.text(0.72, y2s, "2s", ha="right", va="center", fontsize=15)
+ax.text(xs[0], 0.92, r"$M_S = +1$", ha="center", va="center", fontsize=14.5)
+ax.text(4.65, 0.92, r"$M_S = 0$, twice", ha="center", va="center", fontsize=14.5)
+ax.text(xs[3], 0.92, r"$M_S = -1$", ha="center", va="center", fontsize=14.5)
+ax.text(xs[0], 0.42, "triplet", ha="center", va="center", fontsize=14.5, color=ORANGE)
+ax.text(xs[3], 0.42, "triplet", ha="center", va="center", fontsize=14.5, color=ORANGE)
+ax.text(4.55, 0.42, "one triplet state", ha="right", va="center", fontsize=14.5, color=ORANGE)
+ax.text(4.75, 0.42, "one singlet state", ha="left", va="center", fontsize=14.5, color=PURPLE)
+ax.text(4.65, 0.42, "+", ha="center", va="center", fontsize=14.5, color=GRAY)
+plt.show()
+```
+
+Fig. The four ways to place two spins in the configuration $1s\,2s$. $M_S$ is the sum of the two values of $m_s$.
+
+- **Both up, or both down, is a state of total spin $S = 1$**, with $M_S = +1$ or $-1$.
+- **The two middle pictures have no definite total spin.** Each says that the up spin belongs to one particular orbital. Their sum and their difference do have a definite total spin: one is the third state of $S = 1$, the other is the single state of $S = 0$.
+- **The pictures are bookkeeping.** They count the states correctly, four, but only the combinations below are states of definite energy.
+
+The two electrons are now in different orbitals, so the space part can be symmetric or antisymmetric, and the spin part must supply the opposite symmetry:
 
 | space part | spin part | total spin | states | name |
 | :-- | :-- | :-: | :-: | :-- |
@@ -346,7 +535,59 @@ Excite helium to the configuration $1s\,2s$. The two electrons are now in differ
 
 #### The triplet lies lower
 
-Without the repulsion the four states would share one energy, $E_{1s} + E_{2s}$. Average the repulsion $1/r_{12}$ over the two space parts, in the manner of first-order perturbation theory ([Lecture 6.2](../ch06/02-perturbation-theory.md)). Squaring $a(1)b(2) \pm b(1)a(2)$ gives two direct terms and two cross terms:
+Without the repulsion the four states would share one energy, $E_{1s} + E_{2s}$. Average the repulsion $1/r_{12}$ over the two space parts, in the manner of first-order perturbation theory ([Lecture 6.2](../ch06/02-perturbation-theory.md)). The average is taken over the density, so square the space part first. For real orbitals $a$ and $b$:
+
+$$
+|\Psi_\pm|^2 = \underbrace{\tfrac{1}{2}\left[a(1)^2\,b(2)^2 + b(1)^2\,a(2)^2\right]}_{\text{direct terms}} \;\pm\; \underbrace{a(1)\,b(1)\;a(2)\,b(2)}_{\text{cross term}}
+$$
+
+```{code-cell} python
+:tags: [hide-input]
+# synced: exchange_terms
+import numpy as np
+import matplotlib.pyplot as plt
+from matplotlib.animation import FuncAnimation
+from IPython.display import HTML
+
+TEAL, CARDINAL, GRAY, PURPLE, ORANGE = "#107895", "#C8102E", "#6c757d", "#6a3d9a", "#e07b00"
+from matplotlib.colors import LinearSegmentedColormap
+x = np.linspace(0, 1, 241)
+a, b = np.sqrt(2) * np.sin(np.pi * x), np.sqrt(2) * np.sin(2 * np.pi * x)     # box states n = 1 and n = 2
+ab, ba = np.outer(a, b), np.outer(b, a)                                       # a(x1) b(x2) and b(x1) a(x2)
+direct, cross = (ab**2 + ba**2) / 2, ab * ba
+W, Ht, s, B0 = 11.2, 3.2, 2.15, 0.82                                          # figure, side of each map and its bottom edge, inches
+lefts = (0.62, 3.5, 6.38, 8.9)
+panels = [(direct, GRAY, "direct terms"), (cross, "k", "cross term"),
+          (direct + cross, PURPLE, r"$+$ : symmetric"), (direct - cross, ORANGE, r"$-$ : antisymmetric")]
+fig = plt.figure(figsize=(W, Ht))
+for j, (rho, col, lab) in enumerate(panels):
+    ax = fig.add_axes([lefts[j] / W, B0 / Ht, s / W, s / Ht])
+    if j == 1:                                                                # the cross term has a sign: teal positive, red negative
+        ax.contourf(x, x, rho.T, levels=np.linspace(-2.4, 2.4, 17), cmap=LinearSegmentedColormap.from_list("d", [CARDINAL, "#ffffff", TEAL]))
+        for px, py, sg in ((0.27, 0.27, "+"), (0.73, 0.73, "+"), (0.27, 0.73, "\u2212"), (0.73, 0.27, "\u2212")):
+            ax.text(px, py, sg, ha="center", va="center", fontsize=17, color="white", weight="bold")
+    else:
+        ax.contourf(x, x, rho.T, levels=np.linspace(0, 4.8, 15), cmap=LinearSegmentedColormap.from_list("w", ["#ffffff", col]))
+    ax.plot([0, 1], [0, 1], color="k", lw=1.1, ls=(0, (4, 3)))
+    ax.set_xticks([]); ax.set_yticks([])
+    if j == 0:
+        ax.set_xticks([0, 1]); ax.set_yticks([0, 1]); ax.tick_params(labelsize=12, length=3)
+        ax.set_xticklabels(["0", "$L$"]); ax.set_yticklabels(["0", "$L$"])
+        ax.set_xlabel("$x_1$", fontsize=14, labelpad=-6); ax.set_ylabel("$x_2$", fontsize=14, labelpad=2, rotation=0, va="center")
+    fig.text((lefts[j] + s / 2) / W, 0.1 / Ht, lab, ha="center", va="bottom", fontsize=14.5, color=col)
+ymid = (B0 + s / 2) / Ht
+fig.text((lefts[0] + s + lefts[1]) / 2 / W, ymid, r"$\pm$", ha="center", va="center", fontsize=32)
+fig.text((lefts[1] + s + lefts[2]) / 2 / W, ymid, "=", ha="center", va="center", fontsize=32)
+plt.show()
+```
+
+Fig. The same equation for the two particles in a box. The direct terms (gray) plus or minus the cross term (teal positive, red negative) give the symmetric and the antisymmetric map.
+
+- **The direct terms are two plain products**: particle 1 in $a$ and particle 2 in $b$, and the reverse.
+- **The cross term is there only because both assignments are in the wavefunction.** It is the same kind of term that made the superposition of two box states slosh in [Lecture 3.2](../ch03/02-particle-in-a-box.md).
+- **On the diagonal the cross term is never negative.** At $x_1 = x_2 = x$ it is $a(x)^2\,b(x)^2$. Added, it piles the particles together; subtracted, it empties the diagonal, which is the Fermi hole.
+
+Averaging $1/r_{12}$ over the direct terms gives one integral, $J$, and over the cross term another, $K$:
 
 :::{important} **Singlet and triplet energies**
 
@@ -366,6 +607,11 @@ $$
 - $K$, the **exchange integral**: the cross term. It is positive, and it exists only because the electrons are identical
 - The triplet lies below the singlet by $2K$
 :::
+
+- **$J$ is ordinary electrostatics.** Two classical clouds of charge with the densities $|a|^2$ and $|b|^2$ would repel each other with exactly this energy.
+- **$K$ is positive because the cross term is positive where the repulsion is largest.** $1/r_{12}$ is large when the electrons are close, and there the cross term is close to $a^2\,b^2$. For real orbitals $K$ is the repulsion of the charge distribution $a(\vec{r})\,b(\vec{r})$ with itself, and no distribution of charge attracts itself.
+- **$K$ has no classical counterpart.** It is not a new force. It is the part of the ordinary repulsion that the Fermi hole removes in the triplet and that the pile-up on the diagonal adds in the singlet.
+- **$K$ is small unless the two orbitals overlap.** The product $a\,b$ vanishes wherever either orbital does.
 
 ```{code-cell} python
 :tags: [hide-input]
@@ -406,6 +652,48 @@ Fig. The configuration $1s\,2s$ of helium. The Coulomb integral raises all four 
 - **Spin does not carry this energy.** The Hamiltonian contains no spin at all. Spin decides which symmetry the space part must have, and the space part decides the repulsion.
 - **In helium the splitting is 0.80 eV**, so $K = 0.40$ eV. For comparison, the magnetic effects of spin in Lecture 5.3 were hundreds to thousands of times smaller.
 - **This is Hund's first rule in its simplest case**: of the states of one configuration, the one with the largest total spin lies lowest.
+
+The same holds for every excited configuration of helium:
+
+```{code-cell} python
+:tags: [hide-input]
+# synced: helium_grotrian
+import numpy as np
+import matplotlib.pyplot as plt
+from matplotlib.animation import FuncAnimation
+from IPython.display import HTML
+
+TEAL, CARDINAL, GRAY, PURPLE, ORANGE = "#107895", "#C8102E", "#6c757d", "#6a3d9a", "#e07b00"
+# (configuration, column, singlet, triplet): energies in eV above the ground state 1s^2 (NIST)
+levels = [("1s2s", 0, 20.6158, 19.8196), ("1s3s", 0, 22.9203, 22.7185), ("1s2p", 1, 21.2180, 20.9641),
+          ("1s3p", 1, 23.0870, 23.0071), ("1s3d", 2, 23.0741, 23.0736)]
+fig, ax = plt.subplots(figsize=(7.4, 4.7))
+xc = (1.5, 4.3, 7.1)
+for conf, c, ES, ET in levels:
+    x = xc[c]
+    ax.hlines(ES, x - 0.62, x - 0.06, color=PURPLE, lw=3.4); ax.hlines(ET, x + 0.06, x + 0.62, color=ORANGE, lw=3.4)
+    ax.text(x, ES + 0.1, conf, ha="center", va="bottom", fontsize=13.5, color=GRAY)
+    gap = ES - ET
+    ax.text(x, ET - 0.11, f"{gap:.2f} eV" if gap > 0.01 else f"{gap:.4f} eV", ha="center", va="top", fontsize=13)
+for x, L in zip(xc, "SPD"):
+    ax.text(x - 0.34, 24.95, rf"$^1{L}$", ha="center", va="bottom", fontsize=15, color=PURPLE)
+    ax.text(x + 0.34, 24.95, rf"$^3{L}$", ha="center", va="bottom", fontsize=15, color=ORANGE)
+ax.axhline(24.5874, color=GRAY, lw=1.3, ls=(0, (5, 3)))
+ax.text(8.55, 24.5, r"He$^+$ + e$^-$", ha="right", va="top", fontsize=12.5, color=GRAY)
+ax.set_xlim(0, 8.6); ax.set_ylim(19.3, 25.4); ax.set_xticks([])
+ax.set_yticks([20, 21, 22, 23, 24]); ax.tick_params(labelsize=12.5)
+for side in ("top", "right", "bottom"):
+    ax.spines[side].set_visible(False)
+ax.set_ylabel("energy above $1s^2$ (eV)", fontsize=13)
+fig.subplots_adjust(left=0.1, right=0.99, top=0.99, bottom=0.03)
+plt.show()
+```
+
+Fig. Measured levels of excited helium. Each configuration $1s\,nl$ gives a singlet (purple) and a triplet (orange); the number under each pair is the gap between them, $2K$. Dashed: the ionization energy, 24.59 eV.
+
+- **Every triplet lies below its singlet.**
+- **The gap shrinks from 0.80 eV for $1s\,2s$ to 0.0005 eV for $1s\,3d$.** Problem 4 asks why.
+- **Helium has two spectra.** The electric field of light does not act on spin ([Lecture 6.3](../ch06/03-time-dependent-perturbation-and-selection-rules.md)), so no allowed line joins a purple level to an orange one. The two sets of lines were once taken for two kinds of helium, parahelium and orthohelium. The lowest triplet, $1s\,2s$, cannot fall to the ground state by an allowed transition and lives for more than an hour.
 
 ### Shielding and penetration
 
@@ -495,6 +783,44 @@ $$
 
 The two inner electrons hide 1.74 of the three nuclear charges, not 2: the 2s electron spends part of its time inside them.
 :::
+
+#### The effective charge across a row
+
+The same question can be put to the orbitals of every atom: what charge would a hydrogenlike orbital need to look like the real one? The answers below come from Hartree-Fock orbitals (Lecture 7.2):
+
+```{code-cell} python
+:tags: [hide-input]
+# synced: zeff_row
+import numpy as np
+import matplotlib.pyplot as plt
+from matplotlib.animation import FuncAnimation
+from IPython.display import HTML
+
+TEAL, CARDINAL, GRAY, PURPLE, ORANGE = "#107895", "#C8102E", "#6c757d", "#6a3d9a", "#e07b00"
+plt.rcParams.update({"axes.spines.top": False, "axes.spines.right": False})
+sym = ["Li", "Be", "B", "C", "N", "O", "F", "Ne"]
+Z = np.arange(3, 11)
+z2s = [1.279, 1.912, 2.576, 3.217, 3.847, 4.492, 5.128, 5.758]  # Clementi and Raimondi, J. Chem. Phys. 38, 2686 (1963)
+z2p = [2.421, 3.136, 3.834, 4.453, 5.100, 5.758]                # boron to neon
+fig, ax = plt.subplots(figsize=(6.9, 4.5))
+ax.plot(Z, Z - 2, color=GRAY, lw=1.6, ls=(0, (5, 3)))
+ax.text(8.9, 7.1, r"$Z - 2$", ha="right", va="bottom", fontsize=14, color=GRAY)
+ax.plot(Z, z2s, "o-", color=TEAL, lw=2.4, ms=8, label="2s"); ax.plot(Z[2:], z2p, "o-", color=PURPLE, lw=2.4, ms=8, label="2p")
+ax.legend(loc="upper left", frameon=False, fontsize=14.5, handlelength=1.6)
+ax.set_xticks(Z); ax.set_xticklabels(sym); ax.set_xlim(2.6, 10.4); ax.set_ylim(0, 8.6)
+ax.set_yticks([0, 2, 4, 6, 8]); ax.tick_params(labelsize=13)
+ax.set_ylabel(r"effective charge $Z_{\mathrm{eff}}$", fontsize=13.5)
+fig.subplots_adjust(left=0.11, right=0.98, top=0.97, bottom=0.09)
+plt.show()
+```
+
+Fig. The effective charge felt by a 2s and a 2p electron from lithium to neon [@clementi1963]. Dashed: the nuclear charge minus the two electrons of the core.
+
+- **The dashed line assumes that only the core shields.** It rises by one for each added proton.
+- **The real charge rises by about 0.65 per element.** Each step adds one proton and one electron in the same shell, and that electron cancels about a third of the new proton. Electrons of the same shell are at about the same distance from the nucleus, so they shield one another poorly; the core, which lies inside, shields almost completely.
+- **2s lies above 2p**, a little: penetration again.
+- **Lithium lies above the dashed line.** Its 2s electron dips inside the core, as in the figure above.
+- **This is the periodic table's left-to-right trend.** A growing effective charge in the same shell pulls the orbitals in and binds them more tightly: atoms shrink across a row and ionization energies rise.
 
 #### Building up the periodic table
 

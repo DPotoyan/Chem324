@@ -87,6 +87,83 @@ def many_electron_roadmap():
     return fig, None
 
 
+# ------------------------------------------------------------ helium twice: two point electrons tied together by r12, and electron 1 in the round cloud of electron 2 (schematic still)
+@register
+def orbital_picture():
+    from matplotlib.colors import LinearSegmentedColormap
+    W, Ht, s = 7.0, 3.4, 3.2                                                      # figure and the side of each square panel, inches
+    fig = plt.figure(figsize=(W, Ht))
+    e1, e2 = np.array([1.05, 0.8]), np.array([0.55, -1.1])                        # where the two electrons are at one instant
+    g = np.linspace(-1.7, 1.7, 301)
+    X, Y = np.meshgrid(g, g, indexing="ij")
+    for j in range(2):
+        ax = fig.add_axes([(0.02 + j * (s + 0.56)) / W, 0.1 / Ht, s / W, s / Ht])
+        if j == 1:                                                                # electron 2 smeared out over its orbital
+            ax.contourf(g, g, np.exp(-2.1 * np.sqrt(X**2 + Y**2)).T, levels=np.linspace(0.065, 1, 14),
+                        cmap=LinearSegmentedColormap.from_list("w", ["#ffffff", ORANGE]), extend="max")
+            ax.text(0, -1.45, r"cloud of electron 2", ha="center", va="center", fontsize=18, color=ORANGE)
+        else:
+            ax.plot([0, e2[0]], [0, e2[1]], color=GRAY, lw=1.8, zorder=2)
+            ax.plot([e1[0], e2[0]], [e1[1], e2[1]], color=CARDINAL, lw=2.2, ls=(0, (5, 2.5)), zorder=2)
+            ax.plot(*e2, "o", color=TEAL, ms=15, zorder=4)
+            ax.text(e2[0] + 0.2, e2[1] - 0.05, "2", ha="left", va="center", fontsize=20, color=TEAL)
+            ax.text(0.02, -0.66, "$r_2$", ha="center", va="center", fontsize=21, color=GRAY)
+            ax.text(1.14, -0.2, "$r_{12}$", ha="center", va="center", fontsize=21, color=CARDINAL)
+        ax.plot([0, e1[0]], [0, e1[1]], color=GRAY, lw=1.8, zorder=2)
+        ax.plot(*e1, "o", color=TEAL, ms=15, zorder=4)
+        ax.text(e1[0] + 0.22, e1[1] + 0.1, "1", ha="left", va="center", fontsize=20, color=TEAL)
+        ax.text(0.38, 0.62, "$r_1$", ha="center", va="center", fontsize=21, color=GRAY)
+        ax.plot(0, 0, "o", color="k", ms=10, zorder=5)
+        ax.text(-0.16, 0.24, "$+2$", ha="right", va="center", fontsize=18)
+        ax.set_xlim(-1.55 + 0.45 * (1 - j), 1.55 + 0.45 * (1 - j)); ax.set_ylim(-1.6, 1.5); ax.set_aspect("equal"); ax.axis("off")
+    ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, W); ax.set_ylim(0, Ht); ax.axis("off"); ax.patch.set_alpha(0)
+    ax.annotate("", xy=(0.02 + s + 0.5, Ht / 2), xytext=(0.02 + s - 0.1, Ht / 2),
+                arrowprops=dict(arrowstyle="-|>", color=GRAY, lw=2, mutation_scale=22))
+    fig.savefig(f"{OUT}/orbital_picture.png", dpi=200)
+    print("wrote", f"{OUT}/orbital_picture.png")
+    return fig, None
+
+
+# ------------------------------------------------------------ what a product of two orbitals says: one curve for each particle, and the map of both positions is their product (still)
+@register
+def orbital_product():
+    from matplotlib.colors import LinearSegmentedColormap
+    x = np.linspace(0, 1, 241)
+    a, b = np.sqrt(2) * np.sin(np.pi * x), np.sqrt(2) * np.sin(2 * np.pi * x)     # box states n = 1 and n = 2
+    W, Ht, s = 5.85, 6.15, 3.85                                                   # figure and the side of the square map, inches
+    L0, B0 = 1.8, 1.72                                                            # lower left corner of the map
+    fig = plt.figure(figsize=(W, Ht))
+    ax = fig.add_axes([L0 / W, B0 / Ht, s / W, s / Ht])
+    ax.contourf(x, x, np.outer(a**2, b**2).T, levels=np.linspace(0, 4.2, 15),
+                cmap=LinearSegmentedColormap.from_list("w", ["#ffffff", GRAY]))
+    p1, p2 = 0.36, 0.75                                                           # one point of the map: particle 1 at p1, particle 2 at p2
+    ax.plot([p1, p1], [0, p2], color=CARDINAL, lw=1.3, ls=":"); ax.plot([0, p1], [p2, p2], color=CARDINAL, lw=1.3, ls=":")
+    ax.plot(p1, p2, "o", color=CARDINAL, ms=8, zorder=5)
+    ax.set_xlim(0, 1); ax.set_ylim(0, 1); ax.set_xticks([]); ax.set_yticks([])
+    fig.text((L0 + s / 2) / W, (B0 + s + 0.1) / Ht, r"$|a(x_1)|^2\,|b(x_2)|^2$", ha="center", va="bottom", fontsize=17, color=GRAY)
+    axb = fig.add_axes([L0 / W, 0.62 / Ht, s / W, 0.95 / Ht])                     # particle 1, below the map
+    axb.fill_between(x, 0, a**2, color=TEAL, alpha=0.16, lw=0); axb.plot(x, a**2, color=TEAL, lw=2.5)
+    axb.plot([p1, p1], [0, 2.3], color=CARDINAL, lw=1.3, ls=":")
+    axb.plot(p1, 2 * np.sin(np.pi * p1) ** 2, "o", color=CARDINAL, ms=6.5, zorder=5)
+    axb.set_xlim(0, 1); axb.set_ylim(0, 2.3); axb.set_yticks([]); axb.set_xticks([0, 1]); axb.set_xticklabels(["0", "$L$"])
+    axb.set_xlabel("$x_1$", fontsize=17, labelpad=-8); axb.tick_params(labelsize=14.5, length=3)
+    axl = fig.add_axes([0.7 / W, B0 / Ht, 0.95 / W, s / Ht])                      # particle 2, left of the map, turned on its side
+    axl.fill_betweenx(x, 0, b**2, color=TEAL, alpha=0.16, lw=0); axl.plot(b**2, x, color=TEAL, lw=2.5)
+    axl.plot([0, 2.3], [p2, p2], color=CARDINAL, lw=1.3, ls=":")
+    axl.plot(2 * np.sin(2 * np.pi * p2) ** 2, p2, "o", color=CARDINAL, ms=6.5, zorder=5)
+    axl.set_xlim(2.3, 0); axl.set_ylim(0, 1); axl.set_xticks([]); axl.set_yticks([0, 1]); axl.set_yticklabels(["0", "$L$"])
+    axl.set_ylabel("$x_2$", fontsize=17, labelpad=0, rotation=0, va="center"); axl.tick_params(labelsize=14.5, length=3)
+    for axis in (axb, axl):
+        for side in ("top", "right", "left", "bottom"):
+            axis.spines[side].set_visible(False)
+    axb.spines["bottom"].set_visible(True); axl.spines["left"].set_visible(True)
+    fig.text((L0 - 0.2) / W, (0.62 + 0.45) / Ht, r"$|a(x_1)|^2$", ha="right", va="center", fontsize=17, color=TEAL)
+    fig.text((0.7 + 0.5) / W, (B0 + s + 0.1) / Ht, r"$|b(x_2)|^2$", ha="center", va="bottom", fontsize=17, color=TEAL)
+    fig.savefig(f"{OUT}/orbital_product.png", dpi=200)
+    print("wrote", f"{OUT}/orbital_product.png")
+    return fig, None
+
+
 # ------------------------------------------------------------ two particles in a box: the density of a product, of the symmetric and of the antisymmetric combination on the (x1, x2) plane (still)
 @register
 def exchange_maps():
@@ -144,6 +221,73 @@ def fermi_hole():
     return fig, None
 
 
+# ------------------------------------------------------------ helium 1s2s: four ways to place two spins; the outer two are triplet states, the middle two combine into one triplet and one singlet state (schematic still)
+@register
+def spin_arrangements():
+    from matplotlib.patches import FancyBboxPatch
+    W, Ht = 9.0, 3.5
+    fig = plt.figure(figsize=(W, Ht))
+    ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, W); ax.set_ylim(0, Ht); ax.axis("off")
+    xs = (1.75, 3.85, 5.45, 7.55)                                   # centers of the four pictures
+    spins = ((1, 1), (1, -1), (-1, 1), (-1, -1))                    # spin of the 1s and of the 2s electron
+    y1s, y2s, DARK = 1.75, 2.75, "#343a40"
+    for x0, x1, col in ((0.95, 2.55, "#fdf0e0"), (3.05, 6.25, "#f1f3f5"), (6.75, 8.35, "#fdf0e0")):
+        ax.add_patch(FancyBboxPatch((x0, 1.25), x1 - x0, 2.05, boxstyle="round,pad=0,rounding_size=0.12", fc=col, ec="none"))
+    for x, (sa, sb) in zip(xs, spins):
+        for y, sg in ((y1s, sa), (y2s, sb)):
+            ax.plot([x - 0.42, x + 0.42], [y, y], color=DARK, lw=2.2)
+            ax.annotate("", xy=(x, y + 0.36 * sg), xytext=(x, y - 0.36 * sg),
+                        arrowprops=dict(arrowstyle="-|>", color=DARK, lw=2.4, mutation_scale=17, shrinkA=0, shrinkB=0))
+    ax.text(0.72, y1s, "1s", ha="right", va="center", fontsize=15); ax.text(0.72, y2s, "2s", ha="right", va="center", fontsize=15)
+    ax.text(xs[0], 0.92, r"$M_S = +1$", ha="center", va="center", fontsize=14.5)
+    ax.text(4.65, 0.92, r"$M_S = 0$, twice", ha="center", va="center", fontsize=14.5)
+    ax.text(xs[3], 0.92, r"$M_S = -1$", ha="center", va="center", fontsize=14.5)
+    ax.text(xs[0], 0.42, "triplet", ha="center", va="center", fontsize=14.5, color=ORANGE)
+    ax.text(xs[3], 0.42, "triplet", ha="center", va="center", fontsize=14.5, color=ORANGE)
+    ax.text(4.55, 0.42, "one triplet state", ha="right", va="center", fontsize=14.5, color=ORANGE)
+    ax.text(4.75, 0.42, "one singlet state", ha="left", va="center", fontsize=14.5, color=PURPLE)
+    ax.text(4.65, 0.42, "+", ha="center", va="center", fontsize=14.5, color=GRAY)
+    fig.savefig(f"{OUT}/spin_arrangements.png", dpi=200)
+    print("wrote", f"{OUT}/spin_arrangements.png")
+    return fig, None
+
+
+# ------------------------------------------------------------ squaring the two combinations: the direct terms, plus or minus the cross term, give the symmetric and the antisymmetric map (still)
+@register
+def exchange_terms():
+    from matplotlib.colors import LinearSegmentedColormap
+    x = np.linspace(0, 1, 241)
+    a, b = np.sqrt(2) * np.sin(np.pi * x), np.sqrt(2) * np.sin(2 * np.pi * x)     # box states n = 1 and n = 2
+    ab, ba = np.outer(a, b), np.outer(b, a)                                       # a(x1) b(x2) and b(x1) a(x2)
+    direct, cross = (ab**2 + ba**2) / 2, ab * ba
+    W, Ht, s, B0 = 11.2, 3.2, 2.15, 0.82                                          # figure, side of each map and its bottom edge, inches
+    lefts = (0.62, 3.5, 6.38, 8.9)
+    panels = [(direct, GRAY, "direct terms"), (cross, "k", "cross term"),
+              (direct + cross, PURPLE, r"$+$ : symmetric"), (direct - cross, ORANGE, r"$-$ : antisymmetric")]
+    fig = plt.figure(figsize=(W, Ht))
+    for j, (rho, col, lab) in enumerate(panels):
+        ax = fig.add_axes([lefts[j] / W, B0 / Ht, s / W, s / Ht])
+        if j == 1:                                                                # the cross term has a sign: teal positive, red negative
+            ax.contourf(x, x, rho.T, levels=np.linspace(-2.4, 2.4, 17), cmap=LinearSegmentedColormap.from_list("d", [CARDINAL, "#ffffff", TEAL]))
+            for px, py, sg in ((0.27, 0.27, "+"), (0.73, 0.73, "+"), (0.27, 0.73, "\u2212"), (0.73, 0.27, "\u2212")):
+                ax.text(px, py, sg, ha="center", va="center", fontsize=17, color="white", weight="bold")
+        else:
+            ax.contourf(x, x, rho.T, levels=np.linspace(0, 4.8, 15), cmap=LinearSegmentedColormap.from_list("w", ["#ffffff", col]))
+        ax.plot([0, 1], [0, 1], color="k", lw=1.1, ls=(0, (4, 3)))
+        ax.set_xticks([]); ax.set_yticks([])
+        if j == 0:
+            ax.set_xticks([0, 1]); ax.set_yticks([0, 1]); ax.tick_params(labelsize=12, length=3)
+            ax.set_xticklabels(["0", "$L$"]); ax.set_yticklabels(["0", "$L$"])
+            ax.set_xlabel("$x_1$", fontsize=14, labelpad=-6); ax.set_ylabel("$x_2$", fontsize=14, labelpad=2, rotation=0, va="center")
+        fig.text((lefts[j] + s / 2) / W, 0.1 / Ht, lab, ha="center", va="bottom", fontsize=14.5, color=col)
+    ymid = (B0 + s / 2) / Ht
+    fig.text((lefts[0] + s + lefts[1]) / 2 / W, ymid, r"$\pm$", ha="center", va="center", fontsize=32)
+    fig.text((lefts[1] + s + lefts[2]) / 2 / W, ymid, "=", ha="center", va="center", fontsize=32)
+    fig.savefig(f"{OUT}/exchange_terms.png", dpi=200)
+    print("wrote", f"{OUT}/exchange_terms.png")
+    return fig, None
+
+
 # ------------------------------------------------------------ helium 1s2s: the Coulomb integral raises the configuration, the exchange integral splits it into singlet and triplet (still)
 @register
 def helium_levels():
@@ -170,6 +314,36 @@ def helium_levels():
     fig.subplots_adjust(left=0.01, right=0.99, top=0.99, bottom=0.01)
     fig.savefig(f"{OUT}/helium_levels.png", dpi=200)
     print("wrote", f"{OUT}/helium_levels.png")
+    return fig, None
+
+
+# ------------------------------------------------------------ excited helium: every configuration 1s nl as a singlet and a triplet side by side, with the gap between them (still; NIST energies)
+@register
+def helium_grotrian():
+    # (configuration, column, singlet, triplet): energies in eV above the ground state 1s^2 (NIST)
+    levels = [("1s2s", 0, 20.6158, 19.8196), ("1s3s", 0, 22.9203, 22.7185), ("1s2p", 1, 21.2180, 20.9641),
+              ("1s3p", 1, 23.0870, 23.0071), ("1s3d", 2, 23.0741, 23.0736)]
+    fig, ax = plt.subplots(figsize=(7.4, 4.7))
+    xc = (1.5, 4.3, 7.1)
+    for conf, c, ES, ET in levels:
+        x = xc[c]
+        ax.hlines(ES, x - 0.62, x - 0.06, color=PURPLE, lw=3.4); ax.hlines(ET, x + 0.06, x + 0.62, color=ORANGE, lw=3.4)
+        ax.text(x, ES + 0.1, conf, ha="center", va="bottom", fontsize=13.5, color=GRAY)
+        gap = ES - ET
+        ax.text(x, ET - 0.11, f"{gap:.2f} eV" if gap > 0.01 else f"{gap:.4f} eV", ha="center", va="top", fontsize=13)
+    for x, L in zip(xc, "SPD"):
+        ax.text(x - 0.34, 24.95, rf"$^1{L}$", ha="center", va="bottom", fontsize=15, color=PURPLE)
+        ax.text(x + 0.34, 24.95, rf"$^3{L}$", ha="center", va="bottom", fontsize=15, color=ORANGE)
+    ax.axhline(24.5874, color=GRAY, lw=1.3, ls=(0, (5, 3)))
+    ax.text(8.55, 24.5, r"He$^+$ + e$^-$", ha="right", va="top", fontsize=12.5, color=GRAY)
+    ax.set_xlim(0, 8.6); ax.set_ylim(19.3, 25.4); ax.set_xticks([])
+    ax.set_yticks([20, 21, 22, 23, 24]); ax.tick_params(labelsize=12.5)
+    for side in ("top", "right", "bottom"):
+        ax.spines[side].set_visible(False)
+    ax.set_ylabel("energy above $1s^2$ (eV)", fontsize=13)
+    fig.subplots_adjust(left=0.1, right=0.99, top=0.99, bottom=0.03)
+    fig.savefig(f"{OUT}/helium_grotrian.png", dpi=200)
+    print("wrote", f"{OUT}/helium_grotrian.png")
     return fig, None
 
 
@@ -204,6 +378,28 @@ def shielding_penetration():
     fig.subplots_adjust(left=0.1, right=0.98, top=0.98, bottom=0.12)
     fig.savefig(f"{OUT}/shielding_penetration.png", dpi=200)
     print("wrote", f"{OUT}/shielding_penetration.png")
+    return fig, None
+
+
+# ------------------------------------------------------------ the charge felt by a 2s and a 2p electron from lithium to neon (still; Clementi and Raimondi 1963)
+@register
+def zeff_row():
+    plt.rcParams.update({"axes.spines.top": False, "axes.spines.right": False})
+    sym = ["Li", "Be", "B", "C", "N", "O", "F", "Ne"]
+    Z = np.arange(3, 11)
+    z2s = [1.279, 1.912, 2.576, 3.217, 3.847, 4.492, 5.128, 5.758]  # Clementi and Raimondi, J. Chem. Phys. 38, 2686 (1963)
+    z2p = [2.421, 3.136, 3.834, 4.453, 5.100, 5.758]                # boron to neon
+    fig, ax = plt.subplots(figsize=(6.9, 4.5))
+    ax.plot(Z, Z - 2, color=GRAY, lw=1.6, ls=(0, (5, 3)))
+    ax.text(8.9, 7.1, r"$Z - 2$", ha="right", va="bottom", fontsize=14, color=GRAY)
+    ax.plot(Z, z2s, "o-", color=TEAL, lw=2.4, ms=8, label="2s"); ax.plot(Z[2:], z2p, "o-", color=PURPLE, lw=2.4, ms=8, label="2p")
+    ax.legend(loc="upper left", frameon=False, fontsize=14.5, handlelength=1.6)
+    ax.set_xticks(Z); ax.set_xticklabels(sym); ax.set_xlim(2.6, 10.4); ax.set_ylim(0, 8.6)
+    ax.set_yticks([0, 2, 4, 6, 8]); ax.tick_params(labelsize=13)
+    ax.set_ylabel(r"effective charge $Z_{\mathrm{eff}}$", fontsize=13.5)
+    fig.subplots_adjust(left=0.11, right=0.98, top=0.97, bottom=0.09)
+    fig.savefig(f"{OUT}/zeff_row.png", dpi=200)
+    print("wrote", f"{OUT}/zeff_row.png")
     return fig, None
 
 
@@ -402,6 +598,58 @@ def scf_helium():
     update(8 * hold)
     return fig, ani
 scf_helium.fps = 2
+
+
+# ------------------------------------------------------------ argon from Hartree-Fock: the radial distribution of all 18 electrons and of each shell (still; PySCF)
+@register
+def argon_shells():
+    from pyscf import gto, scf
+    plt.rcParams.update({"axes.spines.top": False, "axes.spines.right": False})
+    mol = gto.M(atom="Ar 0 0 0", basis="cc-pvqz", verbose=0)
+    mf = scf.RHF(mol).run()
+    r = np.linspace(1e-4, 3.6, 1800)
+    pts = np.zeros((len(r), 3)); pts[:, 2] = r                      # a filled subshell is round, so one ray is enough
+    mo = mol.eval_gto("GTOval_sph", pts) @ mf.mo_coeff[:, :9]       # the nine filled orbitals along the ray
+    shells = (("$n = 1$", [0], GRAY), ("$n = 2$", [1, 2, 3, 4], TEAL), ("$n = 3$", [5, 6, 7, 8], PURPLE))
+    fig, ax = plt.subplots(figsize=(7.4, 4.3))
+    total = np.zeros_like(r)
+    for (lab, idx, col), (xt, yt) in zip(shells, ((0.01, 22.2), (0.3, 9.0), (1.3, 2.3))):
+        P = 4 * np.pi * r**2 * 2 * (mo[:, idx] ** 2).sum(axis=1)    # two electrons in each orbital
+        total += P
+        ax.fill_between(r, 0, P, color=col, alpha=0.22, lw=0); ax.plot(r, P, color=col, lw=2)
+        ax.text(xt, yt, lab, ha="left" if xt < 0.1 else "center", va="center", fontsize=14.5, color=col)
+    ax.plot(r, total, color="k", lw=2.6)
+    ax.text(2.3, 3.2, "all 18 electrons", ha="left", va="center", fontsize=13.5)
+    ax.set_xlim(0, 3.6); ax.set_ylim(0, 23.5); ax.set_yticks([])
+    ax.spines["left"].set_visible(False); ax.tick_params(labelsize=12.5)
+    ax.set_xlabel("$r$ ($a_0$)", fontsize=13); ax.set_ylabel("$P(r)$", fontsize=13)
+    fig.subplots_adjust(left=0.06, right=0.98, top=0.97, bottom=0.14)
+    fig.savefig(f"{OUT}/argon_shells.png", dpi=200)
+    print("wrote", f"{OUT}/argon_shells.png")
+    return fig, None
+
+
+# ------------------------------------------------------------ the C 1s photoelectron lines of ethyl trifluoroacetate: one orbital, four surroundings (still; measured positions, equal peaks drawn)
+@register
+def esca_shift():
+    plt.rcParams.update({"axes.spines.top": False, "axes.spines.right": False})
+    # vertical C 1s ionization energies in eV: Travnikova et al., J. Phys. Chem. A 123, 7619 (2019), Table 1
+    lines = [(r"CF$_3$", 298.89), ("C=O", 295.79), (r"CH$_2$", 293.14), (r"CH$_3$", 291.47)]
+    E = np.linspace(289.5, 301, 1400)
+    I = sum(np.exp(-0.5 * ((E - e0) / 0.34) ** 2) for lab, e0 in lines)   # four carbons, one each: equal peaks
+    fig, ax = plt.subplots(figsize=(7.2, 4.2))
+    ax.fill_between(E, 0, I, color=TEAL, alpha=0.2, lw=0); ax.plot(E, I, color=TEAL, lw=2.4)
+    for lab, e0 in lines:
+        ax.text(e0, 1.2, lab, ha="center", va="bottom", fontsize=15)
+        ax.text(e0, 1.06, f"{e0:.1f}", ha="center", va="bottom", fontsize=12.5, color=GRAY)
+    ax.text(295.2, 1.62, r"CF$_3$$-$CO$-$O$-$CH$_2$$-$CH$_3$", ha="center", va="center", fontsize=16)
+    ax.set_xlim(301, 289.5); ax.set_ylim(0, 1.8); ax.set_yticks([]); ax.spines["left"].set_visible(False)
+    ax.set_xticks([300, 298, 296, 294, 292, 290]); ax.tick_params(labelsize=12.5)
+    ax.set_xlabel("C 1s binding energy (eV)", fontsize=13)
+    fig.subplots_adjust(left=0.04, right=0.97, top=0.98, bottom=0.15)
+    fig.savefig(f"{OUT}/esca_shift.png", dpi=200)
+    print("wrote", f"{OUT}/esca_shift.png")
+    return fig, None
 
 
 # ------------------------------------------------------------ Koopmans: Hartree-Fock orbital energies against measured binding energies of He, Ne and Ar (still)
