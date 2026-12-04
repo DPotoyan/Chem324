@@ -334,7 +334,7 @@ In HF or LiH the two atoms differ, and their orbitals have different energies be
 Everything in this lecture used two atomic orbitals at a time. [Lecture 7.4](04-molecular-orbitals.md) lets many orbitals on many atoms mix at once.
 
 :::{seealso} Computational lab
-[The hydrogen molecule ion](../demos/12-demo-h2plus.md) computes these curves in a Colab notebook. [From a Bond to a Molecule](../demos/13-demo-bonds-and-molecules.md) pulls H$_2$ apart with one determinant and with all of them, and finds the attraction between two argon atoms. [The Reaction H + H$_2$](../demos/15-demo-h-plus-h2.md) turns the curve $E(R)$ into a surface for three atoms and follows a reaction across it.
+[The hydrogen molecule ion](../demos/12-demo-h2plus.md) computes these curves in a Colab notebook. [From a Bond to a Molecule](../demos/13-demo-bonds-and-molecules.md) pulls H$_2$ apart with one determinant and with all of them, and finds the attraction between two argon atoms. [The Reaction H + H$_2$](../demos/15-demo-h-plus-h2.md) turns the curve $E(R)$ into a surface for three atoms and follows a reaction across it. [The Heitler-London Bond](../demos/17-demo-heitler-london.md) recreates the 1927 calculation of H$_2$ and sets valence bond against molecular orbitals; [The First Potential Energy Surface](../demos/19-demo-leps-surface.md) builds a reaction surface from that picture with one formula.
 :::
 
 ### Problems

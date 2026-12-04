@@ -11,6 +11,10 @@ kernelspec:
 
 
 
+
+
+
+
 ```{code-cell} python
 import os, tempfile
 import numpy as np
@@ -310,6 +314,8 @@ for R in (0.2, 0.4, 0.74, 1.0, 1.5, 2.5):
 | electron repulsion | none | none | the average field |
 | solved | once | once | until self-consistent |
 | good for | $\pi$ levels of flat molecules | orbital shapes, angles, barriers to rotation | energies, bond lengths, spectra |
+
+Its most famous use came two years later: following the orbitals of a molecule through a reaction. See [The Woodward-Hoffmann Rules](20-demo-woodward-hoffmann.md).
 
 ## Your turn
 

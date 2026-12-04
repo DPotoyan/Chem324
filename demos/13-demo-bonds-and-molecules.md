@@ -11,6 +11,7 @@ kernelspec:
 
 
 
+
 ```{code-cell} python
 import os, tempfile
 import numpy as np
@@ -352,6 +353,8 @@ def show_orbital(mol, coefficients, isovalue=0.03):
 
 show_orbital(benzene, mf.mo_coeff[:, pi[1]]).show()
 ```
+
+To do the same for a molecule of your own choice, go on to [A Molecular Playground](21-demo-molecular-playground.md): it builds a structure from one line of text and shows the orbitals, the charges and the infrared spectrum.
 
 ## Your turn
 

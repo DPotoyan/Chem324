@@ -11,6 +11,10 @@ kernelspec:
 
 
 
+
+
+
+
 ```{code-cell} python
 import numpy as np
 import matplotlib.pyplot as plt
@@ -375,6 +379,8 @@ plt.show()
 - **The rate rises nearly three-thousand-fold** from 300 K to 600 K. With a barrier of $16\,k_BT$ at room temperature, about one collision in ten million has enough energy.
 - **Tunneling**: Wigner's factor $1 + \frac{1}{24}(\hbar\omega^\ddagger/k_BT)^2$ is the first quantum correction for motion over the pass. It is near 1 at 1000 K and near 3 at 300 K, where it is no longer a small correction. Hydrogen is the lightest atom, and at room temperature much of this reaction goes through the barrier.
 - **The barrier must be very accurate.** The 0.6 kcal/mol between this surface and the best one is $1\,k_BT$ at 300 K, a factor of almost 3 in the rate. It took until 2003 for theory and experiment to agree on this rate constant over a wide range of temperature [@mielke2003].
+
+The first surface for this reaction was not computed at all: Eyring and Polanyi drew it in 1931 from one formula and the spectrum of H$_2$. The lab [The First Potential Energy Surface](19-demo-leps-surface.md) recreates it and uses it to see where the energy of a reaction goes.
 
 ## Your turn
 

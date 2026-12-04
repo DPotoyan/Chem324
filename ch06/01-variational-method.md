@@ -868,7 +868,7 @@ Fig. Hydrogen from one to five Gaussians, each set with its best exponents. Left
 The variational method needs a guess and returns a bound, with no estimate of how far above the truth the bound lies. When the problem is a small change to one that is already solved, no guess is needed: [perturbation theory](02-perturbation-theory.md) corrects the known answer directly.
 
 :::{seealso} Computational lab
-[Linear variational method](../demos/08-demo-linear-variational.md) builds $\mathbf{H}$ and $\mathbf{S}$ numerically for any well and any basis, in a Colab notebook.
+[Linear variational method](../demos/08-demo-linear-variational.md) builds $\mathbf{H}$ and $\mathbf{S}$ numerically for any well and any basis, in a Colab notebook. Two classics of the method are recreated in their own labs: [the Heitler-London bond](../demos/17-demo-heitler-london.md) (H$_2$ from two atomic orbitals, 1927) and [Hylleraas's helium](../demos/18-demo-hylleraas-helium.md) (the trial function of this lecture with $r_{12}$ added, 1929).
 :::
 
 ### Problems
