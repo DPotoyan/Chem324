@@ -239,10 +239,10 @@ The widget runs the same loop one cycle at a time, for helium and for the two ot
 {}
 ```
 
-- **The answer does not depend on the first guess.** Start helium from no cloud, or from a cloud that is far too wide: the loop ends on the same orbital and the same energy.
+- **The answer does not depend on the first guess.** The buttons after "first guess" choose the cloud that goes into the first cycle: no cloud at all, so that the first orbital is that of He$^+$, or a cloud spread about 2.5 times too far out. Run helium from each: the loop ends on the same orbital and the same energy.
 - **A larger nuclear charge settles faster.** In Li$^+$ the nucleus dominates and the other electron is a small correction; three or four cycles are enough.
 - **The hydride ion does not settle.** With one proton holding two electrons, the cloud of one electron nearly cancels the nucleus for the other. A tight cloud pushes the next orbital far out, a spread-out cloud lets the next one fall back in, and the loop jumps between the two forever.
-- **Mixing cures it.** Build the next field from half the old cloud and half the new one, and the loop settles. Programs do this, in more refined ways, for every molecule.
+- **Mixing cures it.** The button "mix" builds the next field from half the old cloud and half the new one, instead of the new one alone. The loop then takes smaller steps and settles. Helium and Li$^+$ do not need it; it only slows them down. Programs do this, in more refined ways, for every molecule. Where the hydride ion settles, against the dotted line of a hydrogen atom and a free electron, is Problem 2.
 
 ### The Hartree-Fock equations
 

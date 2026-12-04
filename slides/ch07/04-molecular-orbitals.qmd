@@ -42,16 +42,30 @@ resources:
 ![](../../ch07/images/diatomic_mo.png){width="100%"}
 :::
 ::: {.column width="44%"}
-| | bond order | length | energy |
-|:--|:--:|:--:|:--:|
-| N$_2$ | 3 | 110 pm | 9.8 eV |
-| O$_2$ | 2 | 121 pm | 5.1 eV |
-| F$_2$ | 1 | 141 pm | 1.6 eV |
-
-- Past N$_2$ the electrons enter **antibonding** orbitals
-- O$_2$: two electrons in two $\pi^*$ orbitals, spins parallel (Hund): a **magnet**
+- Fill from the bottom, two to an orbital; in a degenerate pair, one in each first (Hund)
+- N$_2$: eight bonding electrons, two antibonding: **bond order 3**
+- O$_2$: two more, in the two $\pi^*$ orbitals with spins parallel: bond order 2, and a **magnet**
+- $\sigma_{2p}$ and $\pi_{2p}$ change places between N$_2$ and O$_2$
 :::
 ::::
+
+## Across the row: bond order tracks the bond
+
+![](../../ch07/images/diatomic_row.png){.nostretch width="66%" fig-align="center"}
+
+- Up to N$_2$ the **bonding** orbitals fill; after it the **antibonding** ones fill and undo the bond
+- B$_2$ has two unpaired electrons and C$_2$ none: $\pi_{2p}$ lies below $\sigma_{2p}$ up to N$_2$
+
+## Live: fill the orbitals yourself
+
+```{=html}
+<div id="mo-live" style="width: 1060px; margin: 0 auto;"></div>
+<script type="module">
+  import widget from "../../widgets/mo_diagram.mjs";
+  const opts = { fontSize: "20px", molecule: "N2", note: false };
+  widget.render({ model: { get: (k) => opts[k] }, el: document.getElementById("mo-live") });
+</script>
+```
 
 ## Example: oxygen and its ions
 
@@ -72,6 +86,20 @@ The bond lengths of O$_2^+$, O$_2$, O$_2^-$ and O$_2^{2-}$ are 112, 121, 135 and
 
 - Every added electron goes into $\pi^*$. Removing one **strengthens** the bond
 
+::::
+
+## Unequal atoms: carbon monoxide
+
+:::: {.columns}
+::: {.column width="64%"}
+![](../../ch07/images/co_mo.png){width="100%"}
+:::
+::: {.column width="36%"}
+- The filling of N$_2$: ten electrons, bond order 3
+- O's levels are lower: bonding orbitals lean to O, antibonding to C
+- Highest filled: a **lone pair on C**. Lowest empty: $\pi^*$, mostly on C
+- CO reacts at carbon: it binds the iron of hemoglobin through C
+:::
 ::::
 
 ## Conjugated molecules: Hückel theory
@@ -128,11 +156,19 @@ $$E_{\text{LUMO}} - E_{\text{HOMO}} = 4\,|\beta|\,\sin\frac{\pi}{2(N + 1)}$$
 
 - Longer chain, smaller gap, longer wavelength: carotene absorbs blue and looks orange
 
+## A bigger molecule: ferrocene
+
+![](../../ch07/images/ferrocene_mo.png){.nostretch width="80%" fig-align="center"}
+
+- 59 valence orbitals, 58 electrons: the same matrix problem. Most levels are ring bonds
+- Orange iron 3d and teal ring $\pi$ mix when shapes match. **18 electrons** fill to the gap
+
 ## Simple theories and programs
 
 | | basis | matrix elements | electron repulsion |
 |:-------------|:----------------------|:----------------------|:------------------|
 | Hückel | one p orbital per carbon | $\alpha$ and $\beta$, fitted | left out |
+| extended Hückel | every valence orbital | atomic levels, computed overlaps | left out |
 | Hartree-Fock | many Gaussians per atom | computed | average field |
 | beyond | the same | the same | correlation added |
 
@@ -146,6 +182,7 @@ $$E_{\text{LUMO}} - E_{\text{HOMO}} = 4\,|\beta|\,\sin\frac{\pi}{2(N + 1)}$$
 | many orbitals | $\mathbf{H}\mathbf{c} = E\,\mathbf{S}\mathbf{c}$ | $N$ atomic orbitals give $N$ molecular orbitals, spread over the molecule |
 | sigma and pi | head-on, sideways | two kinds of overlap, two kinds of bond |
 | filling | bond order | the triple bond of N$_2$; two unpaired electrons make O$_2$ a magnet |
+| unequal atoms | lower levels on one atom | orbitals lean; CO keeps the filling of N$_2$, with its lone pair and $\pi^*$ on carbon |
 | Hückel theory | $H_{ii} = \alpha, \quad H_{ij} = \beta$ if bonded | the $\pi$ orbitals from a map of the bonds alone |
 | delocalization | benzene: $2\beta \approx 150$ kJ/mol | electrons spread over more atoms have lower energy |
 | the gap | $4\,\lvert\beta\rvert\,\sin\dfrac{\pi}{2(N + 1)}$ | a longer chain absorbs at longer wavelength: color |

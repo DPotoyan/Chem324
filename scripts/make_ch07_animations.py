@@ -914,6 +914,66 @@ def h2_dissociation():
     return fig, None
 
 
+# ------------------------------------------------------------ the bond of H2, HF and LiH: the two atomic levels, the two molecular orbitals, and where the bonding pair sits (still; extended Huckel data)
+# ch07/data is read relative to the page (ch07/) or the repo root, so the same body runs in both places
+@register
+def polar_bonds():
+    import os, json
+    from math import factorial
+    from matplotlib.colors import LinearSegmentedColormap
+    DATA = "data" if os.path.isdir("data") else "ch07/data"
+    mols = {m["key"]: m for m in json.load(open(f"{DATA}/diatomics.json"))}
+    radial = lambda n, zeta, r: (2 * zeta)**(n + 0.5) / np.sqrt(factorial(2 * n)) * r**(n - 1) * np.exp(-zeta * r)
+    cloud = LinearSegmentedColormap.from_list("cloud", ["white", TEAL])
+    fig = plt.figure(figsize=(7.8, 4.7))
+    # (molecule, the shell of each atom that makes the bond, heading)
+    cases = [("H2", "s", "s", r"H$_2$"), ("HF", "s", "p", "HF"), ("LiH", "s", "s", "LiH")]
+    for j, (key, shA, shB, title) in enumerate(cases):
+        m = mols[key]
+        A, B = m["atoms"]
+        bond = [o for o in m["mos"] if o["type"] == "s" and o["kind"] == "b"][0]
+        anti = [o for o in m["mos"] if o["type"] == "s" and o["kind"] == "a"][-1]
+        ax = fig.add_axes([0.085 + 0.31 * j, 0.42, 0.27, 0.50])
+        for atom, sh, x0, x1 in ((A, shA, 0, 2), (B, shB, 5, 3)):
+            E0 = atom["shells"][sh]["E"]
+            ax.hlines(E0, min(x0, x0 + 1), max(x0, x0 + 1), color=GRAY, lw=3.5)
+            ax.text(x0 + (0.95 if x0 == 0 else 0.05), E0 + 0.7, f"{atom['symbol']} {atom['shells'][sh]['n']}{sh}", ha="right" if x0 == 0 else "left", va="bottom", fontsize=13)
+            for mo in (bond, anti):
+                ax.plot([x0 + (1 if x0 == 0 else 0), x1], [E0, mo["E"]], color=GRAY, lw=1, ls=(0, (4, 3)))
+        ax.hlines(bond["E"], 2, 3, color=TEAL, lw=4); ax.hlines(anti["E"], 2, 3, color=ORANGE, lw=4)
+        ax.text(3.18, bond["E"] - 0.2, r"$\sigma$", ha="left", va="top", fontsize=14, color=TEAL)
+        ax.text(3.18, anti["E"] + 0.2, r"$\sigma^*$", ha="left", va="bottom", fontsize=14, color=ORANGE)
+        for d, up in ((-0.17, True), (0.17, False)):
+            ax.annotate("", xy=(2.5 + d, bond["E"] + (1.25 if up else -1.25)), xytext=(2.5 + d, bond["E"] - (1.25 if up else -1.25)),
+                        arrowprops=dict(arrowstyle="-|>", color="k", lw=1.5, mutation_scale=12, shrinkA=0, shrinkB=0))
+        ax.set_xlim(-0.75, 6.75); ax.set_ylim(-21.5, 7.5); ax.set_xticks([])
+        ax.set_yticks([-20, -15, -10, -5, 0, 5]); ax.tick_params(labelsize=11, labelleft=(j == 0))
+        for side in ("top", "right", "bottom"):
+            ax.spines[side].set_visible(False)
+        if j == 0:
+            ax.set_ylabel("energy (eV)", fontsize=12.5)
+        ax.set_title(title, fontsize=16, pad=6)
+        # the bonding orbital squared, on a plane through the nuclei; the same length scale in the three panels
+        ax2 = fig.add_axes([0.085 + 0.31 * j, 0.03, 0.27, 0.33])
+        R = m["R"] / 0.529177
+        z, x = np.meshgrid(np.linspace(R / 2 - 4.4, R / 2 + 4.4, 240), np.linspace(-2.75, 2.75, 150))
+        psi = 0 * z
+        for (at, sh), c in zip(m["basis"]["s"], bond["c"]):
+            s = m["atoms"][at]["shells"][sh]
+            dz = z - at * R
+            r = np.sqrt(x**2 + dz**2) + 1e-9
+            psi = psi + c * radial(s["n"], s["zeta"], r) * (0.28209479 if sh == "s" else 0.48860251 * dz / r)
+        dens = psi**2
+        ax2.contourf(z, x, dens, levels=np.linspace(0.05, 1, 9) * np.quantile(dens, 0.992), cmap=cloud, extend="max")
+        ax2.plot([0, R], [0, 0], "o", color="k", ms=4)
+        ax2.text(0, -2.3, A["symbol"], ha="center", va="center", fontsize=13)
+        ax2.text(R, -2.3, B["symbol"], ha="center", va="center", fontsize=13)
+        ax2.set_aspect("equal"); ax2.axis("off")
+    fig.savefig(f"{OUT}/polar_bonds.png", dpi=200)
+    print("wrote", f"{OUT}/polar_bonds.png")
+    return fig, None
+
+
 # ============================================================ lecture 7.4: molecular orbitals of larger molecules
 # Colours: a positive lobe TEAL and a negative lobe ORANGE (as in chapter 5); bonding levels TEAL, antibonding ORANGE,
 # nonbonding or atomic GRAY; pi levels PURPLE where sigma and pi are told apart.
@@ -983,6 +1043,248 @@ def diatomic_mo():
     return fig, None
 
 
+# ------------------------------------------------------------ B2 to Ne2: the six valence levels of each with their electrons, and the measured bond energy below (still; order of the levels from the extended Huckel data, heights schematic)
+@register
+def diatomic_row():
+    import os, json
+    DATA = "data" if os.path.isdir("data") else "ch07/data"
+    mols = {m["key"]: m for m in json.load(open(f"{DATA}/diatomics.json"))}
+    tex = lambda s: "$" + s.replace("σ", r"\sigma").replace("π", r"\pi").replace("*", "^*") + "$"
+    keys = ["B2", "C2", "N2", "O2", "F2", "Ne2"]
+    pitch = 2.3
+    fig = plt.figure(figsize=(9.0, 4.6))
+    ax = fig.add_axes([0.075, 0.33, 0.915, 0.66]); ax.axis("off")
+    axb = fig.add_axes([0.075, 0.07, 0.915, 0.19])
+    where = []                                            # height of each orbital in each ladder, by label
+    for j, key in enumerate(keys):
+        m, x0, left = mols[key], pitch * j, mols[key]["electrons"]
+        nb = na = 0
+        where.append({o["label"]: r for r, o in enumerate(m["mos"])})
+        for r, o in enumerate(m["mos"]):
+            pi = o["type"] == "p"
+            col = TEAL if o["kind"] == "b" else ORANGE
+            n_here = min(left, 4 if pi else 2); left -= n_here
+            nb += n_here * (o["kind"] == "b"); na += n_here * (o["kind"] == "a")
+            centers = (x0 - 0.46, x0 + 0.46) if pi else (x0,)
+            for b, xc in enumerate(centers):
+                ax.hlines(r, xc - 0.34, xc + 0.34, color=col, lw=3.2)
+                n = (1 if n_here > b else 0) + (1 if n_here > len(centers) + b else 0)     # Hund: one in each first
+                for k in range(n):
+                    xe = xc + (0.13 if n == 2 else 0) * (2 * k - 1)
+                    up = k == 0
+                    ax.annotate("", xy=(xe, r + (0.3 if up else -0.3)), xytext=(xe, r - (0.3 if up else -0.3)),
+                                arrowprops=dict(arrowstyle="-|>", color="k", lw=1.4, mutation_scale=11, shrinkA=0, shrinkB=0))
+            if j == 0:
+                ax.text(x0 - 1.0, r, tex(o["label"]), ha="right", va="center", fontsize=13, color=col)
+            if j == len(keys) - 1:
+                ax.text(x0 + 1.0, r, tex(o["label"]), ha="left", va="center", fontsize=13, color=col)
+        if j:                                             # the same orbital in neighbouring molecules, joined
+            for label, r in where[j].items():
+                ax.plot([x0 - pitch + 0.88, x0 - 0.88], [where[j - 1][label], r], color="#adb5bd", lw=0.9, ls=":", zorder=0)
+        order = (nb - na) / 2
+        ax.text(x0, 6.05, key[:-1] + "$_2$", ha="center", va="center", fontsize=16)
+        ax.text(x0, -1.0, f"{order:.0f}", ha="center", va="center", fontsize=15, fontweight="bold")
+        if j == 0:
+            ax.text(x0 - 1.0, -1.0, "bond order", ha="right", va="center", fontsize=12.5)
+        length, energy = m["measured"]["0"]
+        axb.bar(x0, energy, width=1.25, color=TEAL, alpha=0.85)
+        axb.text(x0, energy + 0.35, f"{energy:.1f} eV" if energy else "no bond", ha="center", va="bottom", fontsize=12)
+        if length:
+            axb.text(x0, -1.0, f"{length} pm", ha="center", va="top", fontsize=12, color=GRAY)
+    for a in (ax, axb):
+        a.set_xlim(-1.9, pitch * (len(keys) - 1) + 1.9)
+    ax.set_ylim(-1.35, 6.5)
+    axb.set_ylim(0, 13); axb.set_xticks([]); axb.set_yticks([0, 5, 10]); axb.tick_params(labelsize=10.5)
+    for side in ("top", "right"):
+        axb.spines[side].set_visible(False)
+    axb.set_ylabel("bond energy (eV)", fontsize=11)
+    fig.savefig(f"{OUT}/diatomic_row.png", dpi=200)
+    print("wrote", f"{OUT}/diatomic_row.png")
+    return fig, None
+
+
+# ------------------------------------------------------------ hydrogen fluoride: the atomic levels of H and F, the molecular orbitals with their electrons, and the bonding and antibonding orbital drawn out (still; extended Huckel data)
+@register
+def hf_mo():
+    import os, json
+    from math import factorial
+    from matplotlib.colors import LinearSegmentedColormap
+    key, shown = "HF", ("σ", "σ*")                       # the molecule, and the two orbitals drawn at the right
+    DATA = "data" if os.path.isdir("data") else "ch07/data"
+    m = {mol["key"]: mol for mol in json.load(open(f"{DATA}/diatomics.json"))}[key]
+    tex = lambda s: "$" + s.replace("σ", r"\sigma").replace("π", r"\pi").replace("*", "^*") + "$" if s[0] in "σπ" else s
+    radial = lambda n, zeta, r: (2 * zeta)**(n + 0.5) / np.sqrt(factorial(2 * n)) * r**(n - 1) * np.exp(-zeta * r)
+    lobes = LinearSegmentedColormap.from_list("lobes", [ORANGE, "white", TEAL])
+    colour = {"b": TEAL, "a": ORANGE, "n": GRAY}
+    # heights keep the order of the levels, not their spacing: every gap is drawn between 0.62 and 1
+    energies = sorted([s["E"] for a in m["atoms"] for s in a["shells"].values()] + [o["E"] for o in m["mos"]])
+    levels = [energies[0]]
+    for e in energies:
+        if e - levels[-1] > 0.03:
+            levels.append(e)
+    pos = [0.0]
+    for lo, hi in zip(levels, levels[1:]):
+        pos.append(pos[-1] + min(1.0, max(0.62, 0.15 * (hi - lo))))
+    yof = lambda E: pos[int(np.argmin([abs(E - l) for l in levels]))]
+    fig = plt.figure(figsize=(8.2, 4.3))
+    ax = fig.add_axes([0.0, 0.01, 0.60, 0.98]); ax.axis("off")
+    XA, XM, XB, top = 0.0, 3.1, 6.2, pos[-1] + 0.75
+    edge = [{}, {}]
+    for at, atom in enumerate(m["atoms"]):                # the atomic levels at the sides
+        xc, d = (XA, XB)[at], (-1, 1)[at]
+        ax.text(xc, top, atom["symbol"], ha="center", va="center", fontsize=17, fontweight="bold")
+        for sh, s in atom["shells"].items():
+            y, half = yof(s["E"]), (0.72 if sh == "p" else 0.36)
+            for off in ((-0.5, 0, 0.5) if sh == "p" else (0,)):
+                ax.hlines(y, xc + off - (0.19 if sh == "p" else 0.36), xc + off + (0.19 if sh == "p" else 0.36), color="#adb5bd", lw=4.5)
+            edge[at][sh] = (xc - d * (half + 0.08), y)
+            ax.text(xc + d * (half + 0.16), y + 0.03, f"{s['n']}{sh}", ha="left" if at else "right", va="bottom", fontsize=13.5)
+            ax.text(xc + d * (half + 0.16), y - 0.06, f"{s['E']:.1f} eV".replace("-", "−"), ha="left" if at else "right", va="top", fontsize=10.5, color=GRAY)
+    ax.text(XM, top, "".join(f"$_{c}$" if c.isdigit() else c for c in key), ha="center", va="center", fontsize=17, fontweight="bold")
+    left, ys = m["electrons"], [yof(o["E"]) for o in m["mos"]]
+    for i, o in enumerate(m["mos"]):                      # the molecular orbitals, filled from the bottom
+        y, col, pi = ys[i], colour[o["kind"]], o["type"] == "p"
+        n_here = min(left, 4 if pi else 2); left -= n_here
+        centers, w = ((XM - 0.74, XM + 0.74), 0.36) if pi else ((XM,), 0.46)
+        for (at, sh), g in zip(m["basis"][o["type"]], o["gross"]):   # a darker line for a larger share
+            if g > 0.07:
+                x1 = centers[0] - w - 0.08 if at == 0 else (centers[-1] + w + 0.08 if pi else XM + 1.45)
+                ax.plot([edge[at][sh][0], x1], [edge[at][sh][1], y], color="#495057", lw=1, ls=(0, (4, 3)), alpha=0.2 + 0.8 * min(1, g), zorder=0)
+        for b, xc in enumerate(centers):
+            ax.hlines(y, xc - w, xc + w, color=col, lw=4.5)
+            n = (1 if n_here > b else 0) + (1 if n_here > len(centers) + b else 0)
+            for k in range(n):
+                xe, up = xc + (0.13 if n == 2 else 0) * (2 * k - 1), k == 0
+                ax.annotate("", xy=(xe, y + (0.25 if up else -0.25)), xytext=(xe, y - (0.25 if up else -0.25)),
+                            arrowprops=dict(arrowstyle="-|>", color="k", lw=1.4, mutation_scale=11, shrinkA=0, shrinkB=0))
+        twin = any(j != i and other["type"] != o["type"] and abs(ys[j] - y) < 0.3 for j, other in enumerate(m["mos"]))
+        lx, ha = ((XM - 1.25, "right") if not pi else (XM + 1.25, "left")) if twin else ((XM, "center") if pi else (XM + 0.56, "left"))
+        if pi and not twin and o["label"][0] not in "σπ":     # a p orbital kept by one atom: its name goes on the other side
+            lx, ha = (XM - 1.2, "right") if o["shareB"] > 0.5 else (XM + 1.2, "left")
+        ax.text(lx, y + (0.2 if twin else 0), tex(o["label"]), ha=ha, va="center", fontsize=13.5, color=col,
+                bbox=dict(fc="white", ec="none", pad=0.6))
+    ax.set_xlim(-2.5, 8.4); ax.set_ylim(-0.55, top + 0.4)
+    # two of the orbitals on a plane through the nuclei
+    R = m["R"] / 0.529177
+    pads = [max(3.8, min(7.0, 7.5 / min(s["zeta"] for s in a["shells"].values()))) for a in m["atoms"]]
+    width = R + pads[0] + pads[1]
+    z, x = np.meshgrid(np.linspace(-pads[0], R + pads[1], 220), np.linspace(-0.27 * width, 0.27 * width, 120))
+    for row, label in enumerate(shown):
+        o = [mo for mo in m["mos"] if mo["label"] == label][0]
+        axm = fig.add_axes([0.63, 0.545 - 0.50 * row, 0.36, 0.36])
+        psi = 0 * z
+        for (at, sh), c in zip(m["basis"][o["type"]], o["c"]):
+            s = m["atoms"][at]["shells"][sh]
+            dz = z - at * R
+            r = np.sqrt(x**2 + dz**2) + 1e-9
+            psi = psi + c * radial(s["n"], s["zeta"], r) * (0.28209479 if sh == "s" else 0.48860251 * (x if o["type"] == "p" else dz) / r)
+        if o["kind"] == "b" and o["type"] == "s" and psi[60, int(np.argmin(np.abs(z[0] - R / 2)))] < 0:
+            psi = -psi                                    # a bonding orbital is drawn positive between the nuclei
+        v = np.clip(psi / (0.55 * np.abs(psi).max()), -1, 1)
+        axm.contourf(z, x, v, levels=np.linspace(-1, 1, 14), cmap=lobes)
+        axm.plot([0, R], [0, 0], "o", color="k", ms=3.5)
+        for at, zc in enumerate((0, R)):
+            axm.text(zc, -0.235 * width, m["atoms"][at]["symbol"], ha="center", va="center", fontsize=12.5)
+        axm.set_title(tex(label) + {"b": "  bonding", "a": "  antibonding", "n": "  nonbonding"}[o["kind"]], fontsize=13, color=colour[o["kind"]], pad=3, loc="left")
+        axm.set_aspect("equal"); axm.set_xticks([]); axm.set_yticks([])
+        for side in axm.spines.values():
+            side.set_color("#ced4da")
+    fig.savefig(f"{OUT}/hf_mo.png", dpi=200)
+    print("wrote", f"{OUT}/hf_mo.png")
+    return fig, None
+
+
+# ------------------------------------------------------------ carbon monoxide: the atomic levels of C and O, the molecular orbitals with their electrons, and its highest filled and lowest empty orbital drawn out (still; extended Huckel data)
+@register
+def co_mo():
+    import os, json
+    from math import factorial
+    from matplotlib.colors import LinearSegmentedColormap
+    key, shown = "CO", ("σ_{2p}", "π*_{2p}")                       # the molecule, and the two orbitals drawn at the right
+    DATA = "data" if os.path.isdir("data") else "ch07/data"
+    m = {mol["key"]: mol for mol in json.load(open(f"{DATA}/diatomics.json"))}[key]
+    tex = lambda s: "$" + s.replace("σ", r"\sigma").replace("π", r"\pi").replace("*", "^*") + "$" if s[0] in "σπ" else s
+    radial = lambda n, zeta, r: (2 * zeta)**(n + 0.5) / np.sqrt(factorial(2 * n)) * r**(n - 1) * np.exp(-zeta * r)
+    lobes = LinearSegmentedColormap.from_list("lobes", [ORANGE, "white", TEAL])
+    colour = {"b": TEAL, "a": ORANGE, "n": GRAY}
+    # heights keep the order of the levels, not their spacing: every gap is drawn between 0.62 and 1
+    energies = sorted([s["E"] for a in m["atoms"] for s in a["shells"].values()] + [o["E"] for o in m["mos"]])
+    levels = [energies[0]]
+    for e in energies:
+        if e - levels[-1] > 0.03:
+            levels.append(e)
+    pos = [0.0]
+    for lo, hi in zip(levels, levels[1:]):
+        pos.append(pos[-1] + min(1.0, max(0.62, 0.15 * (hi - lo))))
+    yof = lambda E: pos[int(np.argmin([abs(E - l) for l in levels]))]
+    fig = plt.figure(figsize=(8.2, 4.3))
+    ax = fig.add_axes([0.0, 0.01, 0.60, 0.98]); ax.axis("off")
+    XA, XM, XB, top = 0.0, 3.1, 6.2, pos[-1] + 0.75
+    edge = [{}, {}]
+    for at, atom in enumerate(m["atoms"]):                # the atomic levels at the sides
+        xc, d = (XA, XB)[at], (-1, 1)[at]
+        ax.text(xc, top, atom["symbol"], ha="center", va="center", fontsize=17, fontweight="bold")
+        for sh, s in atom["shells"].items():
+            y, half = yof(s["E"]), (0.72 if sh == "p" else 0.36)
+            for off in ((-0.5, 0, 0.5) if sh == "p" else (0,)):
+                ax.hlines(y, xc + off - (0.19 if sh == "p" else 0.36), xc + off + (0.19 if sh == "p" else 0.36), color="#adb5bd", lw=4.5)
+            edge[at][sh] = (xc - d * (half + 0.08), y)
+            ax.text(xc + d * (half + 0.16), y + 0.03, f"{s['n']}{sh}", ha="left" if at else "right", va="bottom", fontsize=13.5)
+            ax.text(xc + d * (half + 0.16), y - 0.06, f"{s['E']:.1f} eV".replace("-", "−"), ha="left" if at else "right", va="top", fontsize=10.5, color=GRAY)
+    ax.text(XM, top, "".join(f"$_{c}$" if c.isdigit() else c for c in key), ha="center", va="center", fontsize=17, fontweight="bold")
+    left, ys = m["electrons"], [yof(o["E"]) for o in m["mos"]]
+    for i, o in enumerate(m["mos"]):                      # the molecular orbitals, filled from the bottom
+        y, col, pi = ys[i], colour[o["kind"]], o["type"] == "p"
+        n_here = min(left, 4 if pi else 2); left -= n_here
+        centers, w = ((XM - 0.74, XM + 0.74), 0.36) if pi else ((XM,), 0.46)
+        for (at, sh), g in zip(m["basis"][o["type"]], o["gross"]):   # a darker line for a larger share
+            if g > 0.07:
+                x1 = centers[0] - w - 0.08 if at == 0 else (centers[-1] + w + 0.08 if pi else XM + 1.45)
+                ax.plot([edge[at][sh][0], x1], [edge[at][sh][1], y], color="#495057", lw=1, ls=(0, (4, 3)), alpha=0.2 + 0.8 * min(1, g), zorder=0)
+        for b, xc in enumerate(centers):
+            ax.hlines(y, xc - w, xc + w, color=col, lw=4.5)
+            n = (1 if n_here > b else 0) + (1 if n_here > len(centers) + b else 0)
+            for k in range(n):
+                xe, up = xc + (0.13 if n == 2 else 0) * (2 * k - 1), k == 0
+                ax.annotate("", xy=(xe, y + (0.25 if up else -0.25)), xytext=(xe, y - (0.25 if up else -0.25)),
+                            arrowprops=dict(arrowstyle="-|>", color="k", lw=1.4, mutation_scale=11, shrinkA=0, shrinkB=0))
+        twin = any(j != i and other["type"] != o["type"] and abs(ys[j] - y) < 0.3 for j, other in enumerate(m["mos"]))
+        lx, ha = ((XM - 1.25, "right") if not pi else (XM + 1.25, "left")) if twin else ((XM, "center") if pi else (XM + 0.56, "left"))
+        if pi and not twin and o["label"][0] not in "σπ":     # a p orbital kept by one atom: its name goes on the other side
+            lx, ha = (XM - 1.2, "right") if o["shareB"] > 0.5 else (XM + 1.2, "left")
+        ax.text(lx, y + (0.2 if twin else 0), tex(o["label"]), ha=ha, va="center", fontsize=13.5, color=col,
+                bbox=dict(fc="white", ec="none", pad=0.6))
+    ax.set_xlim(-2.5, 8.4); ax.set_ylim(-0.55, top + 0.4)
+    # two of the orbitals on a plane through the nuclei
+    R = m["R"] / 0.529177
+    pads = [max(3.8, min(7.0, 7.5 / min(s["zeta"] for s in a["shells"].values()))) for a in m["atoms"]]
+    width = R + pads[0] + pads[1]
+    z, x = np.meshgrid(np.linspace(-pads[0], R + pads[1], 220), np.linspace(-0.27 * width, 0.27 * width, 120))
+    for row, label in enumerate(shown):
+        o = [mo for mo in m["mos"] if mo["label"] == label][0]
+        axm = fig.add_axes([0.63, 0.545 - 0.50 * row, 0.36, 0.36])
+        psi = 0 * z
+        for (at, sh), c in zip(m["basis"][o["type"]], o["c"]):
+            s = m["atoms"][at]["shells"][sh]
+            dz = z - at * R
+            r = np.sqrt(x**2 + dz**2) + 1e-9
+            psi = psi + c * radial(s["n"], s["zeta"], r) * (0.28209479 if sh == "s" else 0.48860251 * (x if o["type"] == "p" else dz) / r)
+        if o["kind"] == "b" and o["type"] == "s" and psi[60, int(np.argmin(np.abs(z[0] - R / 2)))] < 0:
+            psi = -psi                                    # a bonding orbital is drawn positive between the nuclei
+        v = np.clip(psi / (0.55 * np.abs(psi).max()), -1, 1)
+        axm.contourf(z, x, v, levels=np.linspace(-1, 1, 14), cmap=lobes)
+        axm.plot([0, R], [0, 0], "o", color="k", ms=3.5)
+        for at, zc in enumerate((0, R)):
+            axm.text(zc, -0.235 * width, m["atoms"][at]["symbol"], ha="center", va="center", fontsize=12.5)
+        axm.set_title(tex(label) + {"b": "  bonding", "a": "  antibonding", "n": "  nonbonding"}[o["kind"]], fontsize=13, color=colour[o["kind"]], pad=3, loc="left")
+        axm.set_aspect("equal"); axm.set_xticks([]); axm.set_yticks([])
+        for side in axm.spines.values():
+            side.set_color("#ced4da")
+    fig.savefig(f"{OUT}/co_mo.png", dpi=200)
+    print("wrote", f"{OUT}/co_mo.png")
+    return fig, None
+
+
 # ------------------------------------------------------------ Huckel orbitals of butadiene: levels in units of beta and the four orbitals as circles on the carbons (still)
 @register
 def huckel_butadiene():
@@ -1047,6 +1349,93 @@ def huckel_benzene():
     fig.subplots_adjust(left=0.01, right=0.99, top=0.99, bottom=0.01)
     fig.savefig(f"{OUT}/huckel_benzene.png", dpi=200)
     print("wrote", f"{OUT}/huckel_benzene.png")
+    return fig, None
+
+
+# ------------------------------------------------------------ ferrocene: the molecule, every valence level, the frontier levels enlarged and coloured by what they are made of, and three of the orbitals (still; extended Huckel data from scripts/make_ch07_ferrocene.py)
+@register
+def ferrocene_mo():
+    import os, json
+    from matplotlib.colors import LinearSegmentedColormap
+    from matplotlib.patches import Circle, Rectangle, Polygon
+    DATA = "data" if os.path.isdir("data") else "ch07/data"
+    F = json.load(open(f"{DATA}/ferrocene.json"))
+    lobes = LinearSegmentedColormap.from_list("lobes", [ORANGE, "white", TEAL])
+    fig = plt.figure(figsize=(10.6, 4.6))
+    # the molecule: two five-membered rings with the iron atom between them
+    ax = fig.add_axes([0.0, 0.08, 0.125, 0.84]); ax.axis("off"); ax.set_aspect("equal")
+    ang = 0.35 + 2 * np.pi * np.arange(6) / 5
+    for zc in (-1.3, 1.3):
+        ax.plot([0, 0], [0, zc], color=GRAY, lw=1, ls=":", zorder=0)
+        ax.plot(np.cos(ang), zc + 0.33 * np.sin(ang), color="k", lw=2, zorder=2)
+        for a in ang[:5]:
+            ax.plot([np.cos(a), 1.4 * np.cos(a)], [zc + 0.33 * np.sin(a), zc + 0.33 * 1.4 * np.sin(a)], color=GRAY, lw=1.3, zorder=1)
+            ax.plot(np.cos(a), zc + 0.33 * np.sin(a), "o", color="k", ms=4, zorder=3)
+    ax.add_patch(Circle((0, 0), 0.32, fc=ORANGE, ec="none", zorder=4))
+    ax.text(0, 0, "Fe", ha="center", va="center", fontsize=12, color="white", fontweight="bold", zorder=5)
+    ax.set_xlim(-1.5, 1.5); ax.set_ylim(-2.0, 2.0)
+    # every valence level up to -5 eV
+    lo, hi = -15.3, -8.2                                  # the window that is enlarged
+    axa = fig.add_axes([0.19, 0.10, 0.06, 0.86])
+    for l in F["levels"]:
+        if -31 < l["E"] < -5:
+            axa.hlines(l["E"], 0, 1, color="#495057", lw=0.9)
+    axa.add_patch(Rectangle((-0.12, lo), 1.24, hi - lo, fc="none", ec=CARDINAL, lw=1.2, clip_on=False))
+    axa.set_xlim(-0.2, 1.2); axa.set_ylim(-31, -5); axa.set_xticks([])
+    axa.set_ylabel("energy (eV)", fontsize=13.5); axa.tick_params(labelsize=12)
+    for side in ("top", "right", "bottom"):
+        axa.spines[side].set_visible(False)
+    # the window enlarged: orange for iron d, teal for the ring pi orbitals, gray for the rest; two bars for a pair
+    axz = fig.add_axes([0.305, 0.10, 0.14, 0.86])
+    lev = [l for l in F["levels"] if lo < l["E"] < hi]
+    first = [i for i, l in enumerate(F["levels"]) if lo < l["E"] < hi][0]
+    marks = {F["maps"][k]["index"]: n for n, k in zip("abc", ("bonding", "iron", "antibonding"))}
+    i = 0
+    while i < len(lev):
+        pair = i + 1 < len(lev) and abs(lev[i + 1]["E"] - lev[i]["E"]) < 0.02
+        l = lev[i]
+        rich = l["d"] + l["pi"] > 0.5
+        for x0 in ((0.0, 0.56) if pair else (0.0,)):
+            for share, col in ((l["d"], ORANGE), (l["pi"], TEAL), (1 - l["d"] - l["pi"], "#ced4da")):
+                if rich:
+                    axz.hlines(l["E"], x0, x0 + 0.46 * share, color=col, lw=5)
+                    x0 += 0.46 * share
+            if not rich:
+                axz.hlines(l["E"], x0, x0 + 0.46, color="#adb5bd", lw=1.3)
+        for k in ((i, i + 1) if pair else (i,)):
+            if first + k in marks:
+                axz.text(1.1, l["E"], marks[first + k], ha="left", va="center", fontsize=14.5, fontweight="bold")
+        i += 2 if pair else 1
+    homo, lumo = F["levels"][F["pairs"] - 1]["E"], F["levels"][F["pairs"]]["E"]
+    axz.axhline((homo + lumo) / 2, color=CARDINAL, lw=1, ls=(0, (5, 4)))
+    axz.text(1.3, (homo + lumo) / 2 + 0.1, "empty", ha="right", va="bottom", fontsize=12.5, color=CARDINAL)
+    axz.text(1.3, (homo + lumo) / 2 - 0.1, "filled", ha="right", va="top", fontsize=12.5, color=CARDINAL)
+    axz.set_xlim(-0.08, 1.32); axz.set_ylim(lo, hi); axz.set_xticks([]); axz.tick_params(labelsize=12)
+    for side in ("top", "right", "bottom"):
+        axz.spines[side].set_visible(False)
+    yf = lambda E: 0.10 + 0.86 * (E + 31) / 26            # the window opens into the enlarged panel
+    fig.add_artist(Polygon([(0.2465, yf(lo)), (0.2465, yf(hi)), (0.305, 0.96), (0.305, 0.10)], closed=True,
+                           transform=fig.transFigure, fc=CARDINAL, ec="none", alpha=0.08))
+    # three orbitals on a plane through the axis; the rings are seen edge on
+    x, z = np.array(F["x"]), np.array(F["z"])
+    rc, zr = 1.2249 / 0.529177, 1.66 / 0.529177
+    titles = {"bonding": "a   ring $\\pi$ with $d_{xz}$", "iron": "b   $d_{z^2}$", "antibonding": "c   antibonding"}
+    for j, name in enumerate(("bonding", "iron", "antibonding")):
+        axm = fig.add_axes([0.468 + 0.178 * j, 0.10, 0.172, 0.80])
+        v = np.array(F["maps"][name]["values"])
+        v = np.clip(v / (0.2 * np.abs(v).max()), -1, 1)
+        axm.contourf(x, z, v, levels=np.linspace(-1, 1, 14), cmap=lobes)
+        for zc in (-zr, zr):
+            axm.plot([-rc * np.cos(np.pi / 5), rc], [zc, zc], color="k", lw=1.6)
+        axm.plot(0, 0, "o", color="k", ms=4)
+        axm.set_title(titles[name], fontsize=13.5, loc="left", pad=4)
+        axm.set_xlabel(f"{F['maps'][name]['E']:.1f} eV".replace("-", "−"), fontsize=12.5, color=GRAY, labelpad=4)
+        axm.set_xlim(-4.7, 4.7); axm.set_ylim(-6.1, 6.1)
+        axm.set_aspect("equal"); axm.set_xticks([]); axm.set_yticks([])
+        for side in axm.spines.values():
+            side.set_color("#ced4da")
+    fig.savefig(f"{OUT}/ferrocene_mo.png", dpi=200)
+    print("wrote", f"{OUT}/ferrocene_mo.png")
     return fig, None
 
 

@@ -13,7 +13,7 @@ kernelspec:
 - The bonding orbital piles electron density between the nuclei; the antibonding orbital has a node there. Its energy curve has a minimum: a bond.
 - Molecules are built like atoms: fill the **molecular orbitals** two electrons at a time. The **bond order** is half the difference between bonding and antibonding electrons.
 - One determinant describes H$_2$ well near its bond length and badly when the bond is stretched: the electrons of a breaking bond are strongly correlated.
-- Two different atoms give the two-level problem with a gap. The bonding orbital sits mostly on the atom of lower energy: a **polar bond**.
+- Two different atoms give the two-level problem with a gap. The bonding orbital sits mostly on the atom of lower energy: a **polar bond**. Atomic orbitals that find no partner stay on their atom as **lone pairs**.
 
 :::
 
@@ -328,10 +328,186 @@ In HF or LiH the two atoms differ, and their orbitals have different energies be
 - **Zero gap is the covalent bond** of H$_2$: each molecular orbital is half on each atom.
 - **Open the gap.** The bonding orbital, the lower one, moves onto the atom whose orbital lies lower. Its two electrons spend more time there, and the bond is **polar**.
 - **A large gap is the ionic limit.** The bonding orbital is almost purely the lower atomic orbital: an electron has been handed over.
-- **Hydrogen fluoride.** The fluorine 2p orbital, at $-17.4$ eV, lies below the hydrogen 1s, at $-13.6$ eV. The bonding orbital is mostly on fluorine, which leaves hydrogen positive: the dipole moment of 1.83 D that makes HF absorb in the microwave and infrared ([Lecture 4.5](../ch04/05-rigid-rotor.md)).
-- **Lithium hydride.** Here hydrogen is the lower partner, since lithium's 2s is at $-5.4$ eV, and the polarity is reversed: Li$^{\delta+}$H$^{\delta-}$.
 
-Everything in this lecture used two atomic orbitals at a time. [Lecture 7.4](04-molecular-orbitals.md) lets many orbitals on many atoms mix at once.
+#### H$_2$, HF and LiH side by side
+
+```{code-cell} python
+:tags: [hide-input]
+# synced: polar_bonds
+import numpy as np
+import matplotlib.pyplot as plt
+from matplotlib.animation import FuncAnimation
+from IPython.display import HTML
+
+TEAL, CARDINAL, GRAY, PURPLE, ORANGE = "#107895", "#C8102E", "#6c757d", "#6a3d9a", "#e07b00"
+import os, json
+from math import factorial
+from matplotlib.colors import LinearSegmentedColormap
+DATA = "data" if os.path.isdir("data") else "ch07/data"
+mols = {m["key"]: m for m in json.load(open(f"{DATA}/diatomics.json"))}
+radial = lambda n, zeta, r: (2 * zeta)**(n + 0.5) / np.sqrt(factorial(2 * n)) * r**(n - 1) * np.exp(-zeta * r)
+cloud = LinearSegmentedColormap.from_list("cloud", ["white", TEAL])
+fig = plt.figure(figsize=(7.8, 4.7))
+# (molecule, the shell of each atom that makes the bond, heading)
+cases = [("H2", "s", "s", r"H$_2$"), ("HF", "s", "p", "HF"), ("LiH", "s", "s", "LiH")]
+for j, (key, shA, shB, title) in enumerate(cases):
+    m = mols[key]
+    A, B = m["atoms"]
+    bond = [o for o in m["mos"] if o["type"] == "s" and o["kind"] == "b"][0]
+    anti = [o for o in m["mos"] if o["type"] == "s" and o["kind"] == "a"][-1]
+    ax = fig.add_axes([0.085 + 0.31 * j, 0.42, 0.27, 0.50])
+    for atom, sh, x0, x1 in ((A, shA, 0, 2), (B, shB, 5, 3)):
+        E0 = atom["shells"][sh]["E"]
+        ax.hlines(E0, min(x0, x0 + 1), max(x0, x0 + 1), color=GRAY, lw=3.5)
+        ax.text(x0 + (0.95 if x0 == 0 else 0.05), E0 + 0.7, f"{atom['symbol']} {atom['shells'][sh]['n']}{sh}", ha="right" if x0 == 0 else "left", va="bottom", fontsize=13)
+        for mo in (bond, anti):
+            ax.plot([x0 + (1 if x0 == 0 else 0), x1], [E0, mo["E"]], color=GRAY, lw=1, ls=(0, (4, 3)))
+    ax.hlines(bond["E"], 2, 3, color=TEAL, lw=4); ax.hlines(anti["E"], 2, 3, color=ORANGE, lw=4)
+    ax.text(3.18, bond["E"] - 0.2, r"$\sigma$", ha="left", va="top", fontsize=14, color=TEAL)
+    ax.text(3.18, anti["E"] + 0.2, r"$\sigma^*$", ha="left", va="bottom", fontsize=14, color=ORANGE)
+    for d, up in ((-0.17, True), (0.17, False)):
+        ax.annotate("", xy=(2.5 + d, bond["E"] + (1.25 if up else -1.25)), xytext=(2.5 + d, bond["E"] - (1.25 if up else -1.25)),
+                    arrowprops=dict(arrowstyle="-|>", color="k", lw=1.5, mutation_scale=12, shrinkA=0, shrinkB=0))
+    ax.set_xlim(-0.75, 6.75); ax.set_ylim(-21.5, 7.5); ax.set_xticks([])
+    ax.set_yticks([-20, -15, -10, -5, 0, 5]); ax.tick_params(labelsize=11, labelleft=(j == 0))
+    for side in ("top", "right", "bottom"):
+        ax.spines[side].set_visible(False)
+    if j == 0:
+        ax.set_ylabel("energy (eV)", fontsize=12.5)
+    ax.set_title(title, fontsize=16, pad=6)
+    # the bonding orbital squared, on a plane through the nuclei; the same length scale in the three panels
+    ax2 = fig.add_axes([0.085 + 0.31 * j, 0.03, 0.27, 0.33])
+    R = m["R"] / 0.529177
+    z, x = np.meshgrid(np.linspace(R / 2 - 4.4, R / 2 + 4.4, 240), np.linspace(-2.75, 2.75, 150))
+    psi = 0 * z
+    for (at, sh), c in zip(m["basis"]["s"], bond["c"]):
+        s = m["atoms"][at]["shells"][sh]
+        dz = z - at * R
+        r = np.sqrt(x**2 + dz**2) + 1e-9
+        psi = psi + c * radial(s["n"], s["zeta"], r) * (0.28209479 if sh == "s" else 0.48860251 * dz / r)
+    dens = psi**2
+    ax2.contourf(z, x, dens, levels=np.linspace(0.05, 1, 9) * np.quantile(dens, 0.992), cmap=cloud, extend="max")
+    ax2.plot([0, R], [0, 0], "o", color="k", ms=4)
+    ax2.text(0, -2.3, A["symbol"], ha="center", va="center", fontsize=13)
+    ax2.text(R, -2.3, B["symbol"], ha="center", va="center", fontsize=13)
+    ax2.set_aspect("equal"); ax2.axis("off")
+plt.show()
+```
+
+Fig. Top: the two atomic levels that make the bond, and the bonding ($\sigma$) and antibonding ($\sigma^*$) orbitals they give, for H$_2$, HF and LiH. Bottom: the density of the two electrons in $\sigma$. Levels from extended Hückel theory ([lab](../demos/16-demo-extended-huckel.md)).
+
+- **The bonding orbital sits just below the lower of the two atomic levels, and looks like it.** In H$_2$ the levels are equal and the cloud is shared. In HF the fluorine 2p orbital, at $-17.4$ eV, lies below the hydrogen 1s, at $-13.6$ eV, and the cloud is the fluorine orbital reaching toward hydrogen. In LiH hydrogen is the lower partner, since lithium's 2s is at $-5.4$ eV, and the cloud sits on hydrogen: Li$^{\delta+}$H$^{\delta-}$.
+- **The antibonding orbital goes to the other atom.** It is empty in all three molecules.
+- **The dipole moment measures the lean.** One whole electron moved across the bond would give $e R_e$: 4.40 D for HF and 7.66 D for LiH. The measured moments are 1.83 D and 5.88 D, which is 42% and 77% of that. HF is a polar covalent bond; LiH is most of the way to Li$^+$H$^-$. The dipole of HF is what lets it absorb in the microwave and infrared ([Lecture 4.5](../ch04/05-rigid-rotor.md)).
+- **Only the bond is drawn.** Fluorine's other six valence electrons come next.
+
+#### All eight valence electrons of HF
+
+Fluorine brings a 2s orbital and three 2p orbitals, hydrogen its 1s: five atomic orbitals, so five molecular orbitals. Take the bond along $z$.
+
+```{code-cell} python
+:tags: [hide-input]
+# synced: hf_mo
+import numpy as np
+import matplotlib.pyplot as plt
+from matplotlib.animation import FuncAnimation
+from IPython.display import HTML
+
+TEAL, CARDINAL, GRAY, PURPLE, ORANGE = "#107895", "#C8102E", "#6c757d", "#6a3d9a", "#e07b00"
+import os, json
+from math import factorial
+from matplotlib.colors import LinearSegmentedColormap
+key, shown = "HF", ("σ", "σ*")                       # the molecule, and the two orbitals drawn at the right
+DATA = "data" if os.path.isdir("data") else "ch07/data"
+m = {mol["key"]: mol for mol in json.load(open(f"{DATA}/diatomics.json"))}[key]
+tex = lambda s: "$" + s.replace("σ", r"\sigma").replace("π", r"\pi").replace("*", "^*") + "$" if s[0] in "σπ" else s
+radial = lambda n, zeta, r: (2 * zeta)**(n + 0.5) / np.sqrt(factorial(2 * n)) * r**(n - 1) * np.exp(-zeta * r)
+lobes = LinearSegmentedColormap.from_list("lobes", [ORANGE, "white", TEAL])
+colour = {"b": TEAL, "a": ORANGE, "n": GRAY}
+# heights keep the order of the levels, not their spacing: every gap is drawn between 0.62 and 1
+energies = sorted([s["E"] for a in m["atoms"] for s in a["shells"].values()] + [o["E"] for o in m["mos"]])
+levels = [energies[0]]
+for e in energies:
+    if e - levels[-1] > 0.03:
+        levels.append(e)
+pos = [0.0]
+for lo, hi in zip(levels, levels[1:]):
+    pos.append(pos[-1] + min(1.0, max(0.62, 0.15 * (hi - lo))))
+yof = lambda E: pos[int(np.argmin([abs(E - l) for l in levels]))]
+fig = plt.figure(figsize=(8.2, 4.3))
+ax = fig.add_axes([0.0, 0.01, 0.60, 0.98]); ax.axis("off")
+XA, XM, XB, top = 0.0, 3.1, 6.2, pos[-1] + 0.75
+edge = [{}, {}]
+for at, atom in enumerate(m["atoms"]):                # the atomic levels at the sides
+    xc, d = (XA, XB)[at], (-1, 1)[at]
+    ax.text(xc, top, atom["symbol"], ha="center", va="center", fontsize=17, fontweight="bold")
+    for sh, s in atom["shells"].items():
+        y, half = yof(s["E"]), (0.72 if sh == "p" else 0.36)
+        for off in ((-0.5, 0, 0.5) if sh == "p" else (0,)):
+            ax.hlines(y, xc + off - (0.19 if sh == "p" else 0.36), xc + off + (0.19 if sh == "p" else 0.36), color="#adb5bd", lw=4.5)
+        edge[at][sh] = (xc - d * (half + 0.08), y)
+        ax.text(xc + d * (half + 0.16), y + 0.03, f"{s['n']}{sh}", ha="left" if at else "right", va="bottom", fontsize=13.5)
+        ax.text(xc + d * (half + 0.16), y - 0.06, f"{s['E']:.1f} eV".replace("-", "−"), ha="left" if at else "right", va="top", fontsize=10.5, color=GRAY)
+ax.text(XM, top, "".join(f"$_{c}$" if c.isdigit() else c for c in key), ha="center", va="center", fontsize=17, fontweight="bold")
+left, ys = m["electrons"], [yof(o["E"]) for o in m["mos"]]
+for i, o in enumerate(m["mos"]):                      # the molecular orbitals, filled from the bottom
+    y, col, pi = ys[i], colour[o["kind"]], o["type"] == "p"
+    n_here = min(left, 4 if pi else 2); left -= n_here
+    centers, w = ((XM - 0.74, XM + 0.74), 0.36) if pi else ((XM,), 0.46)
+    for (at, sh), g in zip(m["basis"][o["type"]], o["gross"]):   # a darker line for a larger share
+        if g > 0.07:
+            x1 = centers[0] - w - 0.08 if at == 0 else (centers[-1] + w + 0.08 if pi else XM + 1.45)
+            ax.plot([edge[at][sh][0], x1], [edge[at][sh][1], y], color="#495057", lw=1, ls=(0, (4, 3)), alpha=0.2 + 0.8 * min(1, g), zorder=0)
+    for b, xc in enumerate(centers):
+        ax.hlines(y, xc - w, xc + w, color=col, lw=4.5)
+        n = (1 if n_here > b else 0) + (1 if n_here > len(centers) + b else 0)
+        for k in range(n):
+            xe, up = xc + (0.13 if n == 2 else 0) * (2 * k - 1), k == 0
+            ax.annotate("", xy=(xe, y + (0.25 if up else -0.25)), xytext=(xe, y - (0.25 if up else -0.25)),
+                        arrowprops=dict(arrowstyle="-|>", color="k", lw=1.4, mutation_scale=11, shrinkA=0, shrinkB=0))
+    twin = any(j != i and other["type"] != o["type"] and abs(ys[j] - y) < 0.3 for j, other in enumerate(m["mos"]))
+    lx, ha = ((XM - 1.25, "right") if not pi else (XM + 1.25, "left")) if twin else ((XM, "center") if pi else (XM + 0.56, "left"))
+    if pi and not twin and o["label"][0] not in "σπ":     # a p orbital kept by one atom: its name goes on the other side
+        lx, ha = (XM - 1.2, "right") if o["shareB"] > 0.5 else (XM + 1.2, "left")
+    ax.text(lx, y + (0.2 if twin else 0), tex(o["label"]), ha=ha, va="center", fontsize=13.5, color=col,
+            bbox=dict(fc="white", ec="none", pad=0.6))
+ax.set_xlim(-2.5, 8.4); ax.set_ylim(-0.55, top + 0.4)
+# two of the orbitals on a plane through the nuclei
+R = m["R"] / 0.529177
+pads = [max(3.8, min(7.0, 7.5 / min(s["zeta"] for s in a["shells"].values()))) for a in m["atoms"]]
+width = R + pads[0] + pads[1]
+z, x = np.meshgrid(np.linspace(-pads[0], R + pads[1], 220), np.linspace(-0.27 * width, 0.27 * width, 120))
+for row, label in enumerate(shown):
+    o = [mo for mo in m["mos"] if mo["label"] == label][0]
+    axm = fig.add_axes([0.63, 0.545 - 0.50 * row, 0.36, 0.36])
+    psi = 0 * z
+    for (at, sh), c in zip(m["basis"][o["type"]], o["c"]):
+        s = m["atoms"][at]["shells"][sh]
+        dz = z - at * R
+        r = np.sqrt(x**2 + dz**2) + 1e-9
+        psi = psi + c * radial(s["n"], s["zeta"], r) * (0.28209479 if sh == "s" else 0.48860251 * (x if o["type"] == "p" else dz) / r)
+    if o["kind"] == "b" and o["type"] == "s" and psi[60, int(np.argmin(np.abs(z[0] - R / 2)))] < 0:
+        psi = -psi                                    # a bonding orbital is drawn positive between the nuclei
+    v = np.clip(psi / (0.55 * np.abs(psi).max()), -1, 1)
+    axm.contourf(z, x, v, levels=np.linspace(-1, 1, 14), cmap=lobes)
+    axm.plot([0, R], [0, 0], "o", color="k", ms=3.5)
+    for at, zc in enumerate((0, R)):
+        axm.text(zc, -0.235 * width, m["atoms"][at]["symbol"], ha="center", va="center", fontsize=12.5)
+    axm.set_title(tex(label) + {"b": "  bonding", "a": "  antibonding", "n": "  nonbonding"}[o["kind"]], fontsize=13, color=colour[o["kind"]], pad=3, loc="left")
+    axm.set_aspect("equal"); axm.set_xticks([]); axm.set_yticks([])
+    for side in axm.spines.values():
+        side.set_color("#ced4da")
+plt.show()
+```
+
+Fig. Left: the valence orbitals of HF between the atomic levels of H and F, with its eight valence electrons. A dashed line is darker when that atomic orbital has a larger share. Right: the bonding and the antibonding orbital on a plane through the nuclei; teal and orange are the two signs of the wavefunction. Heights show the order of the levels only.
+
+- **Fluorine's 2s orbital is too deep to mix.** At $-40$ eV it is 26 eV below the hydrogen 1s, and distant levels barely mix. It stays a pair of electrons on fluorine.
+- **Two of fluorine's 2p orbitals have no partner.** $2p_x$ and $2p_y$ stand sideways to the bond, a positive lobe on one side and a negative lobe on the other. The hydrogen 1s overlaps both lobes equally, the two parts cancel, and with no overlap there is no coupling. They stay as they are: **nonbonding** orbitals, two more pairs on fluorine.
+- **Only $2p_z$ and the hydrogen 1s mix.** They give the bonding orbital, filled and mostly on fluorine, and the antibonding orbital, empty and mostly on hydrogen.
+- **The count is that of the Lewis structure.** Two electrons in a bonding orbital and none in an antibonding one: bond order 1. Six more in three lone pairs on fluorine.
+
+Hydrogen fluoride needed five atomic orbitals, though only two of them mixed. [Lecture 7.4](04-molecular-orbitals.md) lets many orbitals on many atoms mix at once.
 
 :::{seealso} Computational lab
 [The hydrogen molecule ion](../demos/12-demo-h2plus.md) computes these curves in a Colab notebook. [From a Bond to a Molecule](../demos/13-demo-bonds-and-molecules.md) pulls H$_2$ apart with one determinant and with all of them, and finds the attraction between two argon atoms. [The Reaction H + H$_2$](../demos/15-demo-h-plus-h2.md) turns the curve $E(R)$ into a surface for three atoms and follows a reaction across it. [The Heitler-London Bond](../demos/17-demo-heitler-london.md) recreates the 1927 calculation of H$_2$ and sets valence bond against molecular orbitals; [The First Potential Energy Surface](../demos/19-demo-leps-surface.md) builds a reaction surface from that picture with one formula.
