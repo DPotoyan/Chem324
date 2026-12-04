@@ -10,6 +10,7 @@ kernelspec:
 
 - A molecule with $N$ basis functions has $N$ molecular orbitals, found from the same matrix problem as before. Orbitals mix strongly when they are close in energy and overlap well.
 - Two p orbitals can overlap head-on, giving $\sigma$ orbitals, or side by side, giving $\pi$ orbitals. Filling the resulting levels explains the bonds of N$_2$, O$_2$ and F$_2$, and why O$_2$ is a magnet.
+- When the two atoms differ, bonding orbitals lean toward the atom with the lower levels, and an orbital with no partner stays on its atom as a lone pair. CO fills its orbitals like N$_2$, with its lone pair and its empty $\pi^*$ orbital on carbon.
 - In a flat conjugated molecule the $\pi$ electrons can be treated alone. **Hückel theory** keeps one p orbital on each carbon, one energy $\alpha$ for each, and one coupling $\beta$ between bonded neighbors. The matrix is then a map of which atoms are bonded.
 - The $\pi$ orbitals spread over the whole molecule and look like the waves of a particle in a box. Spreading out lowers the energy: the **delocalization energy**, which is largest for benzene.
 - The gap between the highest filled and the lowest empty orbital sets the color of a conjugated molecule, and shrinks as the chain grows.
@@ -113,6 +114,74 @@ plt.show()
 
 Fig. The valence molecular orbitals of N$_2$ and O$_2$, with their electrons. Heights are schematic. The order of $\sigma_{2p}$ and $\pi_{2p}$ differs: up to nitrogen the 2s and $2p_z$ orbitals mix, which pushes $\sigma_{2p}$ up.
 
+#### Across the row
+
+```{code-cell} python
+:tags: [hide-input]
+# synced: diatomic_row
+import numpy as np
+import matplotlib.pyplot as plt
+from matplotlib.animation import FuncAnimation
+from IPython.display import HTML
+
+TEAL, CARDINAL, GRAY, PURPLE, ORANGE = "#107895", "#C8102E", "#6c757d", "#6a3d9a", "#e07b00"
+import os, json
+DATA = "data" if os.path.isdir("data") else "ch07/data"
+mols = {m["key"]: m for m in json.load(open(f"{DATA}/diatomics.json"))}
+tex = lambda s: "$" + s.replace("σ", r"\sigma").replace("π", r"\pi").replace("*", "^*") + "$"
+keys = ["B2", "C2", "N2", "O2", "F2", "Ne2"]
+pitch = 2.3
+fig = plt.figure(figsize=(9.0, 4.6))
+ax = fig.add_axes([0.075, 0.33, 0.915, 0.66]); ax.axis("off")
+axb = fig.add_axes([0.075, 0.07, 0.915, 0.19])
+where = []                                            # height of each orbital in each ladder, by label
+for j, key in enumerate(keys):
+    m, x0, left = mols[key], pitch * j, mols[key]["electrons"]
+    nb = na = 0
+    where.append({o["label"]: r for r, o in enumerate(m["mos"])})
+    for r, o in enumerate(m["mos"]):
+        pi = o["type"] == "p"
+        col = TEAL if o["kind"] == "b" else ORANGE
+        n_here = min(left, 4 if pi else 2); left -= n_here
+        nb += n_here * (o["kind"] == "b"); na += n_here * (o["kind"] == "a")
+        centers = (x0 - 0.46, x0 + 0.46) if pi else (x0,)
+        for b, xc in enumerate(centers):
+            ax.hlines(r, xc - 0.34, xc + 0.34, color=col, lw=3.2)
+            n = (1 if n_here > b else 0) + (1 if n_here > len(centers) + b else 0)     # Hund: one in each first
+            for k in range(n):
+                xe = xc + (0.13 if n == 2 else 0) * (2 * k - 1)
+                up = k == 0
+                ax.annotate("", xy=(xe, r + (0.3 if up else -0.3)), xytext=(xe, r - (0.3 if up else -0.3)),
+                            arrowprops=dict(arrowstyle="-|>", color="k", lw=1.4, mutation_scale=11, shrinkA=0, shrinkB=0))
+        if j == 0:
+            ax.text(x0 - 1.0, r, tex(o["label"]), ha="right", va="center", fontsize=13, color=col)
+        if j == len(keys) - 1:
+            ax.text(x0 + 1.0, r, tex(o["label"]), ha="left", va="center", fontsize=13, color=col)
+    if j:                                             # the same orbital in neighbouring molecules, joined
+        for label, r in where[j].items():
+            ax.plot([x0 - pitch + 0.88, x0 - 0.88], [where[j - 1][label], r], color="#adb5bd", lw=0.9, ls=":", zorder=0)
+    order = (nb - na) / 2
+    ax.text(x0, 6.05, key[:-1] + "$_2$", ha="center", va="center", fontsize=16)
+    ax.text(x0, -1.0, f"{order:.0f}", ha="center", va="center", fontsize=15, fontweight="bold")
+    if j == 0:
+        ax.text(x0 - 1.0, -1.0, "bond order", ha="right", va="center", fontsize=12.5)
+    length, energy = m["measured"]["0"]
+    axb.bar(x0, energy, width=1.25, color=TEAL, alpha=0.85)
+    axb.text(x0, energy + 0.35, f"{energy:.1f} eV" if energy else "no bond", ha="center", va="bottom", fontsize=12)
+    if length:
+        axb.text(x0, -1.0, f"{length} pm", ha="center", va="top", fontsize=12, color=GRAY)
+for a in (ax, axb):
+    a.set_xlim(-1.9, pitch * (len(keys) - 1) + 1.9)
+ax.set_ylim(-1.35, 6.5)
+axb.set_ylim(0, 13); axb.set_xticks([]); axb.set_yticks([0, 5, 10]); axb.tick_params(labelsize=10.5)
+for side in ("top", "right"):
+    axb.spines[side].set_visible(False)
+axb.set_ylabel("bond energy (eV)", fontsize=11)
+plt.show()
+```
+
+Fig. Top: the valence orbitals of B$_2$ to Ne$_2$ with their electrons, bonding in teal and antibonding in orange. Dotted lines join the same orbital in neighboring molecules; $\sigma_{2p}$ and $\pi_{2p}$ change places between N$_2$ and O$_2$. Heights show the order only. Bottom: measured bond energies and bond lengths.
+
 | | valence electrons | bond order | bond length | bond energy | unpaired |
 | :-- | :-: | :-: | :-: | :-: | :-: |
 | B$_2$ | 6 | 1 | 159 pm | 3.0 eV | 2 |
@@ -123,7 +192,21 @@ Fig. The valence molecular orbitals of N$_2$ and O$_2$, with their electrons. He
 | Ne$_2$ | 16 | 0 | none | not bound | 0 |
 
 - **Bond order tracks the bond.** From B$_2$ to N$_2$ bonding orbitals fill, and the bond shortens and strengthens. From N$_2$ to Ne$_2$ the antibonding orbitals fill and undo it.
+- **The order of the levels can be checked.** B$_2$ is found to have two unpaired electrons and C$_2$ none. That fits only if $\pi_{2p}$ lies below $\sigma_{2p}$ in both.
 - **Oxygen is paramagnetic.** Its last two electrons go into the two degenerate $\pi^*$ orbitals, one in each with parallel spins, by Hund's rule ([Lecture 7.1](01-multi-electron-atoms.md)). O$_2$ is a triplet, and liquid oxygen is held between the poles of a magnet. A drawing with all electrons paired, O=O, cannot explain this.
+
+#### Try it: fill the orbitals
+
+:::{anywidget} ../widgets/mo_diagram.mjs
+{"molecule": "N2"}
+:::
+
+- **Pick a molecule** and the electrons drop in from the bottom, two to an orbital, one in each orbital of a degenerate pair before any pairing.
+- **Read the result** under the diagram: bonding and antibonding electrons, the bond order, how many electrons are unpaired, and the measured bond.
+- **Change the charge** to remove or add an electron, and watch which orbital it leaves or enters.
+- **Click a level** to see that orbital drawn on a plane through the two nuclei. A dashed line to an atomic level is darker when that atomic orbital has a larger share.
+
+The levels are computed, not sketched: extended Hückel theory, the method of the [lab](../demos/16-demo-extended-huckel.md), at each molecule's measured bond length, with one constant adjusted so that $\sigma_{2p}$ and $\pi_{2p}$ change places between N$_2$ and O$_2$, where photoelectron spectra put the switch. Heights keep the order of the levels, not their spacing, and an ion is drawn with the levels of its neutral molecule.
 
 :::{note} **Example: oxygen and its ions**
 
@@ -140,6 +223,116 @@ O$_2$ has bond order 2, with two electrons in $\pi^*$. Each electron added goes 
 
 Removing an electron from O$_2$ strengthens the bond, which no picture of shared electron pairs would suggest.
 :::
+
+### Unequal atoms: carbon monoxide
+
+[Lecture 7.3](03-chemical-bond.md) ended with hydrogen fluoride: atomic levels that do not match, orbitals that lean toward the atom with the lower levels, and orbitals with no partner that stay on their atom as lone pairs. Carbon monoxide shows the same three things with $\sigma$ and $\pi$ orbitals.
+
+```{code-cell} python
+:tags: [hide-input]
+# synced: co_mo
+import numpy as np
+import matplotlib.pyplot as plt
+from matplotlib.animation import FuncAnimation
+from IPython.display import HTML
+
+TEAL, CARDINAL, GRAY, PURPLE, ORANGE = "#107895", "#C8102E", "#6c757d", "#6a3d9a", "#e07b00"
+import os, json
+from math import factorial
+from matplotlib.colors import LinearSegmentedColormap
+key, shown = "CO", ("σ_{2p}", "π*_{2p}")                       # the molecule, and the two orbitals drawn at the right
+DATA = "data" if os.path.isdir("data") else "ch07/data"
+m = {mol["key"]: mol for mol in json.load(open(f"{DATA}/diatomics.json"))}[key]
+tex = lambda s: "$" + s.replace("σ", r"\sigma").replace("π", r"\pi").replace("*", "^*") + "$" if s[0] in "σπ" else s
+radial = lambda n, zeta, r: (2 * zeta)**(n + 0.5) / np.sqrt(factorial(2 * n)) * r**(n - 1) * np.exp(-zeta * r)
+lobes = LinearSegmentedColormap.from_list("lobes", [ORANGE, "white", TEAL])
+colour = {"b": TEAL, "a": ORANGE, "n": GRAY}
+# heights keep the order of the levels, not their spacing: every gap is drawn between 0.62 and 1
+energies = sorted([s["E"] for a in m["atoms"] for s in a["shells"].values()] + [o["E"] for o in m["mos"]])
+levels = [energies[0]]
+for e in energies:
+    if e - levels[-1] > 0.03:
+        levels.append(e)
+pos = [0.0]
+for lo, hi in zip(levels, levels[1:]):
+    pos.append(pos[-1] + min(1.0, max(0.62, 0.15 * (hi - lo))))
+yof = lambda E: pos[int(np.argmin([abs(E - l) for l in levels]))]
+fig = plt.figure(figsize=(8.2, 4.3))
+ax = fig.add_axes([0.0, 0.01, 0.60, 0.98]); ax.axis("off")
+XA, XM, XB, top = 0.0, 3.1, 6.2, pos[-1] + 0.75
+edge = [{}, {}]
+for at, atom in enumerate(m["atoms"]):                # the atomic levels at the sides
+    xc, d = (XA, XB)[at], (-1, 1)[at]
+    ax.text(xc, top, atom["symbol"], ha="center", va="center", fontsize=17, fontweight="bold")
+    for sh, s in atom["shells"].items():
+        y, half = yof(s["E"]), (0.72 if sh == "p" else 0.36)
+        for off in ((-0.5, 0, 0.5) if sh == "p" else (0,)):
+            ax.hlines(y, xc + off - (0.19 if sh == "p" else 0.36), xc + off + (0.19 if sh == "p" else 0.36), color="#adb5bd", lw=4.5)
+        edge[at][sh] = (xc - d * (half + 0.08), y)
+        ax.text(xc + d * (half + 0.16), y + 0.03, f"{s['n']}{sh}", ha="left" if at else "right", va="bottom", fontsize=13.5)
+        ax.text(xc + d * (half + 0.16), y - 0.06, f"{s['E']:.1f} eV".replace("-", "−"), ha="left" if at else "right", va="top", fontsize=10.5, color=GRAY)
+ax.text(XM, top, "".join(f"$_{c}$" if c.isdigit() else c for c in key), ha="center", va="center", fontsize=17, fontweight="bold")
+left, ys = m["electrons"], [yof(o["E"]) for o in m["mos"]]
+for i, o in enumerate(m["mos"]):                      # the molecular orbitals, filled from the bottom
+    y, col, pi = ys[i], colour[o["kind"]], o["type"] == "p"
+    n_here = min(left, 4 if pi else 2); left -= n_here
+    centers, w = ((XM - 0.74, XM + 0.74), 0.36) if pi else ((XM,), 0.46)
+    for (at, sh), g in zip(m["basis"][o["type"]], o["gross"]):   # a darker line for a larger share
+        if g > 0.07:
+            x1 = centers[0] - w - 0.08 if at == 0 else (centers[-1] + w + 0.08 if pi else XM + 1.45)
+            ax.plot([edge[at][sh][0], x1], [edge[at][sh][1], y], color="#495057", lw=1, ls=(0, (4, 3)), alpha=0.2 + 0.8 * min(1, g), zorder=0)
+    for b, xc in enumerate(centers):
+        ax.hlines(y, xc - w, xc + w, color=col, lw=4.5)
+        n = (1 if n_here > b else 0) + (1 if n_here > len(centers) + b else 0)
+        for k in range(n):
+            xe, up = xc + (0.13 if n == 2 else 0) * (2 * k - 1), k == 0
+            ax.annotate("", xy=(xe, y + (0.25 if up else -0.25)), xytext=(xe, y - (0.25 if up else -0.25)),
+                        arrowprops=dict(arrowstyle="-|>", color="k", lw=1.4, mutation_scale=11, shrinkA=0, shrinkB=0))
+    twin = any(j != i and other["type"] != o["type"] and abs(ys[j] - y) < 0.3 for j, other in enumerate(m["mos"]))
+    lx, ha = ((XM - 1.25, "right") if not pi else (XM + 1.25, "left")) if twin else ((XM, "center") if pi else (XM + 0.56, "left"))
+    if pi and not twin and o["label"][0] not in "σπ":     # a p orbital kept by one atom: its name goes on the other side
+        lx, ha = (XM - 1.2, "right") if o["shareB"] > 0.5 else (XM + 1.2, "left")
+    ax.text(lx, y + (0.2 if twin else 0), tex(o["label"]), ha=ha, va="center", fontsize=13.5, color=col,
+            bbox=dict(fc="white", ec="none", pad=0.6))
+ax.set_xlim(-2.5, 8.4); ax.set_ylim(-0.55, top + 0.4)
+# two of the orbitals on a plane through the nuclei
+R = m["R"] / 0.529177
+pads = [max(3.8, min(7.0, 7.5 / min(s["zeta"] for s in a["shells"].values()))) for a in m["atoms"]]
+width = R + pads[0] + pads[1]
+z, x = np.meshgrid(np.linspace(-pads[0], R + pads[1], 220), np.linspace(-0.27 * width, 0.27 * width, 120))
+for row, label in enumerate(shown):
+    o = [mo for mo in m["mos"] if mo["label"] == label][0]
+    axm = fig.add_axes([0.63, 0.545 - 0.50 * row, 0.36, 0.36])
+    psi = 0 * z
+    for (at, sh), c in zip(m["basis"][o["type"]], o["c"]):
+        s = m["atoms"][at]["shells"][sh]
+        dz = z - at * R
+        r = np.sqrt(x**2 + dz**2) + 1e-9
+        psi = psi + c * radial(s["n"], s["zeta"], r) * (0.28209479 if sh == "s" else 0.48860251 * (x if o["type"] == "p" else dz) / r)
+    if o["kind"] == "b" and o["type"] == "s" and psi[60, int(np.argmin(np.abs(z[0] - R / 2)))] < 0:
+        psi = -psi                                    # a bonding orbital is drawn positive between the nuclei
+    v = np.clip(psi / (0.55 * np.abs(psi).max()), -1, 1)
+    axm.contourf(z, x, v, levels=np.linspace(-1, 1, 14), cmap=lobes)
+    axm.plot([0, R], [0, 0], "o", color="k", ms=3.5)
+    for at, zc in enumerate((0, R)):
+        axm.text(zc, -0.235 * width, m["atoms"][at]["symbol"], ha="center", va="center", fontsize=12.5)
+    axm.set_title(tex(label) + {"b": "  bonding", "a": "  antibonding", "n": "  nonbonding"}[o["kind"]], fontsize=13, color=colour[o["kind"]], pad=3, loc="left")
+    axm.set_aspect("equal"); axm.set_xticks([]); axm.set_yticks([])
+    for side in axm.spines.values():
+        side.set_color("#ced4da")
+plt.show()
+```
+
+Fig. Left: the valence orbitals of CO between the atomic levels of C and O, with its ten valence electrons. A dashed line is darker when that atomic orbital has a larger share. Right: the highest filled orbital and the lowest empty one on a plane through the nuclei; teal and orange are the two signs. Heights show the order only.
+
+- **The same filling as N$_2$.** Ten valence electrons, bond order 3. At 11.1 eV this is the strongest bond of any diatomic molecule.
+- **Oxygen's levels are lower**, so the bonding orbitals lean toward oxygen and the antibonding ones toward carbon.
+- **The highest filled orbital, $\sigma_{2p}$, has become mostly a lone pair on carbon**, pointing away from oxygen. The count of bond order still books it as bonding, yet removing one of its electrons hardly changes the bond: 112 pm in CO$^+$ against 113 pm in CO.
+- **The lone pair balances the lean.** The bonding electrons lean toward oxygen, the lone pair sits on carbon, and the two nearly cancel: the dipole moment of CO is only 0.11 D.
+- **The lowest empty orbital, $\pi^*$, is also mostly on carbon.** So carbon is the end that reacts. CO binds to metals through carbon, giving its lone pair and taking electrons back into $\pi^*$. That is how it attaches to the iron of hemoglobin.
+- **The order can be checked.** Photoelectron spectra ([Lecture 7.2](02-hartree-fock.md)) find the three highest filled levels of CO at 14.0, 16.9 and 19.7 eV. This model puts them at 14.4, 15.6 and 17.2 eV.
+
+A model this simple has limits. Nothing in it resists piling electrons onto one atom, so it overstates how far a polar bond leans: the widget's bonding orbital of LiF sits wholly on fluorine, while the measured dipole moment is 84% of a full charge moved. The average field of Hartree-Fock supplies the missing repulsion.
 
 ### Conjugated molecules: Hückel theory
 
@@ -308,11 +501,119 @@ $$
 - **Around ten double bonds the absorption reaches the visible.** Carotene absorbs blue light and looks orange.
 - **The trend is right, the numbers are not.** One value of $\beta$ cannot fit all four molecules. Hückel theory leaves out the repulsion between the electrons altogether.
 
+### A bigger molecule: ferrocene
+
+Ferrocene, Fe(C$_5$H$_5$)$_2$, is an iron atom held between two flat rings of five carbons. Its sandwich structure, found in 1952, started the chemistry of metals bonded to carbon rings. It has 21 atoms, 59 valence orbitals and 58 valence electrons. The matrix problem is the one solved all along, with iron's 4s, 4p and 3d orbitals added to the basis.
+
+```{code-cell} python
+:tags: [hide-input]
+# synced: ferrocene_mo
+import numpy as np
+import matplotlib.pyplot as plt
+from matplotlib.animation import FuncAnimation
+from IPython.display import HTML
+
+TEAL, CARDINAL, GRAY, PURPLE, ORANGE = "#107895", "#C8102E", "#6c757d", "#6a3d9a", "#e07b00"
+import os, json
+from matplotlib.colors import LinearSegmentedColormap
+from matplotlib.patches import Circle, Rectangle, Polygon
+DATA = "data" if os.path.isdir("data") else "ch07/data"
+F = json.load(open(f"{DATA}/ferrocene.json"))
+lobes = LinearSegmentedColormap.from_list("lobes", [ORANGE, "white", TEAL])
+fig = plt.figure(figsize=(10.6, 4.6))
+# the molecule: two five-membered rings with the iron atom between them
+ax = fig.add_axes([0.0, 0.08, 0.125, 0.84]); ax.axis("off"); ax.set_aspect("equal")
+ang = 0.35 + 2 * np.pi * np.arange(6) / 5
+for zc in (-1.3, 1.3):
+    ax.plot([0, 0], [0, zc], color=GRAY, lw=1, ls=":", zorder=0)
+    ax.plot(np.cos(ang), zc + 0.33 * np.sin(ang), color="k", lw=2, zorder=2)
+    for a in ang[:5]:
+        ax.plot([np.cos(a), 1.4 * np.cos(a)], [zc + 0.33 * np.sin(a), zc + 0.33 * 1.4 * np.sin(a)], color=GRAY, lw=1.3, zorder=1)
+        ax.plot(np.cos(a), zc + 0.33 * np.sin(a), "o", color="k", ms=4, zorder=3)
+ax.add_patch(Circle((0, 0), 0.32, fc=ORANGE, ec="none", zorder=4))
+ax.text(0, 0, "Fe", ha="center", va="center", fontsize=12, color="white", fontweight="bold", zorder=5)
+ax.set_xlim(-1.5, 1.5); ax.set_ylim(-2.0, 2.0)
+# every valence level up to -5 eV
+lo, hi = -15.3, -8.2                                  # the window that is enlarged
+axa = fig.add_axes([0.19, 0.10, 0.06, 0.86])
+for l in F["levels"]:
+    if -31 < l["E"] < -5:
+        axa.hlines(l["E"], 0, 1, color="#495057", lw=0.9)
+axa.add_patch(Rectangle((-0.12, lo), 1.24, hi - lo, fc="none", ec=CARDINAL, lw=1.2, clip_on=False))
+axa.set_xlim(-0.2, 1.2); axa.set_ylim(-31, -5); axa.set_xticks([])
+axa.set_ylabel("energy (eV)", fontsize=13.5); axa.tick_params(labelsize=12)
+for side in ("top", "right", "bottom"):
+    axa.spines[side].set_visible(False)
+# the window enlarged: orange for iron d, teal for the ring pi orbitals, gray for the rest; two bars for a pair
+axz = fig.add_axes([0.305, 0.10, 0.14, 0.86])
+lev = [l for l in F["levels"] if lo < l["E"] < hi]
+first = [i for i, l in enumerate(F["levels"]) if lo < l["E"] < hi][0]
+marks = {F["maps"][k]["index"]: n for n, k in zip("abc", ("bonding", "iron", "antibonding"))}
+i = 0
+while i < len(lev):
+    pair = i + 1 < len(lev) and abs(lev[i + 1]["E"] - lev[i]["E"]) < 0.02
+    l = lev[i]
+    rich = l["d"] + l["pi"] > 0.5
+    for x0 in ((0.0, 0.56) if pair else (0.0,)):
+        for share, col in ((l["d"], ORANGE), (l["pi"], TEAL), (1 - l["d"] - l["pi"], "#ced4da")):
+            if rich:
+                axz.hlines(l["E"], x0, x0 + 0.46 * share, color=col, lw=5)
+                x0 += 0.46 * share
+        if not rich:
+            axz.hlines(l["E"], x0, x0 + 0.46, color="#adb5bd", lw=1.3)
+    for k in ((i, i + 1) if pair else (i,)):
+        if first + k in marks:
+            axz.text(1.1, l["E"], marks[first + k], ha="left", va="center", fontsize=14.5, fontweight="bold")
+    i += 2 if pair else 1
+homo, lumo = F["levels"][F["pairs"] - 1]["E"], F["levels"][F["pairs"]]["E"]
+axz.axhline((homo + lumo) / 2, color=CARDINAL, lw=1, ls=(0, (5, 4)))
+axz.text(1.3, (homo + lumo) / 2 + 0.1, "empty", ha="right", va="bottom", fontsize=12.5, color=CARDINAL)
+axz.text(1.3, (homo + lumo) / 2 - 0.1, "filled", ha="right", va="top", fontsize=12.5, color=CARDINAL)
+axz.set_xlim(-0.08, 1.32); axz.set_ylim(lo, hi); axz.set_xticks([]); axz.tick_params(labelsize=12)
+for side in ("top", "right", "bottom"):
+    axz.spines[side].set_visible(False)
+yf = lambda E: 0.10 + 0.86 * (E + 31) / 26            # the window opens into the enlarged panel
+fig.add_artist(Polygon([(0.2465, yf(lo)), (0.2465, yf(hi)), (0.305, 0.96), (0.305, 0.10)], closed=True,
+                       transform=fig.transFigure, fc=CARDINAL, ec="none", alpha=0.08))
+# three orbitals on a plane through the axis; the rings are seen edge on
+x, z = np.array(F["x"]), np.array(F["z"])
+rc, zr = 1.2249 / 0.529177, 1.66 / 0.529177
+titles = {"bonding": "a   ring $\\pi$ with $d_{xz}$", "iron": "b   $d_{z^2}$", "antibonding": "c   antibonding"}
+for j, name in enumerate(("bonding", "iron", "antibonding")):
+    axm = fig.add_axes([0.468 + 0.178 * j, 0.10, 0.172, 0.80])
+    v = np.array(F["maps"][name]["values"])
+    v = np.clip(v / (0.2 * np.abs(v).max()), -1, 1)
+    axm.contourf(x, z, v, levels=np.linspace(-1, 1, 14), cmap=lobes)
+    for zc in (-zr, zr):
+        axm.plot([-rc * np.cos(np.pi / 5), rc], [zc, zc], color="k", lw=1.6)
+    axm.plot(0, 0, "o", color="k", ms=4)
+    axm.set_title(titles[name], fontsize=13.5, loc="left", pad=4)
+    axm.set_xlabel(f"{F['maps'][name]['E']:.1f} eV".replace("-", "−"), fontsize=12.5, color=GRAY, labelpad=4)
+    axm.set_xlim(-4.7, 4.7); axm.set_ylim(-6.1, 6.1)
+    axm.set_aspect("equal"); axm.set_xticks([]); axm.set_yticks([])
+    for side in axm.spines.values():
+        side.set_color("#ced4da")
+plt.show()
+```
+
+Fig. Ferrocene by extended Hückel theory. Left: the molecule. Middle: every valence level up to $-5$ eV, and the levels inside the red frame enlarged. Each enlarged bar is colored by what the orbital is made of: orange for iron 3d, teal for the ring $\pi$ orbitals, gray for the rest; thin gray lines are bonds within the rings. Two bars side by side are a degenerate pair. Right: orbitals a, b and c on a plane that contains the axis; the black lines are the rings seen edge on.
+
+- **It looks complicated.** Twenty-nine filled orbitals, each spread over 21 atoms.
+- **Most of them are the rings' own bonds.** Twenty of the filled orbitals are the C-C and C-H bonds, and they hardly notice the iron.
+- **Eleven orbitals carry the chemistry**, the colored bars: six $\pi$ orbitals of the rings, the three filled ones from each as in benzene, and iron's five 3d orbitals.
+- **Symmetry decides what mixes.** A ring $\pi$ orbital with one nodal plane has the shape of $d_{xz}$ or $d_{yz}$. They mix into a bonding pair (a), filled, and an antibonding pair (c), empty. That pair of orbitals is the bond between iron and the rings.
+- **The other three d orbitals find little to overlap with** and stay on the iron (b is $d_{z^2}$), filled.
+- **Eighteen electrons fill nine of the eleven**, everything below a gap of 3.2 eV. A filled set of this kind is what makes ferrocene so stable. Chemists call it the **18-electron rule**; it does for transition metals what the octet does for carbon.
+- **The gap is in the visible.** Ferrocene absorbs blue light, near 440 nm or 2.8 eV, and is orange.
+
+The same picture describes chromium between two benzene rings, Cr(C$_6$H$_6$)$_2$, again with 18 electrons. Hartree-Fock or a better method changes the numbers, not the pattern.
+
 ### What the simple theories give, and what programs add
 
 | | basis | matrix elements | electron repulsion |
 | :-- | :-- | :-- | :-- |
 | Hückel theory | one p orbital on each carbon | two numbers, $\alpha$ and $\beta$, fitted | left out |
+| extended Hückel | every valence orbital | atomic levels and computed overlaps | left out |
 | Hartree-Fock ([7.2](02-hartree-fock.md)) | many Gaussians on every atom | computed integrals | average field, by iteration |
 | beyond | the same | the same | correlation added |
 
@@ -340,7 +641,7 @@ The patterns of this lecture survive the better calculation: the count of nodes,
 
 #### Problem 2: Fluorine and neon
 
-(a) Fill the molecular orbitals for F$_2$ and explain why its bond is so much weaker than that of N$_2$. (b) Which of F$_2^+$ and F$_2^-$ has the stronger bond? (c) Ne$_2$ is not bound, but Ne$_2^+$ is. Explain.
+Use the widget above to check your answers. (a) Fill the molecular orbitals for F$_2$ and explain why its bond is so much weaker than that of N$_2$. (b) Which of F$_2^+$ and F$_2^-$ has the stronger bond? (c) Ne$_2$ is not bound, but Ne$_2^+$ is. Explain.
 
 #### Problem 3: The allyl system by hand
 

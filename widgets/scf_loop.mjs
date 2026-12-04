@@ -14,14 +14,15 @@
 //
 // anywidget shape, export default { render({ model, el }) }, reading only model.get. No dependencies.
 // Model keys, optional: fontSize (CSS size), ion ("H-", "He", "Li+"), mix (true or false), start ("none" or "wide"),
-// status and note (false hides the verdict line or the description).
+// status and note (false hides the verdict line or the description), extras (false hides the first-guess and mixing
+// controls, for a slide; the hydride ion then mixes on its own, so that every ion settles).
 
 const TEAL = "#107895", CARDINAL = "#C8102E", ORANGE = "#e07b00";
 const SVGNS = "http://www.w3.org/2000/svg";
 const N = 3000, DR = 0.01, EV = 27.2114, MAXCYC = 16, TOL = 0.0002;
 
 const IONS = {
-  "H-": { Z: 1, label: "H<sup>−</sup>", name: "the hydride ion", exact: -14.36, rmax: 10, erange: [-14.8, -9.6], ticks: [-14, -13, -12, -11, -10] },
+  "H-": { Z: 1, damp: true, label: "H<sup>−</sup>", name: "the hydride ion", exact: -14.36, rmax: 10, erange: [-14.8, -9.6], ticks: [-14, -13, -12, -11, -10] },
   "He": { Z: 2, label: "He", name: "helium", exact: -79.01, rmax: 4, erange: [-79.6, -74.2], ticks: [-79, -78, -77, -76, -75] },
   "Li+": { Z: 3, label: "Li<sup>+</sup>", name: "the lithium ion", exact: -198.09, rmax: 2.5, erange: [-198.7, -193.2], ticks: [-198, -197, -196, -195, -194] },
 };
@@ -165,6 +166,8 @@ function render({ model, el }) {
   let ion = IONS[get("ion", "He")] ? get("ion", "He") : "He";
   let start = STARTS[get("start", "none")] ? get("start", "none") : "none";
   let mix = get("mix", false) === true;
+  const extras = get("extras", true) !== false;
+  const mixing = () => (extras ? mix : IONS[ion].damp === true);
   let Pin = null, hist = [], timer = null;
   const limit = {};                                                  // converged energy of each ion on this grid, eV
 
@@ -177,10 +180,11 @@ function render({ model, el }) {
   };
   const gIon = group(""), ionBtn = {};
   Object.keys(IONS).forEach((k) => { ionBtn[k] = button(gIon, IONS[k].label, () => { ion = k; reset(); }); });
-  const gStart = group("start:"), startBtn = {};
+  const gStart = group("first guess:"), startBtn = {};
   Object.keys(STARTS).forEach((k) => { startBtn[k] = button(gStart, STARTS[k], () => { start = k; reset(); }); });
   const gMix = group("");
-  const mixBtn = button(gMix, "mix old and new clouds", () => { mix = !mix; reset(); });
+  const mixBtn = button(gMix, "mix: half old cloud, half new", () => { mix = !mix; reset(); });
+  if (!extras) { gStart.style.display = "none"; gMix.style.display = "none"; }
   const gGo = group("");
   const stepBtn = button(gGo, "+1 cycle", () => { stop(); step(); }, "sc-btn sc-go");
   const runBtn = button(gGo, "run", () => { if (timer) stop(); else run(); }, "sc-btn sc-go");
@@ -284,7 +288,7 @@ function render({ model, el }) {
 
     Object.keys(IONS).forEach((k) => ionBtn[k].classList.toggle("sc-active", k === ion));
     Object.keys(STARTS).forEach((k) => startBtn[k].classList.toggle("sc-active", k === start));
-    mixBtn.classList.toggle("sc-active", mix);
+    mixBtn.classList.toggle("sc-active", mixing());
     const done = !!last && last.moved < TOL, full = hist.length >= MAXCYC;
     stepBtn.disabled = done || full;
     runBtn.disabled = done || full;
@@ -298,11 +302,11 @@ function render({ model, el }) {
         : "First guess: a cloud spread too far out.");
     } else {
       const head = `Cycle ${hist.length - 1}: orbital energy ${num(EV * last.eps)} eV, atom ${num(EV * last.E)} eV. `;
-      const n = hist.length, jumping = !mix && n >= 5 && last.moved > 0.2 && Math.abs(hist[n - 1].E - hist[n - 3].E) * EV < 0.3;
+      const n = hist.length, jumping = !mixing() && n >= 5 && last.moved > 0.2 && Math.abs(hist[n - 1].E - hist[n - 3].E) * EV < 0.3;
       if (done && ion === "H-") txt = head + "Self-consistent, but above a hydrogen atom plus a free electron (−13.61 eV): " +
         "Hartree-Fock says the ion should fall apart. Correlation holds it together (exact −14.36 eV).";
       else if (done) txt = head + `Self-consistent: the orbital that came out is the cloud that went in. The exact energy, ${num(I.exact)} eV, is lower still.`;
-      else if (jumping) txt = head + "The loop jumps between a tight orbital and a spread-out one and never settles. Mix the old cloud with the new.";
+      else if (jumping) txt = head + "The loop jumps between a tight orbital and a spread-out one and never settles. Turn on mixing: half old cloud, half new.";
       else if (full) txt = head + "Not settled after 16 cycles.";
       else txt = head + `${(100 * last.moved).toFixed(last.moved < 0.0995 ? 1 : 0)}% of the cloud that came out lies elsewhere than the cloud that went in: go around again.`;
     }
@@ -315,7 +319,8 @@ function render({ model, el }) {
     c.Pin = Pin;
     hist.push(c);
     const next = new Float64Array(N);
-    for (let i = 0; i < N; i++) next[i] = mix ? 0.5 * (Pin[i] + c.P[i]) : c.P[i];
+    const half = mixing();
+    for (let i = 0; i < N; i++) next[i] = half ? 0.5 * (Pin[i] + c.P[i]) : c.P[i];
     Pin = next;
     draw();
     return c.moved >= TOL && hist.length < MAXCYC;

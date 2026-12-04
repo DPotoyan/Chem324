@@ -190,41 +190,34 @@ Davit Potoyan
 <div class="column" style="width:56%;">
 <p><img data-src="../../ch07/images/diatomic_mo.png" style="width:100.0%"></p>
 </div><div class="column" style="width:44%;">
-<table class="caption-top">
-<thead>
-<tr class="header">
-<th style="text-align: left;"></th>
-<th style="text-align: center;">bond order</th>
-<th style="text-align: center;">length</th>
-<th style="text-align: center;">energy</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">N<span class="math inline">_2</span></td>
-<td style="text-align: center;">3</td>
-<td style="text-align: center;">110 pm</td>
-<td style="text-align: center;">9.8 eV</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">O<span class="math inline">_2</span></td>
-<td style="text-align: center;">2</td>
-<td style="text-align: center;">121 pm</td>
-<td style="text-align: center;">5.1 eV</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">F<span class="math inline">_2</span></td>
-<td style="text-align: center;">1</td>
-<td style="text-align: center;">141 pm</td>
-<td style="text-align: center;">1.6 eV</td>
-</tr>
-</tbody>
-</table>
 <ul>
-<li>Past N<span class="math inline">_2</span> the electrons enter <strong>antibonding</strong> orbitals</li>
-<li>O<span class="math inline">_2</span>: two electrons in two <span class="math inline">\pi^*</span> orbitals, spins parallel (Hund): a <strong>magnet</strong></li>
+<li>Fill from the bottom, two to an orbital; in a degenerate pair, one in each first (Hund)</li>
+<li>N<span class="math inline">_2</span>: eight bonding electrons, two antibonding: <strong>bond order 3</strong></li>
+<li>O<span class="math inline">_2</span>: two more, in the two <span class="math inline">\pi^*</span> orbitals with spins parallel: bond order 2, and a <strong>magnet</strong></li>
+<li><span class="math inline">\sigma_{2p}</span> and <span class="math inline">\pi_{2p}</span> change places between N<span class="math inline">_2</span> and O<span class="math inline">_2</span></li>
 </ul>
 </div></div>
+</section>
+<section id="across-the-row-bond-order-tracks-the-bond" class="slide level2">
+<h2>Across the row: bond order tracks the bond</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="../../ch07/images/diatomic_row.png" class="quarto-figure quarto-figure-center" style="width:66.0%"></p>
+</figure>
+</div>
+<ul>
+<li>Up to N<span class="math inline">_2</span> the <strong>bonding</strong> orbitals fill; after it the <strong>antibonding</strong> ones fill and undo the bond</li>
+<li>B<span class="math inline">_2</span> has two unpaired electrons and C<span class="math inline">_2</span> none: <span class="math inline">\pi_{2p}</span> lies below <span class="math inline">\sigma_{2p}</span> up to N<span class="math inline">_2</span></li>
+</ul>
+</section>
+<section id="live-fill-the-orbitals-yourself" class="slide level2">
+<h2>Live: fill the orbitals yourself</h2>
+<div id="mo-live" style="width: 1060px; margin: 0 auto;"></div>
+<script type="module">
+  import widget from "../../widgets/mo_diagram.mjs";
+  const opts = { fontSize: "20px", molecule: "N2", note: false };
+  widget.render({ model: { get: (k) => opts[k] }, el: document.getElementById("mo-live") });
+</script>
 </section>
 <section id="example-oxygen-and-its-ions" class="slide level2">
 <h2>Example: oxygen and its ions</h2>
@@ -274,6 +267,20 @@ Davit Potoyan
 <li>Every added electron goes into <span class="math inline">\pi^*</span>. Removing one <strong>strengthens</strong> the bond</li>
 </ul>
 </div>
+</section>
+<section id="unequal-atoms-carbon-monoxide" class="slide level2">
+<h2>Unequal atoms: carbon monoxide</h2>
+<div class="columns">
+<div class="column" style="width:64%;">
+<p><img data-src="../../ch07/images/co_mo.png" style="width:100.0%"></p>
+</div><div class="column" style="width:36%;">
+<ul>
+<li>The filling of N<span class="math inline">_2</span>: ten electrons, bond order 3</li>
+<li>O’s levels are lower: bonding orbitals lean to O, antibonding to C</li>
+<li>Highest filled: a <strong>lone pair on C</strong>. Lowest empty: <span class="math inline">\pi^*</span>, mostly on C</li>
+<li>CO reacts at carbon: it binds the iron of hemoglobin through C</li>
+</ul>
+</div></div>
 </section>
 <section id="conjugated-molecules-hückel-theory" class="slide level2">
 <h2>Conjugated molecules: Hückel theory</h2>
@@ -365,6 +372,18 @@ Davit Potoyan
 <li>Longer chain, smaller gap, longer wavelength: carotene absorbs blue and looks orange</li>
 </ul>
 </section>
+<section id="a-bigger-molecule-ferrocene" class="slide level2">
+<h2>A bigger molecule: ferrocene</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="../../ch07/images/ferrocene_mo.png" class="quarto-figure quarto-figure-center" style="width:80.0%"></p>
+</figure>
+</div>
+<ul>
+<li>59 valence orbitals, 58 electrons: the same matrix problem. Most levels are ring bonds</li>
+<li>Orange iron 3d and teal ring <span class="math inline">\pi</span> mix when shapes match. <strong>18 electrons</strong> fill to the gap</li>
+</ul>
+</section>
 <section id="simple-theories-and-programs" class="slide level2">
 <h2>Simple theories and programs</h2>
 <table class="caption-top">
@@ -390,12 +409,18 @@ Davit Potoyan
 <td style="text-align: left;">left out</td>
 </tr>
 <tr class="even">
+<td style="text-align: left;">extended Hückel</td>
+<td style="text-align: left;">every valence orbital</td>
+<td style="text-align: left;">atomic levels, computed overlaps</td>
+<td style="text-align: left;">left out</td>
+</tr>
+<tr class="odd">
 <td style="text-align: left;">Hartree-Fock</td>
 <td style="text-align: left;">many Gaussians per atom</td>
 <td style="text-align: left;">computed</td>
 <td style="text-align: left;">average field</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">beyond</td>
 <td style="text-align: left;">the same</td>
 <td style="text-align: left;">the same</td>
@@ -440,16 +465,21 @@ Davit Potoyan
 <td style="text-align: left;">the triple bond of N<span class="math inline">_2</span>; two unpaired electrons make O<span class="math inline">_2</span> a magnet</td>
 </tr>
 <tr class="even">
+<td style="text-align: left;">unequal atoms</td>
+<td style="text-align: left;">lower levels on one atom</td>
+<td style="text-align: left;">orbitals lean; CO keeps the filling of N<span class="math inline">_2</span>, with its lone pair and <span class="math inline">\pi^*</span> on carbon</td>
+</tr>
+<tr class="odd">
 <td style="text-align: left;">Hückel theory</td>
 <td style="text-align: left;"><span class="math inline">H_{ii} = \alpha, \quad H_{ij} = \beta</span> if bonded</td>
 <td style="text-align: left;">the <span class="math inline">\pi</span> orbitals from a map of the bonds alone</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">delocalization</td>
 <td style="text-align: left;">benzene: <span class="math inline">2\beta \approx 150</span> kJ/mol</td>
 <td style="text-align: left;">electrons spread over more atoms have lower energy</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">the gap</td>
 <td style="text-align: left;"><span class="math inline">4\,\lvert\beta\rvert\,\sin\dfrac{\pi}{2(N + 1)}</span></td>
 <td style="text-align: left;">a longer chain absorbs at longer wavelength: color</td>
