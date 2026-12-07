@@ -203,22 +203,6 @@ Davit Potoyan
 </ul>
 </div></div>
 </section>
-<section id="example-the-potential-of-a-1s-cloud" class="slide level2">
-<h2>Example: the potential of a 1s cloud</h2>
-<div class="worked">
-<p>The cloud of a 1s orbital <span class="math inline">e^{-\zeta r}</span> has the potential below. What does an electron of helium feel far from the nucleus, and close to it?</p>
-<p><span class="math display">J(r) = \frac{1}{r} - e^{-2\zeta r}\left(\frac{1}{r} + \zeta\right)</span></p>
-</div>
-<div class="fragment">
-<div class="soln">
-<p><strong>Far</strong>: <span class="math inline">e^{-2\zeta r} \to 0</span>, so <span class="math inline">J \to 1/r</span> and <span class="math inline">-2/r + J \to -1/r</span>. A charge of 1</p>
-<p><strong>Close</strong>: the two terms in <span class="math inline">1/r</span> cancel and <span class="math inline">J \to \zeta</span>, so <span class="math inline">-2/r + J \to -2/r + \zeta</span>. The full charge 2, raised by a constant</p>
-</div>
-<ul>
-<li>The two ends of the orange curve: screening, with no fitted number</li>
-</ul>
-</div>
-</section>
 <section id="the-self-consistent-field" class="slide level2">
 <h2>The self-consistent field</h2>
 <div class="quarto-figure quarto-figure-center">
@@ -241,19 +225,33 @@ Davit Potoyan
   widget.render({ model: { get: (k) => opts[k] }, el: document.getElementById("sc-live") });
 </script>
 </section>
-<section id="example-the-energy-is-not-the-sum-of-the-orbital-energies" class="slide level2">
-<h2>Example: the energy is not the sum of the orbital energies</h2>
+<section id="two-energies-the-orbital-and-the-atom" class="slide level2">
+<h2>Two energies: the orbital and the atom</h2>
+<ol type="1">
+<li><strong>One electron.</strong> Multiply <span class="math inline">(\hat{h} + J)\,\phi = \varepsilon\,\phi</span> by <span class="math inline">\phi</span> and integrate, with <span class="math inline">\hat{h} = -\frac{1}{2}\nabla^2 - \frac{2}{r}</span></li>
+</ol>
+<p><span class="math display">\varepsilon = \int\phi\,\hat{h}\,\phi\,d\tau + \int\phi\,J\,\phi\,d\tau = \langle h\rangle + \langle J\rangle</span></p>
+<ol start="2" type="1">
+<li><strong>The atom.</strong> Average <span class="math inline">\hat{h}(1) + \hat{h}(2) + 1/r_{12}</span> in <span class="math inline">\phi(1)\,\phi(2)</span>; electron 2 integrates to <span class="math inline">J</span></li>
+</ol>
+<p><span class="math display">E = \langle h\rangle + \langle h\rangle + \int\phi(1)^2\,J(\vec{r}_1)\,d\tau_1 = 2\langle h\rangle + \langle J\rangle</span></p>
+<div class="keyeq">
+<p><span class="math display">\varepsilon = \langle h\rangle + \langle J\rangle, \qquad E = 2\langle h\rangle + \langle J\rangle = 2\varepsilon - \langle J\rangle</span></p>
+</div>
+</section>
+<section id="example-taking-heliums-energy-apart" class="slide level2">
+<h2>Example: taking helium’s energy apart</h2>
 <div class="worked">
-<p>Helium, self-consistent: orbital energy <span class="math inline">\varepsilon = -24.97</span> eV, average repulsion between the two electrons <span class="math inline">\langle J\rangle = 27.92</span> eV. Is the energy of the atom <span class="math inline">2\varepsilon</span>?</p>
+<p>The loop gave <span class="math inline">\varepsilon = -24.97</span> eV and <span class="math inline">E = -77.86</span> eV for helium. How large is the repulsion between the two electrons, and how large is <span class="math inline">\langle h\rangle</span>?</p>
 </div>
 <div class="fragment">
 <div class="soln">
-<p>One electron: <span class="math inline">\langle h\rangle</span> (kinetic energy and attraction to the nucleus) plus the repulsion <span class="math inline">\langle J\rangle</span></p>
-<p><span class="math display">\varepsilon = \langle h\rangle + \langle J\rangle, \qquad E = 2\langle h\rangle + \langle J\rangle = 2\varepsilon - \langle J\rangle</span></p>
-<p><span class="math display">E = 2(-24.97) - 27.92 = -77.86\ \text{eV}, \qquad\text{not}\quad 2\varepsilon = -49.94\ \text{eV}</span></p>
+<p><span class="math display">\langle J\rangle = 2\varepsilon - E = 27.92\ \text{eV}, \qquad \langle h\rangle = \varepsilon - \langle J\rangle = -52.89\ \text{eV}</span></p>
+<p>In the orbital of He<span class="math inline">^+</span>: <span class="math inline">\langle h\rangle = -54.42</span> eV and <span class="math inline">\langle J\rangle = 34.0</span> eV</p>
 </div>
 <ul>
-<li>Each <span class="math inline">\varepsilon</span> contains the whole repulsion, so <span class="math inline">2\varepsilon</span> counts it <strong>twice</strong></li>
+<li>The orbital swells: each electron gives up 1.5 eV of <span class="math inline">\langle h\rangle</span>, and the repulsion falls by 6.1 eV</li>
+<li>Two electrons, <strong>one</strong> repulsion: <span class="math inline">2\varepsilon = -49.94</span> eV counts it twice</li>
 </ul>
 </div>
 </section>

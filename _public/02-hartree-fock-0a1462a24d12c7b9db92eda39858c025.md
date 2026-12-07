@@ -229,7 +229,7 @@ Fig. The loop at work on helium. Left: the radial distribution of the 1s orbital
 - **It settles in a handful of cycles.** The orbital swells once, because the first cloud pushes the electron outward, and then barely moves.
 - **The energy is $-77.86$ eV**, and the limit for a finer grid is $-77.87$ eV. This is below the $-77.49$ eV of the best single exponential in Lecture 6.1. That function could only change its size; here the orbital is free to take any shape, and by the variational theorem more freedom can only lower the energy.
 - **The orbital energy is $-24.97$ eV.** The energy needed to remove an electron from helium is 24.59 eV.
-- **The energy of the atom is not the sum of the orbital energies.** Each orbital energy contains the repulsion between the two electrons, so $2\varepsilon$ counts it twice: $E = 2\varepsilon - \langle J\rangle$ (Problem 3).
+- **The energy of the atom is not the sum of the orbital energies.** Each orbital energy contains the repulsion between the two electrons, so $2\varepsilon$ counts it twice: $E = 2\varepsilon - \langle J\rangle$, derived below.
 
 #### Try it: run the loop yourself
 
@@ -243,6 +243,52 @@ The widget runs the same loop one cycle at a time, for helium and for the two ot
 - **A larger nuclear charge settles faster.** In Li$^+$ the nucleus dominates and the other electron is a small correction; three or four cycles are enough.
 - **The hydride ion does not settle.** With one proton holding two electrons, the cloud of one electron nearly cancels the nucleus for the other. A tight cloud pushes the next orbital far out, a spread-out cloud lets the next one fall back in, and the loop jumps between the two forever.
 - **Mixing cures it.** The button "mix" builds the next field from half the old cloud and half the new one, instead of the new one alone. The loop then takes smaller steps and settles. Helium and Li$^+$ do not need it; it only slows them down. Programs do this, in more refined ways, for every molecule. Where the hydride ion settles, against the dotted line of a hydrogen atom and a free electron, is Problem 2.
+
+#### Two energies: the orbital and the atom
+
+The loop prints two energies, $\varepsilon$ and $E$. Both are averages, and each follows from an equation already on this page. Write $\hat{h} = -\frac{1}{2}\nabla^2 - 2/r$ for the part of the Hamiltonian that belongs to one electron: its kinetic energy and its attraction to the nucleus.
+
+1. **The orbital energy.** The mean-field equation reads $(\hat{h} + J)\phi = \varepsilon\,\phi$. Multiply it by $\phi$ from the left and integrate. The orbital is normalized, so the right side is $\varepsilon$:
+
+   $$
+   \varepsilon = \int\phi\,\hat{h}\,\phi\,d\tau + \int\phi\,J\,\phi\,d\tau = \langle h\rangle + \langle J\rangle
+   $$
+
+2. **The energy of the atom.** This is the average of the true Hamiltonian, $\hat{h}(1) + \hat{h}(2) + 1/r_{12}$, in the product $\Psi = \phi(1)\,\phi(2)$. Each $\hat{h}$ acts on one electron and the other orbital integrates to 1, so each gives $\langle h\rangle$:
+
+   $$
+   E = \langle h\rangle + \langle h\rangle + \iint\phi(1)^2\,\frac{1}{r_{12}}\,\phi(2)^2\,d\tau_1\,d\tau_2
+   $$
+
+3. **The last term is $\langle J\rangle$.** Do the integral over electron 2 first. It is the definition of $J(\vec{r}_1)$, and what is left averages $J$ over electron 1:
+
+   $$
+   \iint\phi(1)^2\,\frac{1}{r_{12}}\,\phi(2)^2\,d\tau_1\,d\tau_2 = \int\phi(1)^2\,J(\vec{r}_1)\,d\tau_1 = \langle J\rangle
+   $$
+
+:::{important} **Orbital energy and atom energy of helium**
+
+$$
+\varepsilon = \langle h\rangle + \langle J\rangle, \qquad E = 2\langle h\rangle + \langle J\rangle = 2\varepsilon - \langle J\rangle
+$$
+
+- $\langle h\rangle$: kinetic energy and attraction to the nucleus of one electron
+- $\langle J\rangle$: the average repulsion between the two electrons
+- There are two electrons but only **one** repulsion. Each $\varepsilon$ contains all of it, so $2\varepsilon$ counts it twice
+:::
+
+:::{note} **Example: taking helium's energy apart**
+The loop gave $\varepsilon = -24.97$ eV and $E = -77.86$ eV. How large is the repulsion, and how large is $\langle h\rangle$?
+
+**Solution.**
+
+$$
+\langle J\rangle = 2\varepsilon - E = 27.92\ \text{eV}, \qquad \langle h\rangle = \varepsilon - \langle J\rangle = -52.89\ \text{eV}
+$$
+
+- **The sum of the orbital energies is far off**: $2\varepsilon = -49.94$ eV against $E = -77.86$ eV.
+- **The orbital has swelled.** In the orbital of He$^+$ an electron has $\langle h\rangle = -54.42$ eV and the two repel by 34.0 eV, the first-order number of [Lecture 6.2](../ch06/02-perturbation-theory.md). Each electron gives up 1.5 eV of $\langle h\rangle$ and the repulsion falls by 6.1 eV.
+:::
 
 ### The Hartree-Fock equations
 
