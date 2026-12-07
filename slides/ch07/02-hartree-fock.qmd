@@ -62,26 +62,6 @@ $$\left[-\frac{1}{2}\nabla^2 - \frac{2}{r} + J(r)\right]\phi = \varepsilon\,\phi
 :::
 ::::
 
-## Example: the potential of a 1s cloud
-
-::: {.worked}
-The cloud of a 1s orbital $e^{-\zeta r}$ has the potential below. What does an electron of helium feel far from the nucleus, and close to it?
-
-$$J(r) = \frac{1}{r} - e^{-2\zeta r}\left(\frac{1}{r} + \zeta\right)$$
-:::
-
-:::: {.fragment}
-
-::: {.soln}
-**Far**: $e^{-2\zeta r} \to 0$, so $J \to 1/r$ and $-2/r + J \to -1/r$. A charge of 1
-
-**Close**: the two terms in $1/r$ cancel and $J \to \zeta$, so $-2/r + J \to -2/r + \zeta$. The full charge 2, raised by a constant
-:::
-
-- The two ends of the orange curve: screening, with no fitted number
-
-::::
-
 ## The self-consistent field
 
 ![](../../ch07/images/scf_loop.png){.nostretch width="84%" fig-align="center"}
@@ -101,23 +81,36 @@ $$J(r) = \frac{1}{r} - e^{-2\zeta r}\left(\frac{1}{r} + \zeta\right)$$
 </script>
 ```
 
-## Example: the energy is not the sum of the orbital energies
+## Two energies: the orbital and the atom
+
+1. **One electron.** Multiply $(\hat{h} + J)\,\phi = \varepsilon\,\phi$ by $\phi$ and integrate, with $\hat{h} = -\frac{1}{2}\nabla^2 - \frac{2}{r}$
+
+$$\varepsilon = \int\phi\,\hat{h}\,\phi\,d\tau + \int\phi\,J\,\phi\,d\tau = \langle h\rangle + \langle J\rangle$$
+
+2. **The atom.** Average $\hat{h}(1) + \hat{h}(2) + 1/r_{12}$ in $\phi(1)\,\phi(2)$; electron 2 integrates to $J$
+
+$$E = \langle h\rangle + \langle h\rangle + \int\phi(1)^2\,J(\vec{r}_1)\,d\tau_1 = 2\langle h\rangle + \langle J\rangle$$
+
+::: {.keyeq}
+$$\varepsilon = \langle h\rangle + \langle J\rangle, \qquad E = 2\langle h\rangle + \langle J\rangle = 2\varepsilon - \langle J\rangle$$
+:::
+
+## Example: taking helium's energy apart
 
 ::: {.worked}
-Helium, self-consistent: orbital energy $\varepsilon = -24.97$ eV, average repulsion between the two electrons $\langle J\rangle = 27.92$ eV. Is the energy of the atom $2\varepsilon$?
+The loop gave $\varepsilon = -24.97$ eV and $E = -77.86$ eV for helium. How large is the repulsion between the two electrons, and how large is $\langle h\rangle$?
 :::
 
 :::: {.fragment}
 
 ::: {.soln}
-One electron: $\langle h\rangle$ (kinetic energy and attraction to the nucleus) plus the repulsion $\langle J\rangle$
+$$\langle J\rangle = 2\varepsilon - E = 27.92\ \text{eV}, \qquad \langle h\rangle = \varepsilon - \langle J\rangle = -52.89\ \text{eV}$$
 
-$$\varepsilon = \langle h\rangle + \langle J\rangle, \qquad E = 2\langle h\rangle + \langle J\rangle = 2\varepsilon - \langle J\rangle$$
-
-$$E = 2(-24.97) - 27.92 = -77.86\ \text{eV}, \qquad\text{not}\quad 2\varepsilon = -49.94\ \text{eV}$$
+In the orbital of He$^+$: $\langle h\rangle = -54.42$ eV and $\langle J\rangle = 34.0$ eV
 :::
 
-- Each $\varepsilon$ contains the whole repulsion, so $2\varepsilon$ counts it **twice**
+- The orbital swells: each electron gives up 1.5 eV of $\langle h\rangle$, and the repulsion falls by 6.1 eV
+- Two electrons, **one** repulsion: $2\varepsilon = -49.94$ eV counts it twice
 
 ::::
 
