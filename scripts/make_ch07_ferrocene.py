@@ -1,4 +1,4 @@
-"""Ferrocene by extended Hückel theory, for the last figure of Lecture 7.4.
+"""Ferrocene by extended Hückel theory, for the ferrocene figure of Lecture 7.3.
 
 The method is that of demos/16-demo-extended-huckel.md with iron added: one Slater orbital for each valence orbital
 (H 1s; C 2s, 2p; Fe 4s, 4p and a 3d orbital that is a sum of two Slater functions), atomic levels H_ii, and

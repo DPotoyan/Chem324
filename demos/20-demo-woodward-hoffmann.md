@@ -371,7 +371,7 @@ The black dots are the two end carbons, seen from the open side of the molecule.
 - **Turn them opposite ways** (top right) and lobes of opposite sign face each other, with a node between the carbons. The orbital is antibonding where the bond should form, and it goes up.
 - **Hexatriene**: its highest filled orbital, $\psi_3$, has two nodes, so the end lobes have the **same** sign. The same reasoning now favors turning opposite ways.
 
-This is the shortcut chemists use: look at the two ends of the highest filled orbital. With Hückel's formula for a chain of $N$ carbons (Lecture 7.4), orbital $\psi_k$ has $k - 1$ nodes, and the ends have the same sign when $k$ is odd.
+This is the shortcut chemists use: look at the two ends of the highest filled orbital. With Hückel's formula for a chain of $N$ carbons (Lecture 7.3), orbital $\psi_k$ has $k - 1$ nodes, and the ends have the same sign when $k$ is odd.
 
 ## Experiment 6: with light
 
@@ -415,7 +415,7 @@ All four cases in one table:
 ## Your turn
 
 1. **Two electrons fewer.** Take two electrons out of butadiene: `configurations(E, S, pairs - 1)` for both paths. Which closure keeps its configuration now? Two $\pi$ electrons are the case $4n + 2$ with $n = 0$: does the table hold?
-2. **Eight electrons.** Without building octatetraene, predict how it closes on heating. Write the Hückel matrix of a chain of eight carbons (ones next to the diagonal, Lecture 7.4), find the highest filled orbital with `np.linalg.eigh`, and look at the signs of its two end coefficients.
+2. **Eight electrons.** Without building octatetraene, predict how it closes on heating. Write the Hückel matrix of a chain of eight carbons (ones next to the diagonal, Lecture 7.3), find the highest filled orbital with `np.linalg.eigh`, and look at the signs of its two end coefficients.
 3. **Does the constant matter?** Hoffmann's $K = 1.75$ is a choice. Change the default in `eht` to 1.5 and to 2.0 and redraw the two diagrams of Experiment 2. What changes, and what cannot change?
 4. **Where the substituents go.** Print the positions of the two orange hydrogens (atoms 4 and 9 of `butadiene(1.0, mode)`) for both paths. On which faces of the ring do they end? Run the film backwards: which hexadiene, (E,E) or (E,Z), does *cis*-3,4-dimethylcyclobutene give on heating?
 5. **A modern check for six electrons.** Compute `casscf(hexatriene(0.55, mode), electrons=6, orbitals=6, basis="sto-3g")` for both paths. Does the many-electron calculation agree that the preference is reversed?

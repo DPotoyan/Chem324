@@ -52,8 +52,7 @@ One reveal.js deck per lecture, distilled from the corresponding lecture page. P
 
 - <a href="https://dpotoyan.github.io/Chem324/slides/ch07/01-multi-electron-atoms.html">Many-Electron Atoms</a>
 - <a href="https://dpotoyan.github.io/Chem324/slides/ch07/02-hartree-fock.html">The Hartree-Fock Method</a>
-- <a href="https://dpotoyan.github.io/Chem324/slides/ch07/03-chemical-bond.html">The Chemical Bond</a>
-- <a href="https://dpotoyan.github.io/Chem324/slides/ch07/04-molecular-orbitals.html">Molecular Orbitals</a>
+- <a href="https://dpotoyan.github.io/Chem324/slides/ch07/03-chemical-bond.html">Bonding and Molecular Orbitals</a>
 
 ## Appendix A: Mathematical Background
 

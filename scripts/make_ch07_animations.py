@@ -18,7 +18,7 @@ lambda, or fill an array in place) and `update` must not return artists (use bli
 
 Lecture 7.1 (page ch07/01, deck slides/ch07/01) uses the figures in the "lecture 7.1" section; Lecture 7.2
 (page ch07/02, deck slides/ch07/02) those in "lecture 7.2"; Lecture 7.3 (page ch07/03-chemical-bond, deck 03)
-those in "lecture 7.3".
+those in "lecture 7.3", "lecture 7.4" (the two lectures were merged into 7.3 on 2026-12-09) and the last section.
 Colours, kept the same in every figure of the chapter: a plain product (not symmetrized) GRAY; a space part that is
 symmetric under exchange, and the singlet that goes with it, PURPLE; a space part that is antisymmetric, and the
 triplet, ORANGE. Orbitals by angular momentum as in chapter 5: s TEAL, p PURPLE, d ORANGE; a closed inner shell GRAY.
@@ -73,7 +73,7 @@ def many_electron_roadmap():
     box(x3, ys[1], 2.9, 1.0, ["Pauli principle", "antisymmetric: two per orbital"], PURPLE)
     box(x3, ys[2], 2.9, 1.0, ["average field", "each electron sees a cloud"], ORANGE)
     box(x4, 3.0, 2.5, 1.15, ["atoms", "shells, the periodic table", "Lectures 7.1 and 7.2"], "k")
-    box(x4, 1.1, 2.5, 1.15, ["molecules", "bonds, molecular orbitals", "Lectures 7.3 and 7.4"], "k")
+    box(x4, 1.1, 2.5, 1.15, ["molecules", "bonds, molecular orbitals", "Lecture 7.3"], "k")
     arrow((x1 + 0.85, ym), (x2 - 0.95, ym))
     for y, col in zip(ys, (TEAL, PURPLE, ORANGE)):
         arrow((x2 + 0.95, ym + 0.3 * np.sign(y - ym)), (x3 - 1.45, y), col)
@@ -1437,6 +1437,289 @@ def ferrocene_mo():
     fig.savefig(f"{OUT}/ferrocene_mo.png", dpi=200)
     print("wrote", f"{OUT}/ferrocene_mo.png")
     return fig, None
+
+
+# ============================================================ lecture 7.3, merged 2026-12-09: Gaussians, conjugated molecules, a reaction
+# Conjugated molecules come from Hartree-Fock in the 6-31G basis (scripts/make_ch07_pi_data.py writes
+# ch07/data/pi_orbitals.json); positive lobes TEAL, negative ORANGE, filled levels TEAL, empty ORANGE.
+# The reaction H + H2 runs on the London-Eyring-Polanyi-Sato surface of demo 19 (Sato constant 0.13: saddle at
+# r1 = r2 = 1.762 a0, 0.442 eV above H + H2), atoms on a line; a collision that turns back PURPLE, one that reacts ORANGE.
+
+# ------------------------------------------------------------ atomic orbitals for the idea, Gaussians for the numbers: a 1s orbital from three Gaussians, and the bonding orbital of H2 from Hartree-Fock (still)
+@register
+def gaussian_orbital():
+    from pyscf import gto, scf
+    plt.rcParams.update({"axes.spines.top": False, "axes.spines.right": False})
+    fig, (ax, bx) = plt.subplots(1, 2, figsize=(9.2, 4.0), gridspec_kw={"wspace": 0.2})
+    # left: a hydrogen 1s orbital and the three Gaussians of the STO-3G basis that stand in for it
+    r = np.linspace(0, 4.5, 451)
+    expo, coef = np.array([2.227660584, 0.405771156, 0.109818]), np.array([0.15432897, 0.53532814, 0.44463454])
+    parts = [c * (2 * a / np.pi)**0.75 * np.exp(-a * r**2) for a, c in zip(expo, coef)]
+    for g in parts:
+        ax.plot(r, g, color=GRAY, lw=1.3, ls=(0, (5, 3)))
+    ax.plot(r, np.exp(-r) / np.sqrt(np.pi), color="k", lw=2.4)
+    ax.plot(r, sum(parts), color=TEAL, lw=2.4)
+    ax.text(0.14, 0.53, "1s orbital, $e^{-r}$", fontsize=13, ha="left", va="center")
+    ax.text(0.62, 0.36, "sum of three Gaussians", fontsize=13, color=TEAL, ha="left", va="center")
+    ax.text(2.2, 0.135, "each Gaussian, $e^{-a r^2}$", fontsize=13, color=GRAY, ha="left", va="center")
+    ax.set_xlim(0, 4.5); ax.set_ylim(0, 0.6); ax.set_yticks([]); ax.tick_params(labelsize=12)
+    ax.set_xlabel("distance from the nucleus $r$ ($a_0$)", fontsize=13); ax.set_ylabel(r"$\psi$", fontsize=14)
+    # right: the bonding orbital of H2 along the bond, from two 1s orbitals and from Hartree-Fock with many Gaussians
+    R = 1.4
+    z = np.linspace(-3.6, 3.6, 721)
+    S = np.exp(-R) * (1 + R + R**2 / 3)
+    lcao = (np.exp(-np.abs(z + R / 2)) + np.exp(-np.abs(z - R / 2))) / np.sqrt(np.pi) / np.sqrt(2 * (1 + S))
+    mol = gto.M(atom=f"H 0 0 {-R / 2}; H 0 0 {R / 2}", unit="bohr", basis="cc-pvtz", verbose=0)
+    mf = scf.RHF(mol).run()
+    sigma = mol.eval_gto("GTOval", np.column_stack([0 * z, 0 * z, z])) @ mf.mo_coeff[:, 0]
+    sigma *= np.sign(sigma[len(z) // 2])
+    bx.plot(z, lcao, color=GRAY, lw=2.0, ls=(0, (5, 3)))
+    bx.plot(z, sigma, color=TEAL, lw=2.6)
+    for zz in (-R / 2, R / 2):
+        bx.plot(zz, 0, "o", color="k", ms=5, clip_on=False)
+    bx.text(-3.5, 0.30, "$1s_A + 1s_B$", fontsize=13, color=GRAY, ha="left", va="center")
+    bx.text(-3.5, 0.42, f"Hartree-Fock,\n{mol.npgto_nr()} Gaussians", fontsize=13, color=TEAL, ha="left", va="center", linespacing=1.15)
+    bx.set_xlim(-3.6, 3.6); bx.set_ylim(0, 1.06 * sigma.max()); bx.set_yticks([]); bx.tick_params(labelsize=13)
+    bx.set_xticks([-R / 2, R / 2]); bx.set_xticklabels(["A", "B"])
+    bx.set_ylabel(r"$\sigma$ of H$_2$", fontsize=14)
+    fig.subplots_adjust(left=0.05, right=0.985, top=0.97, bottom=0.15)
+    fig.savefig(f"{OUT}/gaussian_orbital.png", dpi=200)
+    print("wrote", f"{OUT}/gaussian_orbital.png")
+    return fig, None
+
+
+# ------------------------------------------------------------ the four pi orbitals of butadiene from Hartree-Fock: levels in eV and each orbital seen from above (still)
+@register
+def pi_butadiene():
+    import os, json
+    from matplotlib.colors import LinearSegmentedColormap
+    DATA = "data" if os.path.isdir("data") else "ch07/data"
+    M = json.load(open(f"{DATA}/pi_orbitals.json"))["butadiene"]
+    lobes = LinearSegmentedColormap.from_list("lobes", [ORANGE, "white", TEAL])
+    C, gx, gy = np.array(M["carbons"]), np.array(M["gx"]), np.array(M["gy"])
+    fig = plt.figure(figsize=(7.6, 5.0))
+    ax = fig.add_axes([0, 0, 1, 1]); ax.axis("off"); ax.set_xlim(0, 1); ax.set_ylim(0, 1)
+    for k, lev in enumerate(M["levels"]):
+        y0 = 0.035 + 0.243 * k
+        yc = y0 + 0.105
+        col = TEAL if lev["filled"] else ORANGE
+        ax.hlines(yc, 0.27, 0.43, color=col, lw=3.4)
+        ax.text(0.245, yc, f"{lev['E']:+.1f} eV".replace("-", "−"), ha="right", va="center", fontsize=14, color=col)
+        if lev["filled"]:
+            for dx, up in ((-0.02, True), (0.02, False)):
+                ax.annotate("", xy=(0.35 + dx, yc + (0.055 if up else -0.055)), xytext=(0.35 + dx, yc - (0.055 if up else -0.055)),
+                            arrowprops=dict(arrowstyle="-|>", color="k", lw=1.6, mutation_scale=13, shrinkA=0, shrinkB=0))
+        am = fig.add_axes([0.50, y0, 0.33, 0.21])
+        v = np.array(lev["map"])
+        am.contourf(gx, gy, np.clip(v / np.abs(v).max(), -1, 1), levels=np.linspace(-1, 1, 14), cmap=lobes)
+        am.plot(C[:, 0], C[:, 1], "-o", color="k", lw=1.5, ms=4)
+        am.set_aspect("equal"); am.axis("off")
+        ax.text(0.855, yc, f"{k} node" + ("" if k == 1 else "s"), ha="left", va="center", fontsize=13.5, color=GRAY)
+    fig.savefig(f"{OUT}/pi_butadiene.png", dpi=200)
+    print("wrote", f"{OUT}/pi_butadiene.png")
+    return fig, None
+
+
+# ------------------------------------------------------------ the six pi orbitals of benzene from Hartree-Fock: levels in eV, degenerate pairs side by side (still)
+@register
+def pi_benzene():
+    import os, json
+    from matplotlib.colors import LinearSegmentedColormap
+    DATA = "data" if os.path.isdir("data") else "ch07/data"
+    M = json.load(open(f"{DATA}/pi_orbitals.json"))["benzene"]
+    lobes = LinearSegmentedColormap.from_list("lobes", [ORANGE, "white", TEAL])
+    C, gx, gy = np.array(M["carbons"]), np.array(M["gx"]), np.array(M["gy"])
+    ring = np.vstack([C, C[:1]])
+    fig = plt.figure(figsize=(7.2, 5.6))
+    ax = fig.add_axes([0, 0, 1, 1]); ax.axis("off"); ax.set_xlim(0, 1); ax.set_ylim(0, 1)
+    rows = [(0, (0,)), (1, (1, 2)), (2, (3, 4)), (3, (5,))]         # row, the orbitals drawn in it
+    w, h = 0.168, 0.216                                             # a square map, in figure fractions
+    for row, ks in rows:
+        y0 = 0.025 + 0.245 * row
+        yc = y0 + h / 2
+        lev = M["levels"][ks[0]]
+        col = TEAL if lev["filled"] else ORANGE
+        ax.text(0.20, yc, f"{lev['E']:+.1f} eV".replace("-", "−"), ha="right", va="center", fontsize=14, color=col)
+        for n, k in enumerate(ks):
+            off = (n - (len(ks) - 1) / 2)
+            xl = 0.33 + 0.115 * off
+            ax.hlines(yc, xl - 0.045, xl + 0.045, color=col, lw=3.4)
+            if lev["filled"]:
+                for dx, up in ((-0.014, True), (0.014, False)):
+                    ax.annotate("", xy=(xl + dx, yc + (0.05 if up else -0.05)), xytext=(xl + dx, yc - (0.05 if up else -0.05)),
+                                arrowprops=dict(arrowstyle="-|>", color="k", lw=1.6, mutation_scale=13, shrinkA=0, shrinkB=0))
+            am = fig.add_axes([0.70 + 0.19 * off - w / 2, y0, w, h])
+            v = np.array(M["levels"][k]["map"])
+            am.contourf(gx, gy, np.clip(v / np.abs(v).max(), -1, 1), levels=np.linspace(-1, 1, 14), cmap=lobes)
+            am.plot(ring[:, 0], ring[:, 1], "-o", color="k", lw=1.5, ms=3.5)
+            am.set_aspect("equal"); am.axis("off")
+    fig.savefig(f"{OUT}/pi_benzene.png", dpi=200)
+    print("wrote", f"{OUT}/pi_benzene.png")
+    return fig, None
+
+
+# ------------------------------------------------------------ Huckel's two-number model against Hartree-Fock: every pi orbital energy of four molecules against its Huckel level (still)
+@register
+def huckel_trend():
+    import os, json
+    plt.rcParams.update({"axes.spines.top": False, "axes.spines.right": False})
+    DATA = "data" if os.path.isdir("data") else "ch07/data"
+    M = json.load(open(f"{DATA}/pi_orbitals.json"))
+    marks = {"ethylene": "o", "butadiene": "s", "hexatriene": "^", "benzene": "D"}
+    fig, ax = plt.subplots(figsize=(7.0, 4.6))
+    for filled, col in ((True, TEAL), (False, ORANGE)):
+        x = np.array([l["x"] for m in M.values() for l in m["levels"] if l["filled"] == filled])
+        E = np.array([l["E"] for m in M.values() for l in m["levels"] if l["filled"] == filled])
+        slope, intercept = np.polyfit(x, E, 1)
+        xs = np.array([x.min() - 0.15, x.max() + 0.15])
+        ax.plot(xs, intercept + slope * xs, color=col, lw=1.6, ls=(0, (5, 3)), zorder=1)
+        for name, mk in marks.items():
+            pts = [(l["x"], l["E"]) for l in M[name]["levels"] if l["filled"] == filled]
+            ax.plot([p[0] for p in pts], [p[1] for p in pts], mk, color=col, ms=8.5, mec="white", mew=0.8, zorder=3,
+                    label=name if filled else None)
+    ax.text(1.25, -6.6, "filled", fontsize=13.5, color=TEAL, ha="center")
+    ax.text(-1.25, 9.6, "empty", fontsize=13.5, color=ORANGE, ha="center")
+    leg = ax.legend(fontsize=12.5, frameon=False, loc="upper left", handletextpad=0.3, borderaxespad=0.2)
+    for hd in leg.legend_handles:
+        hd.set_color(GRAY)
+    ax.set_xlim(2.3, -2.3); ax.set_ylim(-15.5, 12)
+    ax.set_xticks([2, 1, 0, -1, -2])
+    ax.set_xticklabels([r"$\alpha + 2\beta$", r"$\alpha + \beta$", r"$\alpha$", r"$\alpha - \beta$", r"$\alpha - 2\beta$"])
+    ax.tick_params(labelsize=12.5)
+    ax.set_xlabel("level in Hückel's model", fontsize=13.5); ax.set_ylabel("Hartree-Fock orbital energy (eV)", fontsize=13.5)
+    fig.subplots_adjust(left=0.12, right=0.98, top=0.97, bottom=0.14)
+    fig.savefig(f"{OUT}/huckel_trend.png", dpi=200)
+    print("wrote", f"{OUT}/huckel_trend.png")
+    return fig, None
+
+
+# ------------------------------------------------------------ H + H2 on a line: the potential energy surface with its valley floor and saddle, and the energy along the floor (still)
+@register
+def h3_surface():
+    plt.rcParams.update({"axes.spines.top": False, "axes.spines.right": False})
+    EV, A0 = 27.2114, 0.529177
+    D, re, be, kS = 4.747 / EV, 0.7414 / A0, 1.942 * A0, 0.13       # Morse curve of H2 (hartree, bohr) and Sato's constant
+    bound = lambda r: D * (np.exp(-2 * be * (r - re)) - 2 * np.exp(-be * (r - re)))
+    unbound = lambda r: D / 2 * (np.exp(-2 * be * (r - re)) + 2 * np.exp(-be * (r - re)))
+    Q = lambda r: (bound(r) + (1 - kS) / (1 + kS) * unbound(r)) / 2  # Coulomb and exchange parts of one pair
+    X = lambda r: (bound(r) - (1 - kS) / (1 + kS) * unbound(r)) / 2
+    V = lambda r1, r2: (Q(r1) + Q(r2) + Q(r1 + r2) - np.sqrt(((X(r1) - X(r2))**2 + (X(r2) - X(r1 + r2))**2
+                                                              + (X(r1 + r2) - X(r1))**2) / 2) + D) * EV   # London's formula; eV above H + H2
+    r = np.linspace(0.85, 5.2, 300)
+    R1, R2 = np.meshgrid(r, r)
+    diff = np.linspace(-3.4, 3.4, 273)                              # the valley floor: for each r1 - r2 the lowest point
+    tot = np.linspace(2.0, 5.0, 601)[:, None] + np.abs(diff)[None, :]
+    f1, f2 = (tot + diff) / 2, (tot - diff) / 2
+    best = np.argmin(V(f1, f2), axis=0)
+    f1, f2 = f1[best, np.arange(len(diff))], f2[best, np.arange(len(diff))]
+    prof = V(f1, f2)
+    mid = len(diff) // 2
+    fig = plt.figure(figsize=(9.4, 4.4))
+    ax = fig.add_axes([0.065, 0.14, 0.40, 0.83])
+    ax.contourf(R1, R2, np.minimum(V(R1, R2), 3.0), levels=np.linspace(-0.01, 3.0, 13), cmap="Greys", alpha=0.55)
+    ax.contour(R1, R2, V(R1, R2), levels=np.arange(0.25, 3.01, 0.25), colors=GRAY, linewidths=0.6)
+    ax.plot(f1, f2, color=TEAL, lw=2.6)
+    for tip, tail in ((-50, -36), (36, 50)):                         # the direction of the reaction: in along r1, out along r2
+        ax.annotate("", xy=(f1[tip], f2[tip]), xytext=(f1[tail], f2[tail]), arrowprops=dict(arrowstyle="-|>", color=TEAL, lw=2.6, mutation_scale=20))
+    ax.plot(f1[mid], f2[mid], "X", color=CARDINAL, ms=12, mec="white", mew=1, zorder=5)
+    ax.text(4.4, 1.75, "H + H$_2$", fontsize=13.5, ha="center", va="bottom")
+    ax.text(1.95, 4.75, "H$_2$ + H", fontsize=13.5, ha="left", va="center")
+    ax.text(f1[mid] + 0.2, f2[mid] + 0.2, "saddle", fontsize=13.5, color=CARDINAL, ha="left", va="bottom")
+    ax.set_xlim(0.85, 5.2); ax.set_ylim(0.85, 5.2); ax.set_aspect("equal"); ax.tick_params(labelsize=12)
+    ax.set_xlabel("$r_1$: A to B ($a_0$)", fontsize=13.5); ax.set_ylabel("$r_2$: B to C ($a_0$)", fontsize=13.5)
+    bx = fig.add_axes([0.575, 0.14, 0.41, 0.60])
+    s = np.concatenate([[0], np.cumsum(np.hypot(np.diff(f1), np.diff(f2)))]); s -= s[mid]   # distance along the floor
+    bx.plot(-s, prof, color=TEAL, lw=2.8)
+    bx.plot(0, prof[mid], "X", color=CARDINAL, ms=12, mec="white", mew=1, zorder=5, clip_on=False)
+    bx.annotate("", xy=(1.5, prof[mid]), xytext=(1.5, 0), arrowprops=dict(arrowstyle="<|-|>", color=CARDINAL, lw=1.5, mutation_scale=13, shrinkA=0, shrinkB=0))
+    bx.hlines(prof[mid], 0, 1.7, color=CARDINAL, lw=0.8, ls=":")
+    bx.text(1.62, prof[mid] / 2, f"{prof[mid]:.2f} eV", fontsize=13.5, color=CARDINAL, ha="left", va="center")
+    bx.set_xlim(-3.3, 3.3); bx.set_ylim(-0.03, 0.56); bx.set_xticks([]); bx.tick_params(labelsize=12)
+    bx.set_xlabel("along the valley floor", fontsize=13.5); bx.set_ylabel("energy (eV)", fontsize=13.5)
+    cx = fig.add_axes([0.575, 0.76, 0.41, 0.21]); cx.axis("off"); cx.set_xlim(-3.3, 3.3); cx.set_ylim(-1, 1); cx.set_aspect("equal")
+    for x0, gaps in ((-2.25, (1.05, 0.42)), (0.0, (0.55, 0.55)), (2.25, (0.42, 1.05))):   # reactants, saddle, products
+        xs = np.array([-gaps[0], 0, gaps[1]]) + x0 + (gaps[0] - gaps[1]) / 2
+        for xa, xb, g in ((xs[0], xs[1], gaps[0]), (xs[1], xs[2], gaps[1])):
+            if g < 0.6:
+                cx.plot([xa, xb], [0, 0], color="k", lw=2.4 if g < 0.5 else 1.4, ls="-" if g < 0.5 else (0, (2, 1.5)), zorder=1)
+        for xa, lab, col in zip(xs, "ABC", ("#343a40", TEAL, TEAL)):
+            cx.plot(xa, 0, "o", color=col, ms=17, zorder=2)
+            cx.text(xa, 0, lab, color="white", fontsize=10.5, fontweight="bold", ha="center", va="center", zorder=3)
+    fig.savefig(f"{OUT}/h3_surface.png", dpi=200)
+    print("wrote", f"{OUT}/h3_surface.png")
+    return fig, None
+
+
+# ------------------------------------------------------------ H + H2, two collisions on the same surface: at 0.20 eV the atom turns back, at 0.50 eV it takes a partner (animation)
+@register
+def h3_reaction():
+    EV, A0, FS = 27.2114, 0.529177, 0.0241888
+    D, re, be, kS = 4.747 / EV, 0.7414 / A0, 1.942 * A0, 0.13
+    bound = lambda r: D * (np.exp(-2 * be * (r - re)) - 2 * np.exp(-be * (r - re)))
+    unbound = lambda r: D / 2 * (np.exp(-2 * be * (r - re)) + 2 * np.exp(-be * (r - re)))
+    Q = lambda r: (bound(r) + (1 - kS) / (1 + kS) * unbound(r)) / 2
+    X = lambda r: (bound(r) - (1 - kS) / (1 + kS) * unbound(r)) / 2
+    V = lambda r1, r2: (Q(r1) + Q(r2) + Q(r1 + r2) - np.sqrt(((X(r1) - X(r2))**2 + (X(r2) - X(r1 + r2))**2
+                                                              + (X(r1 + r2) - X(r1))**2) / 2))            # hartree
+    m = 1.00783 * 1822.888                                          # mass of H in electron masses
+    w, wx = be * np.sqrt(4 * D / m), be**2 / m                      # Morse vibration of H2 (reduced mass m/2)
+    E_vib = w / 2 - wx / 4                                          # zero-point energy
+    dt, nsteps, hh = 4.0, 620, 1e-4
+    paths = {}
+    for E_coll in (0.20, 0.50):                                     # collision energy in eV
+        v_rel, u = np.sqrt(3 * E_coll / EV / m), np.sqrt(4 * E_vib / m)
+        x = np.array([-6.0, 0.0, re])                               # A far to the left, BC at its bond length
+        v = np.array([2 * v_rel / 3, -v_rel / 3 - u / 2, -v_rel / 3 + u / 2])
+        path = np.zeros((nsteps, 3))
+        for step in range(nsteps):                                  # velocity Verlet with slopes of the surface
+            for half in (0, 1):
+                r1, r2 = x[1] - x[0], x[2] - x[1]
+                g1 = (V(r1 + hh, r2) - V(r1 - hh, r2)) / (2 * hh)
+                g2 = (V(r1, r2 + hh) - V(r1, r2 - hh)) / (2 * hh)
+                v += 0.5 * dt * np.array([g1, g2 - g1, -g2]) / m
+                if half == 0:
+                    x = x + dt * v
+            path[step] = x - x.mean()
+        paths[E_coll] = path
+    r = np.linspace(0.85, 6.3, 260)
+    R1, R2 = np.meshgrid(r, r)
+    Z = (V(R1, R2) + D) * EV
+    fig = plt.figure(figsize=(8.6, 3.9))
+    ax = fig.add_axes([0.075, 0.155, 0.37, 0.82])
+    ax.contourf(R1, R2, np.minimum(Z, 3.0), levels=np.linspace(-0.01, 3.0, 13), cmap="Greys", alpha=0.55)
+    ax.contour(R1, R2, Z, levels=np.arange(0.25, 3.01, 0.25), colors=GRAY, linewidths=0.5)
+    ax.plot(1.7624, 1.7624, "X", color=CARDINAL, ms=10, mec="white", mew=1, zorder=5)
+    ax.set_xlim(0.85, 6.3); ax.set_ylim(0.85, 6.3); ax.set_aspect("equal"); ax.tick_params(labelsize=11.5)
+    ax.set_xlabel("$r_1$: A to B ($a_0$)", fontsize=13); ax.set_ylabel("$r_2$: B to C ($a_0$)", fontsize=13)
+    bx = fig.add_axes([0.50, 0.02, 0.49, 0.96]); bx.axis("off"); bx.set_xlim(-7.0, 7.0); bx.set_ylim(-2.9, 2.9)
+    clock = bx.text(0, -2.5, "", ha="center", va="center", fontsize=13, color=GRAY)
+    art = {}
+    for E_coll, col, y in ((0.20, PURPLE, 1.2), (0.50, ORANGE, -0.9)):
+        bx.text(-6.9, y + 0.9, f"{E_coll:.2f} eV", fontsize=14, color=col, ha="left", va="center")
+        trace, = ax.plot([], [], color=col, lw=2.0, zorder=3)
+        dot, = ax.plot([], [], "o", color=col, ms=7, mec="white", mew=0.8, zorder=4)
+        bonds = [bx.plot([], [], color="k", lw=3, zorder=1)[0] for _ in range(2)]
+        balls = [bx.plot([], [], "o", color=c, ms=21, zorder=2)[0] for c in ("#343a40", TEAL, TEAL)]
+        names = [bx.text(0, y, s, color="white", fontsize=11.5, fontweight="bold", ha="center", va="center", zorder=3) for s in "ABC"]
+        art[E_coll] = (trace, dot, bonds, balls, names, y)
+    frames = np.linspace(0, nsteps - 1, 40).astype(int)
+
+    def update(i):
+        k = frames[i]
+        for E_coll, (trace, dot, bonds, balls, names, y) in art.items():
+            p = paths[E_coll]
+            trace.set_data(p[:k + 1, 1] - p[:k + 1, 0], p[:k + 1, 2] - p[:k + 1, 1])
+            dot.set_data([p[k, 1] - p[k, 0]], [p[k, 2] - p[k, 1]])
+            for j in range(3):
+                balls[j].set_data([p[k, j]], [y]); names[j].set_x(p[k, j])
+            for j in range(2):                                      # a bond is drawn while two atoms are within 2.1 bohr
+                near = p[k, j + 1] - p[k, j] < 2.1
+                bonds[j].set_data([p[k, j], p[k, j + 1]] if near else [], [y, y] if near else [])
+        clock.set_text(f"{k * dt * FS:.0f} fs")
+
+    ani = FuncAnimation(fig, update, frames=len(frames), interval=110, blit=False)
+    return fig, ani
+h3_reaction.fps = 9
 
 
 if __name__ == "__main__":

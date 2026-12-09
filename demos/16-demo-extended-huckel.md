@@ -29,7 +29,7 @@ TEAL, CARDINAL, GRAY, PURPLE, ORANGE = "#107895", "#C8102E", "#6c757d", "#6a3d9a
 
 :::{note} **What this lab does**
 
-- Hückel theory ([Lecture 7.4](../ch07/04-molecular-orbitals.md)) describes the $\pi$ electrons of a flat molecule with two numbers, $\alpha$ and $\beta$, and knows nothing of its shape. In 1963 Roald Hoffmann extended it to **every valence electron of any molecule in any geometry** [@hoffmann1963].
+- Hückel theory ([Lecture 7.3](../ch07/03-chemical-bond.md)) describes the $\pi$ electrons of a flat molecule with two numbers, $\alpha$ and $\beta$, and knows nothing of its shape. In 1963 Roald Hoffmann extended it to **every valence electron of any molecule in any geometry** [@hoffmann1963].
 - The method is one matrix equation, $\mathbf{H}\mathbf{c} = E\,\mathbf{S}\mathbf{c}$, solved once. Here it is written from scratch in fifteen lines of numpy. [PySCF](https://pyscf.org/) supplies only the overlap integrals.
 - **Experiment 1**: methane. Four equal bonds, two ionization energies.
 - **Experiment 2**: ethane. Why one end does not turn freely against the other.
@@ -305,7 +305,7 @@ for R in (0.2, 0.4, 0.74, 1.0, 1.5, 2.5):
 - **What is missing**: the repulsion between the two nuclei, and between the two electrons. The total energy is only a sum of orbital energies.
 - **What survives**: comparisons at fixed bond lengths, where the missing terms nearly cancel. Angles of rotation, the order and shape of orbitals, which geometry of two is lower. The bond angle of water is a borderline case, and the method gets it only roughly.
 
-| | Hückel (Lecture 7.4) | extended Hückel | Hartree-Fock (Lecture 7.2) |
+| | Hückel (Lecture 7.3) | extended Hückel | Hartree-Fock (Lecture 7.2) |
 |---|---|---|---|
 | electrons | $\pi$ only | all valence | all |
 | diagonal of $\mathbf{H}$ | $\alpha$ | minus an ionization energy | computed |

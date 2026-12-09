@@ -47,18 +47,18 @@ $$\underbrace{\frac{1}{r_{12}}}_{\text{where electron 2 is at this instant}} \qu
 
 ## One electron in the cloud of the other
 
-:::: {.columns}
-::: {.column width="52%"}
-![](../../ch07/images/mean_field_helium.png){width="100%"}
-:::
-::: {.column width="48%"}
 ::: {.keyeq}
-$$\left[-\frac{1}{2}\nabla^2 - \frac{2}{r} + J(r)\right]\phi = \varepsilon\,\phi$$
+$$\Big[\,\underbrace{-\frac{1}{2}\nabla^2 - \frac{2}{r}}_{\hat{h}:\ \text{electron and nucleus}} \;+\; \underbrace{J(r)}_{\text{average repulsion}}\Big]\,\phi \;=\; \underbrace{\varepsilon}_{\text{orbital energy}}\,\phi$$
 :::
 
-- Near the nucleus the electron sees a charge of 2, far away a charge of 1
+:::: {.columns}
+::: {.column width="40%"}
+![](../../ch07/images/mean_field_helium.png){width="92%"}
+:::
+::: {.column width="60%"}
+- $\hat{h}$: kinetic energy and attraction to the nucleus
 - $J(r)$ is built from $\phi$, the function we are solving for
-- $\varepsilon$: the **orbital energy**, the $E_a$ of 7.1 with the average repulsion now in it
+- $\varepsilon$: the energy of **one electron**, not of the atom
 :::
 ::::
 
@@ -83,17 +83,25 @@ $$\left[-\frac{1}{2}\nabla^2 - \frac{2}{r} + J(r)\right]\phi = \varepsilon\,\phi
 
 ## Two energies: the orbital and the atom
 
-1. **One electron.** Multiply $(\hat{h} + J)\,\phi = \varepsilon\,\phi$ by $\phi$ and integrate, with $\hat{h} = -\frac{1}{2}\nabla^2 - \frac{2}{r}$
+1. **Orbital energy $\varepsilon$, one electron.** Multiply $(\hat{h} + J)\,\phi = \varepsilon\,\phi$ by $\phi$ and integrate
 
 $$\varepsilon = \int\phi\,\hat{h}\,\phi\,d\tau + \int\phi\,J\,\phi\,d\tau = \langle h\rangle + \langle J\rangle$$
 
-2. **The atom.** Average $\hat{h}(1) + \hat{h}(2) + 1/r_{12}$ in $\phi(1)\,\phi(2)$; electron 2 integrates to $J$
+:::: {.fragment}
+
+2. **Total energy $E$, the atom.** Average $\hat{h}(1) + \hat{h}(2) + 1/r_{12}$ in $\phi(1)\,\phi(2)$
 
 $$E = \langle h\rangle + \langle h\rangle + \int\phi(1)^2\,J(\vec{r}_1)\,d\tau_1 = 2\langle h\rangle + \langle J\rangle$$
+
+::::
+
+:::: {.fragment}
 
 ::: {.keyeq}
 $$\varepsilon = \langle h\rangle + \langle J\rangle, \qquad E = 2\langle h\rangle + \langle J\rangle = 2\varepsilon - \langle J\rangle$$
 :::
+
+::::
 
 ## Example: taking helium's energy apart
 
@@ -121,7 +129,7 @@ $$\hat{F}\,\phi_i = \varepsilon_i\,\phi_i, \qquad\quad \hat{F} = \hat{h} + \sum_
 :::
 
 - The same idea with a **Slater determinant** in place of a product
-- $\hat{h}$: kinetic energy and attraction to the nucleus
+- $\hat{h}$: one electron and the nucleus, as in helium. $\varepsilon_i$: the **orbital energy** of orbital $i$
 - $\hat{J}_j$: repulsion from the **cloud** of orbital $j$, counted twice for its two electrons
 - $\hat{K}_j$: **exchange**, which appears because the wavefunction is antisymmetric
 - The sum runs over the filled orbitals. The best that **one determinant** can do

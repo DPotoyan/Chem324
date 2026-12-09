@@ -28,7 +28,7 @@ SIGNS = LinearSegmentedColormap.from_list("signs", [ORANGE, "white", TEAL])    #
 
 :::{note} **What this lab does**
 
-- Lectures [7.3](../ch07/03-chemical-bond.md) and [7.4](../ch07/04-molecular-orbitals.md) explained bonds with two-level problems and Hückel matrices. Here the same molecules are computed from first principles with [PySCF](https://pyscf.org/), and each experiment tests one statement of those lectures.
+- [Lecture 7.3](../ch07/03-chemical-bond.md) explained bonds with two-level problems and molecular orbital diagrams. Here the same molecules are computed from first principles with [PySCF](https://pyscf.org/), and each experiment tests one statement of those lectures.
 - **Experiment 1**: pull H$_2$ apart. One determinant fails, and the way it fails is instructive.
 - **Experiment 2**: two argon atoms. An attraction that Hartree-Fock cannot see at all.
 - **Experiment 3**: oxygen. Two unpaired electrons, and bond lengths that follow the bond order.
@@ -143,7 +143,7 @@ plt.show()
 
 ## Experiment 3: oxygen, a molecule with two unpaired electrons
 
-Lecture 7.4 filled the molecular orbitals of O$_2$ and ended with two electrons in two degenerate $\pi^*$ orbitals. Hund's rule then says: parallel spins.
+Lecture 7.3 filled the molecular orbitals of O$_2$ and ended with two electrons in two degenerate $\pi^*$ orbitals. Hund's rule then says: parallel spins.
 
 ```{code-cell} python
 def o2(R, charge=0, spin=2):
@@ -198,7 +198,7 @@ plt.show()
 
 ## Experiment 4: a longer chain, a longer wavelength
 
-In Hückel theory the HOMO-LUMO gap of a chain of $N$ carbons shrinks as $4|\beta|\sin\frac{\pi}{2(N + 1)}$ (Lecture 7.4). Here the chains are built atom by atom and their absorption is computed.
+In Hückel theory the HOMO-LUMO gap of a chain of $N$ carbons shrinks as $4|\beta|\sin\frac{\pi}{2(N + 1)}$ (Lecture 7.3). Here the chains are built atom by atom and their absorption is computed.
 
 ```{code-cell} python
 :tags: [hide-input]
@@ -330,7 +330,7 @@ plt.tight_layout()
 plt.show()
 ```
 
-- **Count the nodal lines**: none, one, one, two, two, three, the same sequence as the Hückel orbitals of Lecture 7.4.
+- **Count the nodal lines**: none, one, one, two, two, three, the same sequence as the orbitals of benzene in Lecture 7.3.
 
 The same orbital in three dimensions. Drag to turn it; teal is positive, orange negative:
 
@@ -361,6 +361,6 @@ To do the same for a molecule of your own choice, go on to [A Molecular Playgrou
 1. **The smallest basis.** Rerun Experiment 1 with `basis="sto-3g"`: two basis functions, the calculation of Lecture 7.3. What changes in the depth and position of the minimum? What does not change about the three curves?
 2. **A bond that vibrates.** From the exact curve of Experiment 1, estimate the vibrational wavenumber of H$_2$ (fit a parabola to the points near the minimum, or use the grid method of [Spectra from First Principles](14-demo-spectra.md)). Then find $D_0 = D_e - \frac{1}{2}hc\tilde{\nu}$. Measured: 4401 cm$^{-1}$ and 4.48 eV.
 3. **Neon.** Repeat Experiment 2 for two neon atoms, with distances from 2.6 to 5 Å. The measured well is 3.6 meV deep at 3.09 Å. Why is it so much weaker than argon's? Think of the polarizability of Lecture 6.2.
-4. **Nitrogen is not a magnet.** Adapt the function `o2` to N$_2$ (bond length 1.098 Å) and compare `spin=0` with `spin=2`. Which is lower now, and by how much? Explain the difference from oxygen with the orbital diagrams of Lecture 7.4.
+4. **Nitrogen is not a magnet.** Adapt the function `o2` to N$_2$ (bond length 1.098 Å) and compare `spin=0` with `spin=2`. Which is lower now, and by how much? Explain the difference from oxygen with the orbital diagrams of Lecture 7.3.
 5. **A chain of five.** Add `n = 5` to Experiment 4 (it takes a little longer). By how much does the wavelength grow? Estimate from your numbers how many double bonds a molecule needs to absorb visible light, and compare with $\beta$-carotene (11 double bonds, 450 nm).
 6. **The other orbitals of benzene.** Change `pi[1]` in the last cell to see the other five $\pi$ orbitals, then pick a $\sigma$ orbital (any index not in `pi`, for instance 17). How do you tell $\sigma$ from $\pi$ at a glance?

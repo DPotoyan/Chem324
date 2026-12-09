@@ -51,12 +51,14 @@ This is a result of electrostatics: the charge inside the distance $r$ acts as i
 :::{important} **The mean-field equation for helium**
 
 $$
-\left[-\frac{1}{2}\nabla^2 - \frac{2}{r} + J(r)\right]\phi = \varepsilon\,\phi
+\Big[\,\underbrace{-\frac{1}{2}\nabla^2 - \frac{2}{r}}_{\hat{h}:\ \text{one electron and the nucleus}} + \underbrace{J(r)}_{\text{average repulsion}}\Big]\,\phi = \underbrace{\varepsilon}_{\text{orbital energy}}\,\phi
 $$
 
-- A one-electron Schrödinger equation: kinetic energy, attraction to the nucleus, and repulsion from the **cloud** of the other electron
-- $J(r)$ is built from $\phi$, the function the equation is supposed to find
-- $\varepsilon$ is the **orbital energy**: the $E_a$ of Lecture 7.1, with the average repulsion now included
+- A one-electron Schrödinger equation, $(\hat{h} + J)\,\phi = \varepsilon\,\phi$
+- $\hat{h}$: the kinetic energy of one electron and its attraction to the nucleus. By itself it is the Hamiltonian of He$^+$. The symbol returns in every equation below.
+- $J(r)$: the repulsion from the **cloud** of the other electron. It is built from $\phi$, the function the equation is supposed to find
+- $\varepsilon$ is the **orbital energy**: the energy of one electron in the atom, the $E_a$ of Lecture 7.1 with the average repulsion now included
+- $\varepsilon$ is not the energy of the atom. That is the **total energy** $E$, the average of the full Hamiltonian over both electrons, worked out [below](#two-energies)
 :::
 
 ```{code-cell} python
@@ -244,9 +246,10 @@ The widget runs the same loop one cycle at a time, for helium and for the two ot
 - **The hydride ion does not settle.** With one proton holding two electrons, the cloud of one electron nearly cancels the nucleus for the other. A tight cloud pushes the next orbital far out, a spread-out cloud lets the next one fall back in, and the loop jumps between the two forever.
 - **Mixing cures it.** The button "mix" builds the next field from half the old cloud and half the new one, instead of the new one alone. The loop then takes smaller steps and settles. Helium and Li$^+$ do not need it; it only slows them down. Programs do this, in more refined ways, for every molecule. Where the hydride ion settles, against the dotted line of a hydrogen atom and a free electron, is Problem 2.
 
+(two-energies)=
 #### Two energies: the orbital and the atom
 
-The loop prints two energies, $\varepsilon$ and $E$. Both are averages, and each follows from an equation already on this page. Write $\hat{h} = -\frac{1}{2}\nabla^2 - 2/r$ for the part of the Hamiltonian that belongs to one electron: its kinetic energy and its attraction to the nucleus.
+The loop prints two energies, $\varepsilon$ and $E$. Both are averages, and each follows from an equation already on this page. Recall $\hat{h} = -\frac{1}{2}\nabla^2 - 2/r$, the part of the Hamiltonian that belongs to one electron: its kinetic energy and its attraction to the nucleus.
 
 1. **The orbital energy.** The mean-field equation reads $(\hat{h} + J)\phi = \varepsilon\,\phi$. Multiply it by $\phi$ from the left and integrate. The orbital is normalized, so the right side is $\varepsilon$:
 
@@ -269,7 +272,7 @@ The loop prints two energies, $\varepsilon$ and $E$. Both are averages, and each
 :::{important} **Orbital energy and atom energy of helium**
 
 $$
-\varepsilon = \langle h\rangle + \langle J\rangle, \qquad E = 2\langle h\rangle + \langle J\rangle = 2\varepsilon - \langle J\rangle
+\underbrace{\varepsilon = \langle h\rangle + \langle J\rangle}_{\text{orbital energy: one electron}}, \qquad \underbrace{E = 2\langle h\rangle + \langle J\rangle = 2\varepsilon - \langle J\rangle}_{\text{total energy: the atom}}
 $$
 
 - $\langle h\rangle$: kinetic energy and attraction to the nucleus of one electron

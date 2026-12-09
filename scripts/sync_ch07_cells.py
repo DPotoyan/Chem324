@@ -14,7 +14,7 @@ standard import header; animations end with `HTML(ani.to_jshtml())`, stills with
 """
 import importlib.util, inspect, re, sys, textwrap
 
-PAGES = ["ch07/01-multi-electron-atoms.md", "ch07/02-hartree-fock.md", "ch07/03-chemical-bond.md", "ch07/04-molecular-orbitals.md"]
+PAGES = ["ch07/01-multi-electron-atoms.md", "ch07/02-hartree-fock.md", "ch07/03-chemical-bond.md"]
 HEADER = (
     "import numpy as np\n"
     "import matplotlib.pyplot as plt\n"

@@ -62,7 +62,7 @@ box(x3, ys[0], 2.9, 1.0, ["orbitals", "one function for each electron"], TEAL)
 box(x3, ys[1], 2.9, 1.0, ["Pauli principle", "antisymmetric: two per orbital"], PURPLE)
 box(x3, ys[2], 2.9, 1.0, ["average field", "each electron sees a cloud"], ORANGE)
 box(x4, 3.0, 2.5, 1.15, ["atoms", "shells, the periodic table", "Lectures 7.1 and 7.2"], "k")
-box(x4, 1.1, 2.5, 1.15, ["molecules", "bonds, molecular orbitals", "Lectures 7.3 and 7.4"], "k")
+box(x4, 1.1, 2.5, 1.15, ["molecules", "bonds, molecular orbitals", "Lecture 7.3"], "k")
 arrow((x1 + 0.85, ym), (x2 - 0.95, ym))
 for y, col in zip(ys, (TEAL, PURPLE, ORANGE)):
     arrow((x2 + 0.95, ym + 0.3 * np.sign(y - ym)), (x3 - 1.45, y), col)
@@ -982,7 +982,7 @@ Hund's first rule: put the three 2p electrons in the three different orbitals, $
 The ground state is $^4S_{3/2}$. A half-filled subshell is round ($L = 0$), like a filled one, which is part of why nitrogen's ionization energy lies above oxygen's.
 :::
 
-The full procedure for finding all the terms of a configuration, and the selection rules between terms, are on the reference page [Angular momentum and term symbols](05-angular-momentum-and-term-symbols.md).
+The full procedure for finding all the terms of a configuration, and the selection rules between terms, are on the reference page [Angular momentum and term symbols](04-angular-momentum-and-term-symbols.md).
 
 ### What the orbital picture gives, and what it leaves
 

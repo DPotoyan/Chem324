@@ -1,5 +1,5 @@
 ---
-title: "The Chemical Bond"
+title: "Bonding and Molecular Orbitals"
 subtitle: "Chem 3240 · Lecture 7.3"
 author: "Davit Potoyan"
 format:
@@ -32,28 +32,18 @@ $$\hat{H}_{\text{el}}\,\psi(\vec{r}; R) = E(R)\,\psi(\vec{r}; R)$$
 - $E(R)$ is the **potential energy curve**: the parabola and the Morse curve of Chapter 4
 - Its minimum is the bond: length $R_e$, depth $D_e$
 
-## The simplest molecule: H$_2^+$
+## The simplest bond: H$_2^+$
 
-Two protons a distance $R$ apart, one electron
-
-$$\hat{H}_{\text{el}} = -\frac{1}{2}\nabla^2 - \frac{1}{r_A} - \frac{1}{r_B} + \frac{1}{R}$$
-
-Trial function (6.1): a 1s orbital on each nucleus
+Two protons, one electron. Trial function (6.1): a 1s orbital on each nucleus
 
 $$\psi = c_A\,1s_A + c_B\,1s_B$$
-
-- Two basis functions: a $2\times2$ matrix problem
-- Two identical atoms: the two-level problem with **equal levels**
-
-## Bonding and antibonding
 
 ::: {.keyeq}
 $$E_\pm = \frac{\alpha \pm \beta}{1 \pm S}, \qquad\quad \psi_\pm = \frac{1s_A \pm 1s_B}{\sqrt{2\,(1 \pm S)}}$$
 :::
 
-- $\alpha = \langle 1s_A|\hat{H}_{\text{el}}|1s_A\rangle$: the electron on one atom, the other nucleus nearby
-- $\beta = \langle 1s_A|\hat{H}_{\text{el}}|1s_B\rangle$: the **coupling** between the atoms, negative
-- $S = \langle 1s_A|1s_B\rangle$: the **overlap**. The two functions are not orthogonal
+- $\alpha$: the electron on one atom. $\beta$: the **coupling** between the atoms, negative. $S$: their **overlap**
+- Two identical atoms: the two-level problem with **equal levels**
 - $\psi_+$ is lower: the **bonding** orbital. $\psi_-$: the **antibonding** orbital
 
 ## Where the electron is
@@ -77,25 +67,22 @@ $$E_\pm = \frac{\alpha \pm \beta}{1 \pm S}, \qquad\quad \psi_\pm = \frac{1s_A \p
 :::
 ::::
 
-## H$_2$: two electrons in the bonding orbital
+## Atomic orbitals for insight, Gaussians for numbers
 
-Fill the lowest orbital with two electrons of opposite spin, as in helium (7.1)
+![](../../ch07/images/gaussian_orbital.png){.nostretch width="80%" fig-align="center"}
 
-$$\Psi = \sigma(1)\,\sigma(2)\times\frac{1}{\sqrt{2}}\left[\alpha(1)\,\beta(2) - \beta(1)\,\alpha(2)\right]$$
+- Programs build every orbital from **Gaussians** $e^{-ar^2}$: their integrals are easy (7.2)
+- The computed orbital of H$_2$ keeps the shape of $1s_A + 1s_B$
 
-- $\sigma$: the bonding orbital, a **molecular orbital** spread over both atoms
-- The best $\sigma$ comes from the Hartree-Fock loop (7.2), with basis functions on both nuclei
-- $\sigma^*$: the antibonding orbital, empty in H$_2$
+## Filling the orbitals: H$_2$ and its neighbors
 
-## Filling the orbitals
-
-![](../../ch07/images/mo_ladders.png){.nostretch width="58%" fig-align="center"}
+![](../../ch07/images/mo_ladders.png){.nostretch width="52%" fig-align="center"}
 
 ::: {.keyeq}
 $$\text{bond order} = \frac{n_{\text{bonding}} - n_{\text{antibonding}}}{2}$$
 :::
 
-- Helium is inert because its extra electrons must go into $\sigma^*$
+- H$_2$: two electrons of opposite spin in $\sigma$. He$_2$ must fill $\sigma^*$ too: no bond
 
 ## Example: which of these exist?
 
@@ -117,41 +104,67 @@ Predict the bond order of HeH$^+$, H$_2^-$ and Li$_2$ (each Li atom is $1s^2\,2s
 
 ::::
 
-## Where one determinant fails
+## Sigma and pi
 
-$$\sigma(1)\,\sigma(2) \propto \underbrace{1s_A(1)\,1s_B(2) + 1s_B(1)\,1s_A(2)}_{\text{one electron on each atom}} + \underbrace{1s_A(1)\,1s_A(2) + 1s_B(1)\,1s_B(2)}_{\text{both on the same atom}}$$
+![](../../ch07/images/overlap_types.png){.nostretch width="76%" fig-align="center"}
+
+- $\sigma$: round about the bond. $\pi$: a nodal plane containing the bond, in degenerate pairs ($p_x$ and $p_y$)
+- Side-by-side overlap is weaker: $\pi$ and $\pi^*$ split less than $\sigma$ and $\sigma^*$
+
+## N$_2$ and O$_2$
 
 :::: {.columns}
-::: {.column width="48%"}
-![](../../ch07/images/h2_dissociation.png){width="100%"}
+::: {.column width="56%"}
+![](../../ch07/images/diatomic_mo.png){width="100%"}
 :::
-::: {.column width="52%"}
-- Half **ionic** at every distance: H$^+$ and H$^-$ as likely as H and H
-- Fine near the bond length, absurd far apart
-- This is **correlation** (7.2): the two electrons of a stretched bond avoid each other completely
-- Cure: mix in a second determinant, with both electrons in $\sigma^*$
+::: {.column width="44%"}
+- Fill from the bottom, two to an orbital; in a degenerate pair, one in each first (Hund)
+- N$_2$: eight bonding electrons, two antibonding: **bond order 3**
+- O$_2$: two more, in the two $\pi^*$ orbitals with spins parallel: bond order 2, and a **magnet**
+- $\sigma_{2p}$ and $\pi_{2p}$ change places between N$_2$ and O$_2$
 :::
 ::::
 
-## Live: unequal partners, the polar bond
+## Live: fill the orbitals yourself
 
 ```{=html}
-<div id="tl-live" style="width: 1060px; margin: 0 auto;"></div>
+<div id="mo-live" style="width: 1060px; margin: 0 auto;"></div>
 <script type="module">
-  import widget from "../../widgets/two_level.mjs";
-  const opts = { fontSize: "19px", gap: 0, coupling: 0.6, note: false };
-  widget.render({ model: { get: (k) => opts[k] }, el: document.getElementById("tl-live") });
+  import widget from "../../widgets/mo_diagram.mjs";
+  const opts = { fontSize: "20px", molecule: "N2", note: false };
+  widget.render({ model: { get: (k) => opts[k] }, el: document.getElementById("mo-live") });
 </script>
 ```
 
-## H$_2$, HF, LiH: which way the bond leans
+## Example: oxygen and its ions
+
+::: {.worked}
+The bond lengths of O$_2^+$, O$_2$, O$_2^-$ and O$_2^{2-}$ are 112, 121, 135 and 149 pm. Why?
+:::
+
+:::: {.fragment}
+
+::: {.soln}
+| | electrons in $\pi^*$ | bond order | bond length |
+|:------|:--------:|:--------:|:--------:|
+| O$_2^+$ | 1 | $2\frac{1}{2}$ | 112 pm |
+| O$_2$ | 2 | 2 | 121 pm |
+| O$_2^-$ | 3 | $1\frac{1}{2}$ | 135 pm |
+| O$_2^{2-}$ | 4 | 1 | 149 pm |
+:::
+
+- Every added electron goes into $\pi^*$. Removing one **strengthens** the bond
+
+::::
+
+## Unequal partners: which way the bond leans
 
 :::: {.columns}
 ::: {.column width="62%"}
 ![](../../ch07/images/polar_bonds.png){width="100%"}
 :::
 ::: {.column width="38%"}
-- Bottom row: the cloud of the two electrons in $\sigma$
+- Unequal atoms: the two-level problem with a **gap**
 - $\sigma$ sits just below the **lower** atomic level and looks like it: on F in HF, on H in LiH
 - $\sigma^*$, empty, goes to the other atom
 - Measured dipole moment, as a share of one electron moved across the bond: HF **42%**, LiH **77%**
@@ -172,14 +185,97 @@ $$\sigma(1)\,\sigma(2) \propto \underbrace{1s_A(1)\,1s_B(2) + 1s_B(1)\,1s_A(2)}_
 :::
 ::::
 
+## Carbon monoxide
+
+:::: {.columns}
+::: {.column width="64%"}
+![](../../ch07/images/co_mo.png){width="100%"}
+:::
+::: {.column width="36%"}
+- The filling of N$_2$: ten electrons, bond order 3
+- O's levels are lower: bonding orbitals lean to O, antibonding to C
+- Highest filled: a **lone pair on C**. Lowest empty: $\pi^*$, mostly on C
+- CO reacts at carbon: it binds the iron of hemoglobin through C
+:::
+::::
+
+## Conjugated molecules: butadiene
+
+:::: {.columns}
+::: {.column width="56%"}
+![](../../ch07/images/pi_butadiene.png){width="100%"}
+:::
+::: {.column width="44%"}
+- One p orbital on each carbon, perpendicular to the plane: four carbons, four $\pi$ orbitals
+- Computed by Hartree-Fock, seen from above the molecule
+- **Standing waves** with 0 to 3 nodes: the particle in a box (3.2)
+- Every orbital spreads over the whole chain: no pair sits in one double bond
+:::
+::::
+
+## Benzene
+
+:::: {.columns}
+::: {.column width="54%"}
+![](../../ch07/images/pi_benzene.png){width="100%"}
+:::
+::: {.column width="46%"}
+- A ring: levels in **pairs**, as for the particle on a ring (4.4)
+- Six electrons fill the three bonding orbitals
+- Unusually stable, by about 150 kJ/mol: **aromatic**
+- All six bonds alike, 140 pm
+:::
+::::
+
+## A model with two numbers
+
+:::: {.columns}
+::: {.column width="56%"}
+![](../../ch07/images/huckel_trend.png){width="100%"}
+:::
+::: {.column width="44%"}
+- **Hückel**, 1931: one p orbital per carbon with energy $\alpha$, a coupling $\beta$ between bonded neighbors
+- The matrix is a map of the bonds; its levels are $\alpha + x\,\beta$
+- The filled orbitals of four molecules fall on **one line**: $\beta = -3.7$ eV
+- Right nodes, right order, right pairs. The numbers come from programs
+:::
+::::
+
+## Longer chain, smaller gap: color
+
+| molecule | double bonds | absorbs at |
+|:------------------|:--------:|:----------:|
+| ethylene | 1 | 165 nm |
+| butadiene | 2 | 217 nm |
+| hexatriene | 3 | 258 nm |
+| $\beta$-carotene | 11 | 450 nm |
+
+- Light lifts an electron from the highest filled orbital to the lowest empty one
+- A longer chain is a longer box: the levels crowd together and the gap shrinks
+- Carotene absorbs blue and looks orange
+
+## From a curve to a surface: H + H$_2$
+
+![](../../ch07/images/h3_surface.png){.nostretch width="72%" fig-align="center"}
+
+- Three atoms on a line: $E(r_1, r_2)$ is a **surface**. Two valleys, and a **saddle** between them
+- The saddle is the **transition state**; its height is the barrier. Eyring and Polanyi, 1931
+
+## A reaction, atom by atom
+
+![](../../ch07/images/h3_reaction.gif){.nostretch width="74%" fig-align="center"}
+
+- The nuclei follow Newton's equations on the surface: Karplus, Porter and Sharma, 1965
+- At 0.20 eV the atom turns back. At 0.50 eV it crosses the saddle: a new bond
+
 ## Summary
 
 | idea | key equation | what it says |
 |:------------------|:------------------------------|:------------------------------------------|
 | Born-Oppenheimer | $\hat{H}_{\text{el}}\,\psi(\vec{r}; R) = E(R)\,\psi(\vec{r}; R)$ | hold the nuclei still: $E(R)$ is the curve they move on |
-| molecular orbitals | $\psi_\pm \propto 1s_A \pm 1s_B$ | the sum puts the electron between the nuclei; the difference has a node there |
-| bonding and antibonding | $E_\pm = \dfrac{\alpha \pm \beta}{1 \pm S}$ | the two-level problem with equal levels: one goes down, one up |
-| bond order | $\dfrac{n_{\text{bonding}} - n_{\text{antibonding}}}{2}$ | H$_2$ has 1, He$_2$ has 0 |
-| one determinant | $\sigma(1)\,\sigma(2)$ | half ionic at every distance: fails when the bond is stretched |
-| polar bond | unequal levels | the bonding orbital leans toward the atom of lower energy |
-| lone pairs | no overlap or a large gap: no mixing | orbitals without a partner stay on their atom: three pairs on F in HF |
+| bonding, antibonding | $E_\pm = \dfrac{\alpha \pm \beta}{1 \pm S}$ | the sum puts the electron between the nuclei; the difference has a node |
+| basis functions | $\mathbf{H}\mathbf{c} = E\,\mathbf{S}\mathbf{c}$ | atomic orbitals for insight, Gaussians for numbers |
+| bond order | $\dfrac{n_{\text{bonding}} - n_{\text{antibonding}}}{2}$ | H$_2$ 1, He$_2$ 0, N$_2$ 3; O$_2$ has 2 and is a magnet |
+| unequal atoms | unequal levels | orbitals lean to the lower atom; no partner, a lone pair |
+| conjugated molecules | levels near $\alpha + x\,\beta$ | $\pi$ orbitals are waves over the chain; longer chain, smaller gap |
+| reactions | $E(r_1, r_2)$ | the nuclei cross a saddle between two valleys |

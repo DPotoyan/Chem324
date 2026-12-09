@@ -1,4 +1,4 @@
-"""Orbital data for the molecular orbital diagrams of Lectures 7.3 and 7.4.
+"""Orbital data for the molecular orbital diagrams of Lecture 7.3.
 
 Diatomic molecules: extended Hückel theory (the method of demos/16-demo-extended-huckel.md) for the valence
 orbitals of H2 to Ne2 and of LiH, HF, LiF, CO, NO, CN, each at its measured bond length.
@@ -16,7 +16,7 @@ leaves every heteronuclear order as it was (the HOMO of CO stays the sigma lone 
 Writes ch07/data/diatomics.json (read by the figures of scripts/make_ch07_animations.py) and pastes the same data
 into widgets/mo_diagram.mjs between its two marker lines.
 
-Ferrocene, for the last figure of Lecture 7.4, has its own script: scripts/make_ch07_ferrocene.py.
+Ferrocene, for the ferrocene figure of Lecture 7.3, has its own script: scripts/make_ch07_ferrocene.py.
 
 Run from the repo root:  .venv/bin/python scripts/make_ch07_mo_data.py
 """

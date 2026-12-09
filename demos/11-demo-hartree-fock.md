@@ -182,7 +182,7 @@ for name, e, band in zip(names, mf.mo_energy, bands):
 ```
 
 - **Five filled orbitals, five bands**, in the right order. The valence values are 1 to 4 eV too large and the $1s$ value 19 eV too large: frozen orbitals cost most where the hole is deepest.
-- **Three different valence bands** at 12.6, 14.7 and 18.5 eV, not one "lone pair" band and one "bond" band. The electrons of water occupy orbitals spread over the whole molecule ([Lecture 7.4](../ch07/04-molecular-orbitals.md)).
+- **Three different valence bands** at 12.6, 14.7 and 18.5 eV, not one "lone pair" band and one "bond" band. The electrons of water occupy orbitals spread over the whole molecule ([Lecture 7.3](../ch07/03-chemical-bond.md)).
 
 Nitrogen is the classic case where the theorem gets the order wrong:
 
@@ -198,7 +198,7 @@ print("measured: 15.58 (sigma_g), 16.93 (pi_u), 18.75 (sigma_u) eV")
 ```
 
 - PySCF's labels: `A1g` is $\sigma_g$, `A1u` is $\sigma_u$, and the pair `E1ux`, `E1uy` is $\pi_u$.
-- **Hartree-Fock puts $\pi_u$ on top**, 0.6 eV above $\sigma_g$. The spectrum says the reverse: the first electron to leave comes from $\sigma_g$, as in the diagram of Lecture 7.4.
+- **Hartree-Fock puts $\pi_u$ on top**, 0.6 eV above $\sigma_g$. The spectrum says the reverse: the first electron to leave comes from $\sigma_g$, as in the diagram of Lecture 7.3.
 - Relaxation and correlation differ from one orbital to the next. When two levels lie within 1 eV, orbital energies cannot settle their order.
 
 ## Experiment 4: the chemical shift
