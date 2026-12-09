@@ -189,17 +189,17 @@ Davit Potoyan
 </section>
 <section id="one-electron-in-the-cloud-of-the-other" class="slide level2">
 <h2>One electron in the cloud of the other</h2>
-<div class="columns">
-<div class="column" style="width:52%;">
-<p><img data-src="../../ch07/images/mean_field_helium.png" style="width:100.0%"></p>
-</div><div class="column" style="width:48%;">
 <div class="keyeq">
-<p><span class="math display">\left[-\frac{1}{2}\nabla^2 - \frac{2}{r} + J(r)\right]\phi = \varepsilon\,\phi</span></p>
+<p><span class="math display">\Big[\,\underbrace{-\frac{1}{2}\nabla^2 - \frac{2}{r}}_{\hat{h}:\ \text{electron and nucleus}} \;+\; \underbrace{J(r)}_{\text{average repulsion}}\Big]\,\phi \;=\; \underbrace{\varepsilon}_{\text{orbital energy}}\,\phi</span></p>
 </div>
+<div class="columns">
+<div class="column" style="width:40%;">
+<p><img data-src="../../ch07/images/mean_field_helium.png" style="width:92.0%"></p>
+</div><div class="column" style="width:60%;">
 <ul>
-<li>Near the nucleus the electron sees a charge of 2, far away a charge of 1</li>
+<li><span class="math inline">\hat{h}</span>: kinetic energy and attraction to the nucleus</li>
 <li><span class="math inline">J(r)</span> is built from <span class="math inline">\phi</span>, the function we are solving for</li>
-<li><span class="math inline">\varepsilon</span>: the <strong>orbital energy</strong>, the <span class="math inline">E_a</span> of 7.1 with the average repulsion now in it</li>
+<li><span class="math inline">\varepsilon</span>: the energy of <strong>one electron</strong>, not of the atom</li>
 </ul>
 </div></div>
 </section>
@@ -228,15 +228,19 @@ Davit Potoyan
 <section id="two-energies-the-orbital-and-the-atom" class="slide level2">
 <h2>Two energies: the orbital and the atom</h2>
 <ol type="1">
-<li><strong>One electron.</strong> Multiply <span class="math inline">(\hat{h} + J)\,\phi = \varepsilon\,\phi</span> by <span class="math inline">\phi</span> and integrate, with <span class="math inline">\hat{h} = -\frac{1}{2}\nabla^2 - \frac{2}{r}</span></li>
+<li><strong>Orbital energy <span class="math inline">\varepsilon</span>, one electron.</strong> Multiply <span class="math inline">(\hat{h} + J)\,\phi = \varepsilon\,\phi</span> by <span class="math inline">\phi</span> and integrate</li>
 </ol>
 <p><span class="math display">\varepsilon = \int\phi\,\hat{h}\,\phi\,d\tau + \int\phi\,J\,\phi\,d\tau = \langle h\rangle + \langle J\rangle</span></p>
+<div class="fragment">
 <ol start="2" type="1">
-<li><strong>The atom.</strong> Average <span class="math inline">\hat{h}(1) + \hat{h}(2) + 1/r_{12}</span> in <span class="math inline">\phi(1)\,\phi(2)</span>; electron 2 integrates to <span class="math inline">J</span></li>
+<li><strong>Total energy <span class="math inline">E</span>, the atom.</strong> Average <span class="math inline">\hat{h}(1) + \hat{h}(2) + 1/r_{12}</span> in <span class="math inline">\phi(1)\,\phi(2)</span></li>
 </ol>
 <p><span class="math display">E = \langle h\rangle + \langle h\rangle + \int\phi(1)^2\,J(\vec{r}_1)\,d\tau_1 = 2\langle h\rangle + \langle J\rangle</span></p>
+</div>
+<div class="fragment">
 <div class="keyeq">
 <p><span class="math display">\varepsilon = \langle h\rangle + \langle J\rangle, \qquad E = 2\langle h\rangle + \langle J\rangle = 2\varepsilon - \langle J\rangle</span></p>
+</div>
 </div>
 </section>
 <section id="example-taking-heliums-energy-apart" class="slide level2">
@@ -262,7 +266,7 @@ Davit Potoyan
 </div>
 <ul>
 <li>The same idea with a <strong>Slater determinant</strong> in place of a product</li>
-<li><span class="math inline">\hat{h}</span>: kinetic energy and attraction to the nucleus</li>
+<li><span class="math inline">\hat{h}</span>: one electron and the nucleus, as in helium. <span class="math inline">\varepsilon_i</span>: the <strong>orbital energy</strong> of orbital <span class="math inline">i</span></li>
 <li><span class="math inline">\hat{J}_j</span>: repulsion from the <strong>cloud</strong> of orbital <span class="math inline">j</span>, counted twice for its two electrons</li>
 <li><span class="math inline">\hat{K}_j</span>: <strong>exchange</strong>, which appears because the wavefunction is antisymmetric</li>
 <li>The sum runs over the filled orbitals. The best that <strong>one determinant</strong> can do</li>

@@ -10,7 +10,7 @@
   <meta name="generator" content="quarto-1.11.9">
 
   <meta name="author" content="Davit Potoyan">
-  <title>The Chemical Bond</title>
+  <title>Bonding and Molecular Orbitals</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -151,7 +151,7 @@
     <div class="slides">
 
 <section id="title-slide" class="quarto-title-block center">
-  <h1 class="title">The Chemical Bond</h1>
+  <h1 class="title">Bonding and Molecular Orbitals</h1>
   <p class="subtitle">Chem 3240 · Lecture 7.3</p>
 
 <div class="quarto-title-authors">
@@ -175,26 +175,16 @@ Davit Potoyan
 <li>Its minimum is the bond: length <span class="math inline">R_e</span>, depth <span class="math inline">D_e</span></li>
 </ul>
 </section>
-<section id="the-simplest-molecule-h_2" class="slide level2">
-<h2>The simplest molecule: H<span class="math inline">_2^+</span></h2>
-<p>Two protons a distance <span class="math inline">R</span> apart, one electron</p>
-<p><span class="math display">\hat{H}_{\text{el}} = -\frac{1}{2}\nabla^2 - \frac{1}{r_A} - \frac{1}{r_B} + \frac{1}{R}</span></p>
-<p>Trial function (6.1): a 1s orbital on each nucleus</p>
+<section id="the-simplest-bond-h_2" class="slide level2">
+<h2>The simplest bond: H<span class="math inline">_2^+</span></h2>
+<p>Two protons, one electron. Trial function (6.1): a 1s orbital on each nucleus</p>
 <p><span class="math display">\psi = c_A\,1s_A + c_B\,1s_B</span></p>
-<ul>
-<li>Two basis functions: a <span class="math inline">2\times2</span> matrix problem</li>
-<li>Two identical atoms: the two-level problem with <strong>equal levels</strong></li>
-</ul>
-</section>
-<section id="bonding-and-antibonding" class="slide level2">
-<h2>Bonding and antibonding</h2>
 <div class="keyeq">
 <p><span class="math display">E_\pm = \frac{\alpha \pm \beta}{1 \pm S}, \qquad\quad \psi_\pm = \frac{1s_A \pm 1s_B}{\sqrt{2\,(1 \pm S)}}</span></p>
 </div>
 <ul>
-<li><span class="math inline">\alpha = \langle 1s_A|\hat{H}_{\text{el}}|1s_A\rangle</span>: the electron on one atom, the other nucleus nearby</li>
-<li><span class="math inline">\beta = \langle 1s_A|\hat{H}_{\text{el}}|1s_B\rangle</span>: the <strong>coupling</strong> between the atoms, negative</li>
-<li><span class="math inline">S = \langle 1s_A|1s_B\rangle</span>: the <strong>overlap</strong>. The two functions are not orthogonal</li>
+<li><span class="math inline">\alpha</span>: the electron on one atom. <span class="math inline">\beta</span>: the <strong>coupling</strong> between the atoms, negative. <span class="math inline">S</span>: their <strong>overlap</strong></li>
+<li>Two identical atoms: the two-level problem with <strong>equal levels</strong></li>
 <li><span class="math inline">\psi_+</span> is lower: the <strong>bonding</strong> orbital. <span class="math inline">\psi_-</span>: the <strong>antibonding</strong> orbital</li>
 </ul>
 </section>
@@ -224,28 +214,30 @@ Davit Potoyan
 </ul>
 </div></div>
 </section>
-<section id="h_2-two-electrons-in-the-bonding-orbital" class="slide level2">
-<h2>H<span class="math inline">_2</span>: two electrons in the bonding orbital</h2>
-<p>Fill the lowest orbital with two electrons of opposite spin, as in helium (7.1)</p>
-<p><span class="math display">\Psi = \sigma(1)\,\sigma(2)\times\frac{1}{\sqrt{2}}\left[\alpha(1)\,\beta(2) - \beta(1)\,\alpha(2)\right]</span></p>
-<ul>
-<li><span class="math inline">\sigma</span>: the bonding orbital, a <strong>molecular orbital</strong> spread over both atoms</li>
-<li>The best <span class="math inline">\sigma</span> comes from the Hartree-Fock loop (7.2), with basis functions on both nuclei</li>
-<li><span class="math inline">\sigma^*</span>: the antibonding orbital, empty in H<span class="math inline">_2</span></li>
-</ul>
-</section>
-<section id="filling-the-orbitals" class="slide level2">
-<h2>Filling the orbitals</h2>
+<section id="atomic-orbitals-for-insight-gaussians-for-numbers" class="slide level2">
+<h2>Atomic orbitals for insight, Gaussians for numbers</h2>
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="../../ch07/images/mo_ladders.png" class="quarto-figure quarto-figure-center" style="width:58.0%"></p>
+<p><img data-src="../../ch07/images/gaussian_orbital.png" class="quarto-figure quarto-figure-center" style="width:80.0%"></p>
+</figure>
+</div>
+<ul>
+<li>Programs build every orbital from <strong>Gaussians</strong> <span class="math inline">e^{-ar^2}</span>: their integrals are easy (7.2)</li>
+<li>The computed orbital of H<span class="math inline">_2</span> keeps the shape of <span class="math inline">1s_A + 1s_B</span></li>
+</ul>
+</section>
+<section id="filling-the-orbitals-h_2-and-its-neighbors" class="slide level2">
+<h2>Filling the orbitals: H<span class="math inline">_2</span> and its neighbors</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="../../ch07/images/mo_ladders.png" class="quarto-figure quarto-figure-center" style="width:52.0%"></p>
 </figure>
 </div>
 <div class="keyeq">
 <p><span class="math display">\text{bond order} = \frac{n_{\text{bonding}} - n_{\text{antibonding}}}{2}</span></p>
 </div>
 <ul>
-<li>Helium is inert because its extra electrons must go into <span class="math inline">\sigma^*</span></li>
+<li>H<span class="math inline">_2</span>: two electrons of opposite spin in <span class="math inline">\sigma</span>. He<span class="math inline">_2</span> must fill <span class="math inline">\sigma^*</span> too: no bond</li>
 </ul>
 </section>
 <section id="example-which-of-these-exist" class="slide level2">
@@ -291,38 +283,98 @@ Davit Potoyan
 </ul>
 </div>
 </section>
-<section id="where-one-determinant-fails" class="slide level2">
-<h2>Where one determinant fails</h2>
-<p><span class="math display">\sigma(1)\,\sigma(2) \propto \underbrace{1s_A(1)\,1s_B(2) + 1s_B(1)\,1s_A(2)}_{\text{one electron on each atom}} + \underbrace{1s_A(1)\,1s_A(2) + 1s_B(1)\,1s_B(2)}_{\text{both on the same atom}}</span></p>
-<div class="columns">
-<div class="column" style="width:48%;">
-<p><img data-src="../../ch07/images/h2_dissociation.png" style="width:100.0%"></p>
-</div><div class="column" style="width:52%;">
+<section id="sigma-and-pi" class="slide level2">
+<h2>Sigma and pi</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="../../ch07/images/overlap_types.png" class="quarto-figure quarto-figure-center" style="width:76.0%"></p>
+</figure>
+</div>
 <ul>
-<li>Half <strong>ionic</strong> at every distance: H<span class="math inline">^+</span> and H<span class="math inline">^-</span> as likely as H and H</li>
-<li>Fine near the bond length, absurd far apart</li>
-<li>This is <strong>correlation</strong> (7.2): the two electrons of a stretched bond avoid each other completely</li>
-<li>Cure: mix in a second determinant, with both electrons in <span class="math inline">\sigma^*</span></li>
+<li><span class="math inline">\sigma</span>: round about the bond. <span class="math inline">\pi</span>: a nodal plane containing the bond, in degenerate pairs (<span class="math inline">p_x</span> and <span class="math inline">p_y</span>)</li>
+<li>Side-by-side overlap is weaker: <span class="math inline">\pi</span> and <span class="math inline">\pi^*</span> split less than <span class="math inline">\sigma</span> and <span class="math inline">\sigma^*</span></li>
+</ul>
+</section>
+<section id="n_2-and-o_2" class="slide level2">
+<h2>N<span class="math inline">_2</span> and O<span class="math inline">_2</span></h2>
+<div class="columns">
+<div class="column" style="width:56%;">
+<p><img data-src="../../ch07/images/diatomic_mo.png" style="width:100.0%"></p>
+</div><div class="column" style="width:44%;">
+<ul>
+<li>Fill from the bottom, two to an orbital; in a degenerate pair, one in each first (Hund)</li>
+<li>N<span class="math inline">_2</span>: eight bonding electrons, two antibonding: <strong>bond order 3</strong></li>
+<li>O<span class="math inline">_2</span>: two more, in the two <span class="math inline">\pi^*</span> orbitals with spins parallel: bond order 2, and a <strong>magnet</strong></li>
+<li><span class="math inline">\sigma_{2p}</span> and <span class="math inline">\pi_{2p}</span> change places between N<span class="math inline">_2</span> and O<span class="math inline">_2</span></li>
 </ul>
 </div></div>
 </section>
-<section id="live-unequal-partners-the-polar-bond" class="slide level2">
-<h2>Live: unequal partners, the polar bond</h2>
-<div id="tl-live" style="width: 1060px; margin: 0 auto;"></div>
+<section id="live-fill-the-orbitals-yourself" class="slide level2">
+<h2>Live: fill the orbitals yourself</h2>
+<div id="mo-live" style="width: 1060px; margin: 0 auto;"></div>
 <script type="module">
-  import widget from "../../widgets/two_level.mjs";
-  const opts = { fontSize: "19px", gap: 0, coupling: 0.6, note: false };
-  widget.render({ model: { get: (k) => opts[k] }, el: document.getElementById("tl-live") });
+  import widget from "../../widgets/mo_diagram.mjs";
+  const opts = { fontSize: "20px", molecule: "N2", note: false };
+  widget.render({ model: { get: (k) => opts[k] }, el: document.getElementById("mo-live") });
 </script>
 </section>
-<section id="h_2-hf-lih-which-way-the-bond-leans" class="slide level2">
-<h2>H<span class="math inline">_2</span>, HF, LiH: which way the bond leans</h2>
+<section id="example-oxygen-and-its-ions" class="slide level2">
+<h2>Example: oxygen and its ions</h2>
+<div class="worked">
+<p>The bond lengths of O<span class="math inline">_2^+</span>, O<span class="math inline">_2</span>, O<span class="math inline">_2^-</span> and O<span class="math inline">_2^{2-}</span> are 112, 121, 135 and 149 pm. Why?</p>
+</div>
+<div class="fragment">
+<div class="soln">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: center;">electrons in <span class="math inline">\pi^*</span></th>
+<th style="text-align: center;">bond order</th>
+<th style="text-align: center;">bond length</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">O<span class="math inline">_2^+</span></td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;"><span class="math inline">2\frac{1}{2}</span></td>
+<td style="text-align: center;">112 pm</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">O<span class="math inline">_2</span></td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">121 pm</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">O<span class="math inline">_2^-</span></td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;"><span class="math inline">1\frac{1}{2}</span></td>
+<td style="text-align: center;">135 pm</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">O<span class="math inline">_2^{2-}</span></td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">149 pm</td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li>Every added electron goes into <span class="math inline">\pi^*</span>. Removing one <strong>strengthens</strong> the bond</li>
+</ul>
+</div>
+</section>
+<section id="unequal-partners-which-way-the-bond-leans" class="slide level2">
+<h2>Unequal partners: which way the bond leans</h2>
 <div class="columns">
 <div class="column" style="width:62%;">
 <p><img data-src="../../ch07/images/polar_bonds.png" style="width:100.0%"></p>
 </div><div class="column" style="width:38%;">
 <ul>
-<li>Bottom row: the cloud of the two electrons in <span class="math inline">\sigma</span></li>
+<li>Unequal atoms: the two-level problem with a <strong>gap</strong></li>
 <li><span class="math inline">\sigma</span> sits just below the <strong>lower</strong> atomic level and looks like it: on F in HF, on H in LiH</li>
 <li><span class="math inline">\sigma^*</span>, empty, goes to the other atom</li>
 <li>Measured dipole moment, as a share of one electron moved across the bond: HF <strong>42%</strong>, LiH <strong>77%</strong></li>
@@ -342,6 +394,125 @@ Davit Potoyan
 <li>Bond order 1, <strong>three lone pairs</strong>: the Lewis structure, from the matrix</li>
 </ul>
 </div></div>
+</section>
+<section id="carbon-monoxide" class="slide level2">
+<h2>Carbon monoxide</h2>
+<div class="columns">
+<div class="column" style="width:64%;">
+<p><img data-src="../../ch07/images/co_mo.png" style="width:100.0%"></p>
+</div><div class="column" style="width:36%;">
+<ul>
+<li>The filling of N<span class="math inline">_2</span>: ten electrons, bond order 3</li>
+<li>O’s levels are lower: bonding orbitals lean to O, antibonding to C</li>
+<li>Highest filled: a <strong>lone pair on C</strong>. Lowest empty: <span class="math inline">\pi^*</span>, mostly on C</li>
+<li>CO reacts at carbon: it binds the iron of hemoglobin through C</li>
+</ul>
+</div></div>
+</section>
+<section id="conjugated-molecules-butadiene" class="slide level2">
+<h2>Conjugated molecules: butadiene</h2>
+<div class="columns">
+<div class="column" style="width:56%;">
+<p><img data-src="../../ch07/images/pi_butadiene.png" style="width:100.0%"></p>
+</div><div class="column" style="width:44%;">
+<ul>
+<li>One p orbital on each carbon, perpendicular to the plane: four carbons, four <span class="math inline">\pi</span> orbitals</li>
+<li>Computed by Hartree-Fock, seen from above the molecule</li>
+<li><strong>Standing waves</strong> with 0 to 3 nodes: the particle in a box (3.2)</li>
+<li>Every orbital spreads over the whole chain: no pair sits in one double bond</li>
+</ul>
+</div></div>
+</section>
+<section id="benzene" class="slide level2">
+<h2>Benzene</h2>
+<div class="columns">
+<div class="column" style="width:54%;">
+<p><img data-src="../../ch07/images/pi_benzene.png" style="width:100.0%"></p>
+</div><div class="column" style="width:46%;">
+<ul>
+<li>A ring: levels in <strong>pairs</strong>, as for the particle on a ring (4.4)</li>
+<li>Six electrons fill the three bonding orbitals</li>
+<li>Unusually stable, by about 150 kJ/mol: <strong>aromatic</strong></li>
+<li>All six bonds alike, 140 pm</li>
+</ul>
+</div></div>
+</section>
+<section id="a-model-with-two-numbers" class="slide level2">
+<h2>A model with two numbers</h2>
+<div class="columns">
+<div class="column" style="width:56%;">
+<p><img data-src="../../ch07/images/huckel_trend.png" style="width:100.0%"></p>
+</div><div class="column" style="width:44%;">
+<ul>
+<li><strong>Hückel</strong>, 1931: one p orbital per carbon with energy <span class="math inline">\alpha</span>, a coupling <span class="math inline">\beta</span> between bonded neighbors</li>
+<li>The matrix is a map of the bonds; its levels are <span class="math inline">\alpha + x\,\beta</span></li>
+<li>The filled orbitals of four molecules fall on <strong>one line</strong>: <span class="math inline">\beta = -3.7</span> eV</li>
+<li>Right nodes, right order, right pairs. The numbers come from programs</li>
+</ul>
+</div></div>
+</section>
+<section id="longer-chain-smaller-gap-color" class="slide level2">
+<h2>Longer chain, smaller gap: color</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">molecule</th>
+<th style="text-align: center;">double bonds</th>
+<th style="text-align: center;">absorbs at</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">ethylene</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">165 nm</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">butadiene</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">217 nm</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">hexatriene</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">258 nm</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\beta</span>-carotene</td>
+<td style="text-align: center;">11</td>
+<td style="text-align: center;">450 nm</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Light lifts an electron from the highest filled orbital to the lowest empty one</li>
+<li>A longer chain is a longer box: the levels crowd together and the gap shrinks</li>
+<li>Carotene absorbs blue and looks orange</li>
+</ul>
+</section>
+<section id="from-a-curve-to-a-surface-h-h_2" class="slide level2">
+<h2>From a curve to a surface: H + H<span class="math inline">_2</span></h2>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="../../ch07/images/h3_surface.png" class="quarto-figure quarto-figure-center" style="width:72.0%"></p>
+</figure>
+</div>
+<ul>
+<li>Three atoms on a line: <span class="math inline">E(r_1, r_2)</span> is a <strong>surface</strong>. Two valleys, and a <strong>saddle</strong> between them</li>
+<li>The saddle is the <strong>transition state</strong>; its height is the barrier. Eyring and Polanyi, 1931</li>
+</ul>
+</section>
+<section id="a-reaction-atom-by-atom" class="slide level2">
+<h2>A reaction, atom by atom</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="../../ch07/images/h3_reaction.gif" class="quarto-figure quarto-figure-center" style="width:74.0%"></p>
+</figure>
+</div>
+<ul>
+<li>The nuclei follow Newton’s equations on the surface: Karplus, Porter and Sharma, 1965</li>
+<li>At 0.20 eV the atom turns back. At 0.50 eV it crosses the saddle: a new bond</li>
+</ul>
 </section>
 <section id="summary" class="slide level2">
 <h2>Summary</h2>
@@ -365,34 +536,34 @@ Davit Potoyan
 <td style="text-align: left;">hold the nuclei still: <span class="math inline">E(R)</span> is the curve they move on</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">molecular orbitals</td>
-<td style="text-align: left;"><span class="math inline">\psi_\pm \propto 1s_A \pm 1s_B</span></td>
-<td style="text-align: left;">the sum puts the electron between the nuclei; the difference has a node there</td>
+<td style="text-align: left;">bonding, antibonding</td>
+<td style="text-align: left;"><span class="math inline">E_\pm = \dfrac{\alpha \pm \beta}{1 \pm S}</span></td>
+<td style="text-align: left;">the sum puts the electron between the nuclei; the difference has a node</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">bonding and antibonding</td>
-<td style="text-align: left;"><span class="math inline">E_\pm = \dfrac{\alpha \pm \beta}{1 \pm S}</span></td>
-<td style="text-align: left;">the two-level problem with equal levels: one goes down, one up</td>
+<td style="text-align: left;">basis functions</td>
+<td style="text-align: left;"><span class="math inline">\mathbf{H}\mathbf{c} = E\,\mathbf{S}\mathbf{c}</span></td>
+<td style="text-align: left;">atomic orbitals for insight, Gaussians for numbers</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">bond order</td>
 <td style="text-align: left;"><span class="math inline">\dfrac{n_{\text{bonding}} - n_{\text{antibonding}}}{2}</span></td>
-<td style="text-align: left;">H<span class="math inline">_2</span> has 1, He<span class="math inline">_2</span> has 0</td>
+<td style="text-align: left;">H<span class="math inline">_2</span> 1, He<span class="math inline">_2</span> 0, N<span class="math inline">_2</span> 3; O<span class="math inline">_2</span> has 2 and is a magnet</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">one determinant</td>
-<td style="text-align: left;"><span class="math inline">\sigma(1)\,\sigma(2)</span></td>
-<td style="text-align: left;">half ionic at every distance: fails when the bond is stretched</td>
+<td style="text-align: left;">unequal atoms</td>
+<td style="text-align: left;">unequal levels</td>
+<td style="text-align: left;">orbitals lean to the lower atom; no partner, a lone pair</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">polar bond</td>
-<td style="text-align: left;">unequal levels</td>
-<td style="text-align: left;">the bonding orbital leans toward the atom of lower energy</td>
+<td style="text-align: left;">conjugated molecules</td>
+<td style="text-align: left;">levels near <span class="math inline">\alpha + x\,\beta</span></td>
+<td style="text-align: left;"><span class="math inline">\pi</span> orbitals are waves over the chain; longer chain, smaller gap</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">lone pairs</td>
-<td style="text-align: left;">no overlap or a large gap: no mixing</td>
-<td style="text-align: left;">orbitals without a partner stay on their atom: three pairs on F in HF</td>
+<td style="text-align: left;">reactions</td>
+<td style="text-align: left;"><span class="math inline">E(r_1, r_2)</span></td>
+<td style="text-align: left;">the nuclei cross a saddle between two valleys</td>
 </tr>
 </tbody>
 </table>
