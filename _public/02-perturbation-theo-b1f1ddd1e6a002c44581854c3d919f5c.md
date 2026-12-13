@@ -657,10 +657,6 @@ Several results of earlier lectures were perturbation theory under other names.
 
 The two methods of this chapter meet at the two-level problem: the variational method gives its exact roots, and perturbation theory gives the same roots as a series in the coupling over the gap. A perturbation that changes in time does something neither method has described yet: it moves a system from one level to another. That is how light is absorbed, and it is the subject of [Lecture 6.3](03-time-dependent-perturbation-and-selection-rules.md).
 
-:::{seealso} Computational lab
-[Perturbation theory](../demos/10-demo-perturbation-theory.md) computes these corrections for a box in a Colab notebook.
-:::
-
 ### Problems
 
 #### Problem 1: A sloping floor

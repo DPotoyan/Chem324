@@ -10,6 +10,7 @@ kernelspec:
 
 
 
+
 :::{note} **What you need to know**
 
 - Only a handful of potentials (particle in a box, harmonic oscillator, hydrogen atom) can be solved with pencil and paper. Every other Schrödinger equation in chemistry is solved **numerically**.
@@ -20,56 +21,18 @@ kernelspec:
 
 ### From differential equation to matrix problem
 
-We want the bound states of the time-independent Schrödinger equation on $0 \le x \le L$ with hard walls, the same boundary conditions as the [particle in a box](./03-particle-in-a-box.md):
+We want the bound states of the time-independent Schrödinger equation on $0 \le x \le L$ with hard walls, the boundary conditions of the [particle in a box](../ch03/02-particle-in-a-box.md):
 
-```{math}
-:label: eq-tise-grid
-
+$$
 -\frac{\hbar^2}{2m}\frac{d^2\psi}{dx^2} + V(x)\,\psi(x) = E\,\psi(x),
 \qquad \psi(0) = \psi(L) = 0
-```
-
-Instead of guessing a functional form for $\psi(x)$, we store its values $\psi_1, \psi_2, \dots, \psi_N$ at $N$ evenly spaced grid points, as sketched in [](#fig-fd-grid). On the grid, the second derivative at point $j$ is approximated by the classic three-point formula [@press2007]:
-
-```{math}
-:label: eq-three-point
-
-\frac{d^2\psi}{dx^2}\bigg|_{x_j} \approx \frac{\psi_{j+1} - 2\psi_j + \psi_{j-1}}{\Delta x^2}
-```
-
-:::{figure} ../ch03/images/fd-grid.png
-:label: fig-fd-grid
-:alt: A smooth wavefunction sampled at evenly spaced grid points between two hard walls
-:width: 85%
-
-A wavefunction sampled on a uniform grid between hard walls. The curvature at point $j$ is built from the point and its two neighbors (red circles), which turns the differential equation into a matrix problem.
-:::
-
-Substituting [](#eq-three-point) into [](#eq-tise-grid) gives one linear equation per grid point. Collecting them produces a matrix eigenvalue problem $\mathbf{H}\,\boldsymbol{\psi} = E\,\boldsymbol{\psi}$ with a **tridiagonal** Hamiltonian: kinetic energy couples each point only to its two neighbors, and the potential sits on the diagonal.
-
-$$
-\mathbf{H} =
-\frac{\hbar^2}{2m\,\Delta x^2}
-\begin{pmatrix}
-2 & -1 & & \\
--1 & 2 & -1 & \\
-& \ddots & \ddots & \ddots \\
-& & -1 & 2
-\end{pmatrix}
-+
-\begin{pmatrix}
-V_1 & & & \\
-& V_2 & & \\
-& & \ddots & \\
-& & & V_N
-\end{pmatrix}
 $$
 
-Diagonalizing $\mathbf{H}$ hands us energies and wavefunctions in one shot. The LAPACK routines that do this are the same machinery running inside every modern quantum chemistry package.
+[Lecture 3.5](../ch03/04-operators.md) turns this equation into a matrix problem step by step: store $\psi$ at $N$ evenly spaced points, replace the second derivative at point $j$ by $(\psi_{j+1} - 2\psi_j + \psi_{j-1})/\Delta x^2$, and the Hamiltonian becomes a **tridiagonal** matrix with $\hbar^2/m\Delta x^2 + V_j$ on the diagonal and $-\hbar^2/2m\Delta x^2$ beside it. Its eigenvalues are the energies and its eigenvectors are the wavefunctions on the grid. This lab uses that matrix on a problem with no pencil-and-paper solution.
 
 ### A box with a barrier inside
 
-As a test system we take the unit box and drop a rectangular barrier of height $V_0$ and width $L/4$ into the middle. With $\hbar = m = L = 1$, the natural energy unit is the ground-state energy of the empty box from the [particle in a box lecture](./03-particle-in-a-box.md):
+As a test system we take the unit box and drop a rectangular barrier of height $V_0$ and width $L/4$ into the middle. With $\hbar = m = L = 1$, the natural energy unit is the ground-state energy of the empty box from the [particle in a box lecture](../ch03/02-particle-in-a-box.md):
 
 $$
 E_1 = \frac{\pi^2 \hbar^2}{2mL^2} = \frac{h^2}{8mL^2}

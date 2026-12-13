@@ -176,7 +176,14 @@ The green and red areas fight each other: an integral is a **signed** sum. For p
 
 ### 4. Symbolic window
 
-Derivatives, integrals, and equation solving with `sympy`; results render as typeset math. Each pad is editable:
+Algebra, derivatives, integrals, series and equation solving with `sympy`, which handles formulas exactly where NumPy handles numbers. Declare each variable with `sp.symbols` before using it; `sp.oo` is infinity. Results render as typeset math, and each pad is editable:
+
+```{marimo} python
+:editor: true
+
+s = sp.symbols("s")
+sp.factor(s**3 + 6*s**2 + 11*s + 6)             # algebra pad: try sp.expand, sp.simplify
+```
 
 ```{marimo} python
 :editor: true
@@ -190,6 +197,13 @@ sp.diff(sp.exp(-u**2) * sp.sin(u), u)          # derivative pad
 
 w = sp.symbols("w", positive=True)
 sp.integrate(w**2 * sp.exp(-w), (w, 0, sp.oo))  # integral pad
+```
+
+```{marimo} python
+:editor: true
+
+t = sp.symbols("t")
+sp.series(sp.exp(t), t, 0, 6)                   # Taylor series pad: function, variable, center, order
 ```
 
 ```{marimo} python
@@ -392,5 +406,5 @@ Start below the barrier and widen it in steps of 1 Å: $T$ drops by roughly the 
 
 
 :::{tip} Want more room?
-Every cell above is editable in place, so use this page as a scratchpad whenever you need a quick number, plot, or derivative. For guided tutorials that you can open in Colab, see [Python basics](01-python-basics.md), [NumPy](02-numpy.md), and [SymPy](03-symbolic-math-with-sympy.md).
+Every cell above is editable in place, so use this page as a scratchpad whenever you need a quick number, plot, or derivative. For guided tutorials that you can open in Colab, see [Python basics](01-python-basics.md) and [NumPy](02-numpy.md).
 :::
