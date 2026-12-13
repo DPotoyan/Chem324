@@ -153,7 +153,7 @@ $$
 \langle \Psi(t) \vert \Psi(t) \rangle = \sum_m\sum_n c_m^*\,c_n\,e^{i(E_m - E_n)t/\hbar}\,\langle \psi_m \vert \psi_n \rangle = \sum_n \lvert c_n\rvert^2 = 1
 $$
 
-- In the language of [Operators as Matrices](../math/04-operators-and-matrices.md), the evolution operator $e^{-i\hat{H}t/\hbar}$ is **unitary**: it rotates the state vector without changing its length. The particle is always somewhere.
+- In the language of [Appendix A.3](../math/03-vectors-and-linear-algebra.md), the evolution operator $e^{-i\hat{H}t/\hbar}$ is **unitary**: it rotates the state vector without changing its length. The particle is always somewhere.
 - What does change are the **relative phases** between the coefficients. They control the interference terms, and so the shape of $\lvert\Psi(x,t)\rvert^2$, the average position, and anything else that does not commute with $\hat{H}$.
 
 ### Constants of motion

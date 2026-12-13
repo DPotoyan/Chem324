@@ -409,7 +409,7 @@ Try it: press **F** and **S** in either order and watch the letter turn over eac
 {}
 ```
 
-- Both matrices are Hermitian, so both could stand for observables, yet they do not commute, and they share no eigenvector: $F$ keeps $(1, 0)$ and $(0, 1)$, while $S$ keeps $(1, \pm 1)$. These two matrices measure the spin of an electron along $z$ and along $x$ ([Spin](../ch05/03-spin.md)); [Operators as Matrices](../math/04-operators-and-matrices.md) works the same product in its Problem 3.
+- Both matrices are Hermitian, so both could stand for observables, yet they do not commute, and they share no eigenvector: $F$ keeps $(1, 0)$ and $(0, 1)$, while $S$ keeps $(1, \pm 1)$. These two matrices measure the spin of an electron along $z$ and along $x$ ([Spin](../ch05/03-spin.md)).
 
 #### Position and momentum
 

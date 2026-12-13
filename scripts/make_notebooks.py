@@ -1,7 +1,7 @@
 """Generate runnable Colab notebooks from demo pages and student projects.
 
 Since the 2026-08 migration, marimo lives only in prose pages (chNN/, math/02,
-math/05, overview.md, demos/06-python-calculator.md). Everything under demos/
+math/04, overview.md, demos/06-python-calculator.md). Everything under demos/
 and projects/ is static {code-cell} markdown delivered to students as Colab
 notebooks.
 

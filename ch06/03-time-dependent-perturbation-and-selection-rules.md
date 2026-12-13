@@ -569,7 +569,7 @@ $$
 
 about 0.6 mT, some 16 000 times weaker than the 9.4 T field $B_0$ that sets the resonance frequency. It works because it is at resonance.
 
-(b) A pulse of length $t$ has a width of about $1/t = 10^5$ Hz. Ten parts per million of 400 MHz is 4000 Hz. The pulse is 25 times broader than the whole spectrum, so it excites every proton in the sample equally, whatever its chemical shift. After the pulse each spin is in an equal superposition and its magnetic moment swings at its own frequency; the spectrometer records the sum of all those oscillations and separates the frequencies by a Fourier transform ([Appendix A.6](../math/06-fourier-transforms.md)). This is why a modern NMR experiment takes seconds and not the hours needed to sweep the frequency slowly.
+(b) A pulse of length $t$ has a width of about $1/t = 10^5$ Hz. Ten parts per million of 400 MHz is 4000 Hz. The pulse is 25 times broader than the whole spectrum, so it excites every proton in the sample equally, whatever its chemical shift. After the pulse each spin is in an equal superposition and its magnetic moment swings at its own frequency; the spectrometer records the sum of all those oscillations and separates the frequencies by a Fourier transform ([Appendix A.5](../math/05-fourier-transforms.md)). This is why a modern NMR experiment takes seconds and not the hours needed to sweep the frequency slowly.
 :::
 
 #### Problem 4: Allowed or forbidden?

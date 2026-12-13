@@ -4,7 +4,7 @@ kernelspec:
   display_name: Python 3
 ---
 
-# Vectors and Linear Algebra
+# Vectors, Matrices and Operators
 
 :::{note} **What you will learn**
 
@@ -14,6 +14,8 @@ kernelspec:
 - **Eigenvalues and eigenvectors.** Special vectors that a matrix only rescales. In quantum mechanics eigenvalues are the measurable observables and eigenvectors the states with definite outcomes.
 - **The geometric action of matrices.** Matrices stretch, rotate, shear, and scale vectors, and each effect can be pictured.
 - **A matrix in new axes.** Turning the axes changes the entries of a matrix but not what it does; in the axes of its eigenvectors it is diagonal, with the eigenvalues on the diagonal.
+- **Hermitian and unitary matrices.** Hermitian matrices have real eigenvalues and perpendicular eigenvectors, and stand for observables. Unitary matrices keep lengths, and stand for time evolution.
+- **Operators on larger grids.** A two-dimensional operator is assembled from one-dimensional matrices, and it stays sparse.
 :::
 
 Linear algebra is the backbone of quantum mechanics. States are vectors, observables are matrices, and measurement outcomes are eigenvalues. Everything that follows in the course is, at bottom, an eigenvalue problem in a vector space. This page builds that vocabulary from the 2D picture up.
@@ -287,7 +289,7 @@ $$
 \det(A - \lambda I) = 0.
 $$
 
-The sign and size of $\lambda$ say what happens to the eigenvector: $\lambda > 1$ stretches it, $0 < \lambda < 1$ compresses it, $\lambda < 0$ flips it, and $\lambda = 0$ collapses it. In quantum mechanics this exact structure reappears for **operators acting on wavefunctions**: eigenvalues are the measurable observables (energies, momenta) and eigenvectors are the states with definite outcomes. The [next page](04-operators-and-matrices.md) makes that leap explicit, showing that a function is just a vector with infinitely many components and the Schrodinger equation $\hat H\psi = E\psi$ is this same eigenvalue problem $A\mathbf{v}=\lambda\mathbf{v}$.
+The sign and size of $\lambda$ say what happens to the eigenvector: $\lambda > 1$ stretches it, $0 < \lambda < 1$ compresses it, $\lambda < 0$ flips it, and $\lambda = 0$ collapses it. In quantum mechanics this exact structure reappears for **operators acting on wavefunctions**: eigenvalues are the measurable observables (energies, momenta) and eigenvectors are the states with definite outcomes. [Operators 1](../ch03/04-operators.md) makes that leap explicit, showing that a function is a vector with one component per point and that the Schrödinger equation $\hat H\psi = E\psi$ is this same eigenvalue problem $A\mathbf{v}=\lambda\mathbf{v}$.
 
 ```{code-cell} python
 import numpy as np
@@ -445,7 +447,7 @@ when the $\mathbf{u}_n$ are perpendicular unit eigenvectors, $A\mathbf{u}_n = \l
 
 :::
 
-Finding those axes is called **diagonalizing** the matrix. A symmetric matrix always has perpendicular unit eigenvectors (so does a Hermitian one, see [Operators as Matrices](04-operators-and-matrices.md)), so it can always be diagonalized. In numpy, `eigh` returns the eigenvectors as the columns of a matrix `U`, and `U.T @ A @ U` computes every sandwich $\langle \mathbf{u}_m \mid A \mid \mathbf{u}_n \rangle$ at once: row $m$ of `U.T` is the bra, column $n$ of `U` the ket.
+Finding those axes is called **diagonalizing** the matrix. A symmetric matrix always has perpendicular unit eigenvectors (so does a Hermitian one, see the next section), so it can always be diagonalized. In numpy, `eigh` returns the eigenvectors as the columns of a matrix `U`, and `U.T @ A @ U` computes every sandwich $\langle \mathbf{u}_m \mid A \mid \mathbf{u}_n \rangle$ at once: row $m$ of `U.T` is the bra, column $n$ of `U` the ket.
 
 ```{code-cell} python
 import numpy as np
@@ -461,6 +463,127 @@ print("det   before, after:", round(np.linalg.det(A_ax), 10), round(np.linalg.de
 ```
 
 The new matrix is diagonal, with the eigenvalues $1$ and $3$ in increasing order, and the trace and determinant are unchanged. This is what "diagonalizing a Hamiltonian" means in [Operators 1](../ch03/04-operators.md): find the eigenvectors of $H$, write $H$ in those axes, and read the energies off the diagonal. For complex matrices the bra carries a complex conjugate, `U.conj().T @ A @ U`.
+
+## Hermitian and unitary matrices
+
+Out of all matrices, quantum mechanics leans on two families, distinguished by how they relate to their **conjugate transpose** $A^\dagger = (A^*)^{\mathsf T}$ (transpose, then complex-conjugate each entry).
+
+### Hermitian matrices: real eigenvalues
+
+:::{important} **Hermitian (self-adjoint) matrix**
+
+$$
+A^\dagger = A.
+$$
+
+For real matrices this is just **symmetric**, $A^{\mathsf T} = A$. Hermitian matrices have two properties that quantum mechanics depends on:
+
+- all eigenvalues are **real**,
+- eigenvectors for different eigenvalues are **orthogonal**.
+:::
+
+Because measured values are real, every observable (energy, position, momentum) is represented by a Hermitian operator. The reality of the eigenvalues is what guarantees a measurement returns a real number, and the orthogonality of eigenvectors is why distinct energy levels give orthogonal stationary states.
+
+```{code-cell} python
+import numpy as np
+
+# A Hermitian matrix: A^dagger = A (note the i and -i off the diagonal)
+A = np.array([[2.0, 1.0 - 1j],
+              [1.0 + 1j, 3.0]])
+print("Hermitian? A == A^dagger:", np.allclose(A, A.conj().T))
+
+vals, vecs = np.linalg.eigh(A)
+print("eigenvalues (all real):", vals)
+# eigenvectors orthonormal: V^dagger V = I
+print("eigenvectors orthonormal:", np.allclose(vecs.conj().T @ vecs, np.eye(2)))
+```
+
+### Unitary matrices: they preserve length
+
+:::{important} **Unitary matrix**
+
+$$
+U^\dagger U = U U^\dagger = I, \qquad\text{so}\qquad U^{-1} = U^\dagger.
+$$
+
+A unitary matrix **preserves inner products and norms**: $\langle U\mathbf{x}\mid U\mathbf{y}\rangle = \langle\mathbf{x}\mid\mathbf{y}\rangle$. Its eigenvalues all have magnitude one, so they lie on the **unit circle** in the complex plane. For real matrices, unitary means **orthogonal**, a rotation or reflection.
+:::
+
+Because probability is the squared norm of the wavefunction, anything that must conserve probability is unitary: time evolution $e^{-i\hat H t/\hbar}$ and symmetry operations are all unitary. They rotate the state vector without changing its length.
+
+```{code-cell} python
+:tags: [hide-input]
+import numpy as np
+import matplotlib.pyplot as plt
+
+theta = 0.7
+U = np.array([[np.cos(theta), -np.sin(theta)],
+              [np.sin(theta),  np.cos(theta)]])   # a rotation: real unitary
+
+v = np.array([3.0, 4.0])
+print("U preserves length:", np.linalg.norm(U @ v), "vs", np.linalg.norm(v))
+print("U^dagger U = I:", np.allclose(U.conj().T @ U, np.eye(2)))
+
+# Eigenvalues lie on the unit circle
+eigvals = np.linalg.eigvals(U)
+fig, ax = plt.subplots(figsize=(4.2, 4.2))
+circle = np.exp(1j * np.linspace(0, 2 * np.pi, 200))
+ax.plot(circle.real, circle.imag, 'k', lw=1)
+ax.plot(eigvals.real, eigvals.imag, 'o', color='#d1495b', ms=10)
+ax.axhline(0, color='gray', lw=0.5); ax.axvline(0, color='gray', lw=0.5)
+ax.set_aspect('equal')
+ax.set_xlabel('real'); ax.set_ylabel('imaginary')
+ax.set_title('Fig.3 Unitary eigenvalues sit on the unit circle')
+plt.tight_layout()
+plt.show()
+```
+
+Hermitian and unitary matrices are two sides of one coin: if $\hat H$ is Hermitian, then $e^{-i\hat H t/\hbar}$ is unitary. Real observables generate probability-conserving evolution. [Operators 2](../ch03/05-hermitian-operators-and-commutators.md) proves the two Hermitian properties, and [Time dependence](../ch03/07-time-dependence.md) uses the unitary one.
+
+## Operators on a two-dimensional grid
+
+[Operators 1](../ch03/04-operators.md) samples a function on a grid and turns $d^2/dx^2$ into the tridiagonal matrix $D_2$, with the row pattern $(1, -2, 1)/\Delta x^2$. Nothing about that idea is special to one dimension. On a 2D grid, the natural second-derivative operator is the **Laplacian** $\nabla^2 = \partial_x^2 + \partial_y^2$, whose continuous meaning is explored in [div, grad, curl](04-div-grad-curl.md). Discretized, it becomes the **five-point pattern**: the center point with weight $-4$ and its four nearest neighbors with weight $+1$.
+
+To store a 2D grid of values as a single vector, we flatten it row by row. The Laplacian is then still a matrix, now with a **block-banded** sparsity pattern: the horizontal neighbors sit on the near diagonals, and the vertical neighbors appear as off-diagonal blocks one grid-row away.
+
+```{code-cell} python
+:tags: [hide-input]
+import numpy as np
+import matplotlib.pyplot as plt
+
+fig, axes = plt.subplots(1, 2, figsize=(10, 4.2))
+
+# Panel a: 2D grid with the five-point stencil highlighted
+m = 5
+for i in range(m):
+    for j in range(m):
+        axes[0].plot(i, j, 'o', color='0.82', ms=13)
+cx, cy = 2, 2
+for dx, dy in [(1, 0), (-1, 0), (0, 1), (0, -1)]:
+    axes[0].annotate('', xy=(cx + dx, cy + dy), xytext=(cx, cy),
+                     arrowprops=dict(arrowstyle='->', color='#d1495b', lw=1.5))
+    axes[0].plot(cx + dx, cy + dy, 'o', color='#d1495b', ms=15)
+    axes[0].text(cx + dx, cy + dy + 0.22, '+1', ha='center', color='#d1495b', fontsize=10)
+axes[0].plot(cx, cy, 'o', color='#2e4057', ms=17)
+axes[0].text(cx, cy + 0.24, '-4', ha='center', color='white', fontsize=9, fontweight='bold')
+axes[0].set_xlim(-0.6, 4.6); axes[0].set_ylim(-0.6, 4.6)
+axes[0].set_aspect('equal'); axes[0].axis('off')
+axes[0].set_title('Fig.4a The five-point pattern of the 2D Laplacian')
+
+# Panel b: sparsity of the 2D Laplacian, built by a Kronecker sum
+n = 6
+lap1d = -2 * np.eye(n) + np.eye(n, k=1) + np.eye(n, k=-1)
+eye = np.eye(n)
+lap2d = np.kron(lap1d, eye) + np.kron(eye, lap1d)   # (n^2) x (n^2)
+axes[1].spy(lap2d, markersize=4, color='#2e4057')
+axes[1].set_title(f'Fig.4b 2D Laplacian on a {n}x{n} grid ({n*n}x{n*n} matrix)')
+axes[1].set_xlabel('column'); axes[1].set_ylabel('row')
+
+plt.tight_layout()
+plt.show()
+```
+
+The `np.kron` (Kronecker product) construction is the standard way to assemble multidimensional operators from 1D pieces: $\nabla^2 = D_2 \otimes I + I \otimes D_2$. The same trick builds 3D operators for real atoms and molecules. The matrix grows fast ($N^2 \times N^2$ for an $N\times N$ grid), but it stays overwhelmingly sparse, which is what makes large quantum calculations feasible.
 
 ## Problems
 
@@ -532,3 +655,17 @@ Verify that $(1, 1)$ is an eigenvector of $A = \begin{pmatrix} 2 & 1 \\ 1 & 2 \e
 ### Problem 8: Complex inner product
 
 For complex vectors the inner product conjugates the first entry: $\langle a \mid b \rangle = \sum_i a_i^* b_i$. Compute $\langle a \mid a \rangle$ for $a = (1,\ i)$ and confirm it is real and positive.
+
+### Problem 9: Is it Hermitian?
+
+Decide whether $A = \begin{pmatrix} 1 & 2i \\ -2i & 3 \end{pmatrix}$ is Hermitian, and predict whether its eigenvalues are real.
+
+:::{admonition} **Solution**
+:class: dropdown solution
+
+The conjugate transpose swaps the off-diagonal entries and conjugates them: $(2i)^* = -2i$ moves to the lower left, which already holds $-2i$. So $A^\dagger = A$: the matrix is Hermitian, and its eigenvalues must be real.
+:::
+
+### Problem 10: Hermitian generates unitary
+
+Explain in one or two sentences why, if $\hat H$ is Hermitian, the time-evolution operator $e^{-i\hat H t/\hbar}$ is unitary and therefore conserves probability.

@@ -123,7 +123,7 @@ For $\lambda = 3$, the first row of $(A - 3I)\mathbf{v} = 0$ reads $-v_1 + v_2 =
 
 ### From operators to matrices
 
-A computer cannot store a function, only a list of numbers. Turning functions into lists and operators into tables of numbers is how every quantum chemistry program works, and it makes the abstract properties of operators, Hermitian or commuting, concrete enough to check by eye. We build the dictionary in four steps. [Operators as Matrices](../math/04-operators-and-matrices.md) in Appendix A has more on each.
+A computer cannot store a function, only a list of numbers. Turning functions into lists and operators into tables of numbers is how every quantum chemistry program works, and it makes the abstract properties of operators, Hermitian or commuting, concrete enough to check by eye. We build the dictionary in four steps. [Appendix A.3](../math/03-vectors-and-linear-algebra.md) has more on matrices.
 
 ```{code-cell} python
 :tags: [hide-input]

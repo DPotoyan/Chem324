@@ -650,7 +650,7 @@ HTML(ani.to_jshtml())
 
 Fig. A wave with energy $E = V_0/2$ meets a barrier that slowly widens. Left: the real part of the wave as it oscillates in time, incident plus reflected on the left, decaying inside the barrier, and transmitted with amplitude $|t|$ on the right. Right: $T$ on a log scale, where the exponential becomes a straight line.
 
-- Some books, and section 7 of the [Python calculator](../demos/06-python-calculator.md), write $\kappa$ for $\beta$. The calculator also follows $T(E)$ above the barrier top, where a classical particle always passes but a quantum one can still reflect.
+- Some books, and section 6 of the [Python calculator](../demos/06-python-calculator.md), write $\kappa$ for $\beta$. The calculator also follows $T(E)$ above the barrier top, where a classical particle always passes but a quantum one can still reflect.
 
 #### Width and mass sit in the exponent
 
@@ -900,7 +900,7 @@ Three early successes of tunneling. Left: electrons escaping a metal through a s
 - **Chemistry and biology.** Long-range electron transfer in photosynthesis and respiration, and hydrogen tunneling in enzymes.
 
 :::{seealso} Chapter demos
-Follow $T(E)$ for an electron below and above the barrier top in section 7 of the [Python calculator](../demos/06-python-calculator.md), and split levels into tunneling doublets with the [numerical Schrödinger solver](../demos/07-demo-numerical-schrodinger.md).
+Follow $T(E)$ for an electron below and above the barrier top in section 6 of the [Python calculator](../demos/06-python-calculator.md), and split levels into tunneling doublets with the [numerical Schrödinger solver](../demos/07-demo-numerical-schrodinger.md).
 :::
 
 ### Problems

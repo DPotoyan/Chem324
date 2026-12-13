@@ -463,7 +463,7 @@ Fig. One energy measurement on the superposition of the example. Before: three p
 #### Position and momentum: spikes and plane waves
 
 - The eigenfunctions of momentum are the **plane waves** of [Operators 2](05-hermitian-operators-and-commutators.md), $\hat{p}\,e^{ipx/\hbar} = p\,e^{ipx/\hbar}$. Each has one momentum, and $\lvert e^{ipx/\hbar}\rvert^2 = 1$ is the same everywhere: a plane wave is spread evenly over all positions.
-- The eigenfunctions of position are **spikes**. A function that vanishes everywhere except at $x_0$ satisfies $x\,\psi(x) = x_0\,\psi(x)$, because the factor $x$ only matters where $\psi$ is nonzero. The ideal spike, infinitely narrow with area 1, is the delta function $\delta(x - x_0)$ of [Appendix A.6](../math/06-fourier-transforms.md). On a grid it is easier: $\hat{x}$ is the diagonal matrix of [Operators 1](04-operators.md), and its eigenvectors are the columns with a single 1, one grid point each.
+- The eigenfunctions of position are **spikes**. A function that vanishes everywhere except at $x_0$ satisfies $x\,\psi(x) = x_0\,\psi(x)$, because the factor $x$ only matters where $\psi$ is nonzero. The ideal spike, infinitely narrow with area 1, is the delta function $\delta(x - x_0)$ of [Appendix A.5](../math/05-fourier-transforms.md). On a grid it is easier: $\hat{x}$ is the diagonal matrix of [Operators 1](04-operators.md), and its eigenvectors are the columns with a single 1, one grid point each.
 
 | operator | eigenfunctions | sharp value | spread over |
 | :-- | :-- | :-- | :-- |

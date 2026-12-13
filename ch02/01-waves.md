@@ -732,7 +732,7 @@ Fig. Two waves with $k_2/k_1 = 5/4$ (top) and their sum (bottom). Where the cres
 
 :::{note} **Looking ahead: wave packets**
 
-Adding two wavelengths produced one lump repeated over and over. Adding *many* neighboring wavelengths with suitable amplitudes cancels all the lumps but one, leaving a single localized **wave packet**. That is how a wave can describe a particle that is somewhere in particular, and it is why a sharply localized packet needs a wide spread of $k$: the uncertainty principle of Chapter 3 in classical clothing. [Appendix A.6](../math/06-fourier-transforms.md) works out the mathematics.
+Adding two wavelengths produced one lump repeated over and over. Adding *many* neighboring wavelengths with suitable amplitudes cancels all the lumps but one, leaving a single localized **wave packet**. That is how a wave can describe a particle that is somewhere in particular, and it is why a sharply localized packet needs a wide spread of $k$: the uncertainty principle of Chapter 3 in classical clothing. [Appendix A.5](../math/05-fourier-transforms.md) works out the mathematics.
 
 :::
 

@@ -20,7 +20,7 @@ kernelspec:
 
 Molecules tumble, and electrons circle nuclei. [Lecture 4.1](01-molecular-degrees-of-freedom.md) found the rotational levels of HCl about 20 cm$^{-1}$ apart, in the microwave, and Chapter 5 names the atomic orbitals s, p, d after their angular momentum. Angular momentum is the quantity that organizes all of this.
 
-The simplest rotation, and the model system of this lecture, is **a particle moving on a circle**. This section describes it classically and defines the quantities of rotation along the way; the next section treats the same particle quantum mechanically. [Appendix B](../physics/03-angular-momentum-classical.md) covers the classical side in more depth.
+The simplest rotation, and the model system of this lecture, is **a particle moving on a circle**. This section describes it classically and defines the quantities of rotation along the way; the next section treats the same particle quantum mechanically.
 
 #### Kinematics on a circle
 

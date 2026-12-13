@@ -54,7 +54,7 @@ One reveal.js deck per lecture, distilled from the corresponding lecture page. P
 - <a href="https://dpotoyan.github.io/Chem324/slides/ch07/02-hartree-fock.html">The Hartree-Fock Method</a>
 - <a href="https://dpotoyan.github.io/Chem324/slides/ch07/03-chemical-bond.html">Bonding and Molecular Orbitals</a>
 
-## Appendix A: Mathematical Background
+## Appendix A: Math and Physics Background
 
 - <a href="https://dpotoyan.github.io/Chem324/slides/math/01-calculus.html">Calculus Essentials</a>
 - <a href="https://dpotoyan.github.io/Chem324/slides/math/02-trigonometry-and-complex-numbers.html">Trigonometry and Complex Numbers</a>

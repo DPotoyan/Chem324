@@ -530,7 +530,7 @@ $$
 
 :::
 
-- This is a **Fourier sine series** ([Appendix A.6](../math/06-fourier-transforms.md)). The move "multiply by a mode and integrate, orthogonality does the rest" is the single most reused calculation in this course: in Chapter 3 it expands a quantum state in eigenfunctions, and the $A_n$ become probability amplitudes.
+- This is a **Fourier sine series** ([Appendix A.5](../math/05-fourier-transforms.md)). The move "multiply by a mode and integrate, orthogonality does the rest" is the single most reused calculation in this course: in Chapter 3 it expands a quantum state in eigenfunctions, and the $A_n$ become probability amplitudes.
 
 :::{note} **Example: a string plucked off center**
 

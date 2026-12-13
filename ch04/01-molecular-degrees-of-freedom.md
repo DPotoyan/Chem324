@@ -168,7 +168,7 @@ Fig. The energy levels of HCl. Each panel magnifies the lowest level of the pane
 
 :::{note} **Example: which motions are awake at room temperature?**
 
-By the Boltzmann distribution ([Appendix B](../physics/04-statistical-mechanics.md)), a state $\Delta E$ above the lowest one is populated relative to it by $e^{-\Delta E/k_BT}$. For HCl at 300 K, with $k_BT = 208$ cm$^{-1}$:
+By the Boltzmann distribution ([Appendix A.6](../math/06-classical-background.md)), a state $\Delta E$ above the lowest one is populated relative to it by $e^{-\Delta E/k_BT}$. For HCl at 300 K, with $k_BT = 208$ cm$^{-1}$:
 
 - **vibration**, $v = 1$: $e^{-2886/208} = e^{-13.9} \approx 10^{-6}$. One molecule in a million vibrates; the rest sit in $v = 0$.
 - **rotation**, $J = 1$: $e^{-21.2/208} = e^{-0.10} = 0.90$. Many rotational levels are populated.
@@ -655,7 +655,7 @@ HTML(ani.to_jshtml())
 Fig. A mass oscillating in the parabolic well $V = \frac{1}{2}kx^2$. At each position the total energy $E$ splits into potential (teal) and kinetic (orange) parts. The split changes twice per period; the total never does.
 
 - At the **turning points** $x = \pm A$ all the energy is potential and the mass is momentarily at rest. Beyond them $V > E$, so a classical oscillator never goes there. (The quantum one will, as in the [finite well](../ch03/03-tunneling-and-finite-square-well.md).)
-- The energy written with $p$ instead of the velocity is the **Hamiltonian**, the function that Lecture 4.2 turns into an operator. Its phase-space picture is in [Appendix B](../physics/01-classical-mechanics.md).
+- The energy written with $p$ instead of the velocity is the **Hamiltonian**, the function that Lecture 4.2 turns into an operator. Its phase-space picture is in [Appendix A.6](../math/06-classical-background.md).
 
 #### Where is a classical oscillator found?
 

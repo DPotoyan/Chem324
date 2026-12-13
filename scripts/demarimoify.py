@@ -2,7 +2,7 @@
 
 Inverse of scripts/marimoify.py. Used to move demo/tutorial pages off marimo
 so they can be delivered as Colab notebooks; marimo now lives only in prose
-pages (chNN/, math/02, math/05, overview.md, demos/06-python-calculator.md).
+pages (chNN/, math/02, math/04, overview.md, demos/06-python-calculator.md).
 
 - deletes the {marimo-config} block
 - {marimo} python -> {code-cell} python, :hide-code: true -> :tags: [hide-input]

@@ -303,97 +303,6 @@ plt.show()
 
 - Notice that while the peak heights changed a bit, the relative intensities and peak areas remain unchanged. So if you are doing spectroscopy, you need a few wave repeats, but it need not be a "continuous wave" spectrum. This is useful if you are worried about applying a high-intensity beam (e.g. an x-ray).
 
-### Fourier transform and the uncertainty relation
-
-**Define the Square Function to represent $\psi(x)$**: Start with a square function (or rectangular pulse) that has a width $w$ and height 1, centered around zero. This function can be represented as:
-
-$$
-   \psi(x) = \begin{cases} 
-   1, & |x| \leq \frac{w}{2} \\
-   0, & |x| > \frac{w}{2}
-   \end{cases}
-$$
-   
-**Fourier Transform gives us $\psi(p)$**: The Fourier transform $\hat{f}(k)$ of a square function is a sinc function:
-
-   $$
-   \hat{\psi}(k) = w \, \text{sinc}(kw/2)
-   $$
-
-- where $\text{sinc}(x) = \frac{\sin(x)}{x}$. This shows how the Fourier transform spreads out as the width of the square function changes.
-
-:::{important} **Uncertainty Relation**
-
-   $$
-   \Delta x \Delta k \geq \frac{1}{2}
-   $$
-   
-:::
-
-- The uncertainty principle states that the product of the **standard deviations** of a **function and its Fourier transform** is **bounded by a minimum value**!
-- Here, $\Delta x$ is the width of the function (related to the spread in position), and $ \Delta k$ is the spread of the Fourier transform (momentum space). As the width $w$ of the square function decreases, the spread of the sinc function in the Fourier domain increases, demonstrating the uncertainty relation.
-- In quantum mechanics, using the de Broglie relation, we can recover the uncertainty relation since $k=2\pi/\lambda = 2\pi p/h = p/\hbar$.
-
-```{code-cell} python
-:tags: [hide-input]
-import matplotlib.pyplot as plt
-from matplotlib.animation import FuncAnimation
-from IPython.display import HTML
-import numpy as np
-
-# Define the square function
-def square_function(x, w):
-    return np.where(np.abs(x) <= w / 2, 1, 0)
-
-# Fourier transform of the square function (sinc function)
-def fourier_transform_square_function(k, w):
-    return w * np.sinc(k * w / (2 * np.pi))
-
-# Define x and k ranges
-x = np.linspace(-5, 5, 1000)
-k = np.linspace(-20, 20, 1000)
-
-# Set up the figure and axes for animation
-fig, axes = plt.subplots(2, 1, figsize=(8, 8))
-
-# Initialize the plots
-line1, = axes[0].plot([], [], lw=2)
-axes[0].set_ylim([-0.1, 1.1])
-axes[0].set_title("Square Function")
-
-line2, = axes[1].plot([], [], lw=2)
-axes[1].set_ylim([-0.5, 2.5])
-axes[1].set_title("Fourier Transform")
-
-# Set the x-axis limits
-axes[0].set_xlim(x.min(), x.max())
-axes[1].set_xlim(k.min(), k.max())
-
-# Initialization function
-def init():
-    line1.set_data([], [])
-    line2.set_data([], [])
-    return line1, line2
-
-# Animation update function
-def update(w):
-    # Compute the square function and its Fourier transform
-    sq_func = square_function(x, w)
-    ft_sq_func = fourier_transform_square_function(k, w)
-    
-    # Update the data for both plots
-    line1.set_data(x, sq_func)
-    line2.set_data(k, ft_sq_func)
-    
-    return line1, line2
-
-# Create the animation
-ani = FuncAnimation(fig, update, frames=np.linspace(0.1, 5.0, 100), init_func=init, blit=True)
-
-plt.close(fig)  # Prevents static display of the last frame
-HTML(ani.to_jshtml())
-```
-
 ### Fourier transforms of Gaussian functions
 
 A Gaussian function is defined as
@@ -404,7 +313,7 @@ where $\sigma$ is the standard deviation of the Gaussian. The Fourier transform 
 
 $$ \mathcal{F}[f(t)] = \sqrt{2\pi}\, \exp\left(- \frac{\omega^2\sigma^2}{2}\right) $$
 
-Thus we can see that as the Gaussian function gets broader, its Fourier transform gets narrower. To illustrate this, let's plot the Gaussian and its transform for two different standard deviations.
+Thus we can see that as the Gaussian function gets broader, its Fourier transform gets narrower. This trade-off is the uncertainty principle: with $k = p/\hbar$ it becomes $\sigma_x\sigma_p \geq \hbar/2$, which [Lecture 3.6](../ch03/06-eigenvalues-and-expectation.md) derives for a Gaussian and lets you explore with a slider. To illustrate this, let's plot the Gaussian and its transform for two different standard deviations.
 
 ```{code-cell} python
 :tags: [hide-input]
@@ -488,29 +397,9 @@ plt.tight_layout()
 plt.show()
 ```
 
-### Free Electron and Delta Function Duality
+### Spikes and plane waves
 
-- A general wavefunction can be expanded as a superposition of momentum eigenstates:
-
-$$\psi(x) = \frac{1}{\sqrt{2\pi}} \int \phi(k)\, e^{ikx}\, dk,$$
-
-where $e^{ikx}$ are eigenfunctions of the free-particle Hamiltonian and form a complete orthogonal basis. The coefficient $\phi(k)$ gives the amplitude of each momentum mode.
-
-- For a **localized particle**, $\phi(k)$ is broad: many momenta combine to form a narrow spatial peak.
-
-- For a **free electron** with definite momentum $k_0$,
-
-  $$\phi(k) = \delta(k - k_0),$$
-
-  so that
-
-  $$\psi(x) = e^{ik_0x}.$$
-
-  - Conversely, for a **localized particle** at $x_0$:
-
-  $$\psi(x) = \delta(x - x_0) \;\Rightarrow\; \phi(k) = \frac{1}{\sqrt{2\pi}} e^{-ikx_0}.$$
-
-- Thus, a free electron (plane wave) is a *single momentum component* spread uniformly in space, while a localized delta function in space is an *infinite superposition* of plane waves. This Fourier duality expresses the position-momentum uncertainty relationship.
+The delta function and the plane wave $e^{ikx}$ are a Fourier pair: a spike at one position is an equal mixture of every wavelength, and a single wavelength is spread evenly over all positions. In quantum mechanics these are the eigenfunctions of position and of momentum, and [Lecture 3.6](../ch03/06-eigenvalues-and-expectation.md) builds on that pair.
 
 :::{seealso} Chapter demos
 Computational lab for this chapter: [Numerical Schrödinger solver](../demos/07-demo-numerical-schrodinger.md)
