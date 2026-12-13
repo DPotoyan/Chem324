@@ -11,6 +11,7 @@ kernelspec:
 
 
 
+
 ```{code-cell} python
 :tags: [hide-input]
 
@@ -73,26 +74,6 @@ print(b[0, 0], b[0, 1], b[1, 0])
 np.array( [ x**2 for x in range(100) if x%3==0 ])
 ```
 
-### Array vs list cration: which is faster?
-
-Jupyter notebooks have a nice built-in method to time how long a line of code takes to execute. In a Jupyter notebook, when a line starts with ```%timeit``` followed by code, the kernel runs the line of code multiple times and outputs an average of the time spent to execute the line of code.
-
-We can use ```%timit``` to compare a mathematical operation on a Python list using a for loop to the same mathematical operation on a NumPy array.
-
-```{code-cell} python
-lst = list(range(10000))
-%timeit for i, item in enumerate(lst): lst[i] = lst[i]*2
-```
-
-```{code-cell} python
-nparray = np.arange(0,10000,1)
-%timeit 2*nparray
-```
-
-With 10,000 integers, the Python list and for loop takes an average of single milliseconds, while the NumPy array completes the same operation in tens of microseconds. This is a speed increase of over 100x by using the NumPy array (1 millisecond = 1000 microseconds).
-
-For larger lists of numbers, the speed increase using NumPy is considerable.
-
 ### Generating arrays using special methods
 
 ![](images/numpy2.png)
@@ -113,12 +94,12 @@ print(e)
 ```
 
 ```{code-cell} python
-x = np.linspace(1,100,10) # create an array between 1 and 100 divided by 10 segments
+x = np.linspace(1,100,10) # 10 evenly spaced points from 1 to 100
 print(x)
 ```
 
 ```{code-cell} python
-y = np.arange(1,100,5) # create an array strting from 1 to 100 in 10 incremenets
+y = np.arange(1,100,5) # from 1 up to (not including) 100 in steps of 5
 print(y)
 ```
 
@@ -128,7 +109,7 @@ print(c)
 ```
 
 ```{code-cell} python
-d = np.eye(5)        # Create a 3x3 identity matrix
+d = np.eye(5)        # Create a 5x5 identity matrix
 print(d) 
 ```
 
@@ -142,24 +123,12 @@ k
 | Function | Description |
 | --- | --- |
 | ```np.array([list, of, numbers])``` | Array from a list |
-| ```np.arange(start, stop, step)``` | Array with know step |
+| ```np.arange(start, stop, step)``` | Array with a known step |
 | ```np.linspace(start, stop, num)``` | Creates an array from [start, stop] with num number of steps |
 | ```np.logspace(start, stop, num)``` | Same but on log scale |
 |```np.zeros((rows, cols))``` | Array of zeros |
 | ```np.ones((rows, cols))``` | Array of ones |
 | ```np.meshgrid(array1, array2)``` | Two 2D arrays from two 1D arrays  |
-
-### Common array creation methods involving random numbers
-
-| Function | Description | 
-|:-------: |:----------- |
-|`np.rand()`  | Generates random floats in the range \[0,1) in an even distribution |
-|`np.randint()` | Generates random integers from a given range in an even distributionb |
-|`np.randn()` | Generates random floats in a normal distribution centered around zero |
-|`np.binomial()` | Generates random integers in a binomial distribution; takes a probability ,`p`, and `size` artuments |
-|`np.poisson()` | Generates random floats in a Poisson distribution; takes a target mean argument (`p`)  |
-|`np.choice()` | Selects random values taken from a 1-D array or range |
-|`np.shuffle()` | Randomizes the order of an array |
 
 ### Indexing, slicing and shaping arrays
 
@@ -442,47 +411,25 @@ fig.tight_layout()
 
 That trio (line, scatter, histogram) is enough to visualize essentially every array you will build in this course. For a wider gallery see the [Matplotlib examples](https://matplotlib.org/stable/gallery/index.html).
 
-### Pandas
+### Linear algebra
 
-You may thinkg of numpy as enhancing functionality of lists for numerical computations. In the same vein you can think of pandas as enahcnign dicitonaires to deal with heteogenuous categorical data. 
-
-Pandas is widely used by data analysts from all disciplines to carry out rapid data cleaning, statistical analysis and plotting. The DataFrame is the ore object of pandas whihc stores observables as columns whith rows indicating measurments or samples. Lets create an example
+Matrices are two-dimensional arrays, `@` multiplies them, and `np.linalg` solves the problems this course keeps returning to. The most important is the eigenvalue problem of a symmetric (Hermitian) matrix, `np.linalg.eigh`: it returns the eigenvalues in increasing order and the eigenvectors as the columns of a matrix ([Appendix A.3](../math/03-vectors-and-linear-algebra.md)).
 
 ```{code-cell} python
-import pandas as pd
-import numpy as np
+A = np.array([[2.0, 1.0],
+              [1.0, 2.0]])
+
+values, vectors = np.linalg.eigh(A)
+print("eigenvalues :", values)
+print("eigenvectors (columns):\n", vectors)
+print("check A v = lambda v:", np.allclose(A @ vectors[:, 0], values[0] * vectors[:, 0]))
 ```
 
-```{code-cell} python
-A = pd.DataFrame({'Time': [1,2,3,4,5],
-                 'Energy': [10,20,30,40,50]
-                 })
-```
-
-```{code-cell} python
-A
-```
-
-```{code-cell} python
-A['velocity'] = np.zeros(5)
-```
-
-```{code-cell} python
-A.columns
-```
-
-```{code-cell} python
-A.index
-```
-
-```{code-cell} python
-# acess underlying values as numpy arrays
-A['Energy'].values
-```
+Every energy level computed in this course comes from a call like this one, with the Hamiltonian in place of `A` ([Operators 1](../ch03/04-operators.md)).
 
 ### Exercises
 
-**1. Predict and explain the following statements**
+**1. Creating arrays**
 
 1. Create an array of the numbers ```1```, ```5```, ```19```, ```30```
 
@@ -510,8 +457,6 @@ A['Energy'].values
 
     $$ \left[ \begin{array}{cc} 1 & 8 \\ 3 & 2 \end{array} \right] + 
     \left[ \begin{array}{cc} 1 & 1 \\ 1 & 1 \end{array} \right] = \,\, ?$$
-```
-
 **2. Array Manipulation**
 
 1. Create an array ```B``` that contains integers 0 to 24 (including 24) in one row.  Then reshape ```B``` into a 5 row by 5 column array
@@ -524,7 +469,7 @@ A['Energy'].values
 
 5. Store a transposed version of ```B``` in an array called ```t```.
 
-**3. Arrray slicing**
+**3. Array slicing**
 
 1. The 1D NumPy array ```G``` is defined below.  But your code should work with any 1D NumPy array filled with numeric values.
 
@@ -556,9 +501,7 @@ A['Energy'].values
     
     d. Slice the array to get the last two elements of the first row.
 
-```
-
-**4. random numbers**
+**4. Random numbers**
     
 1. For the following randomly-generated array:
     
@@ -580,22 +523,9 @@ A['Energy'].values
 
 4. Hydrogen nuclei can have a spin of +1/2 and -1/2 and occur in approximately a 1:1 ratio. Simulate the number of +1/2 hydrogen nuclei in a molecule of six hydrogen atoms and plot the distribution. Hint: being that there are two possible outcomes, this can be simulated using a *binomial distribution*. 
 
-**Generating an Combining arrays - Bohr hydrogen atom.**
+**5. Generating and combining arrays: the Bohr hydrogen atom**
 
 a. Create an array containing the principle quantum numbers (n) for the first eight orbits of a hydrogen atom  (e.i., 1 $\rightarrow$ 8).
 b. Generate a second array containing the energy (J) of each orbit in part A for a Bohr model of a hydrogen atom   using the equation $E = -2.18 \times 10^{-18}J (\frac{1}{n^2} )$
 c. Combine the two arrays from parts A and B into a new 8 $\times$ 2 array with the first column containing the principle quantum numbers and the second containing the energies.
 d. Compute transition energies as a function of quantum number separation and make a plot
-
-### Try it live
-
-:::{tip}
-Edit this cell in your browser and press play. The last line is displayed: experiment with shapes, slicing, and broadcasting.
-:::
-
-
-```{code-cell} python
-arr = np.arange(12).reshape(3, 4)
-row_means = arr.mean(axis=1)
-arr - row_means[:, np.newaxis]   # broadcasting in action: try axis=0
-```
